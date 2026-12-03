@@ -5,9 +5,9 @@ that are specific to literals. The corrections after the pool need the
 forward-reference lists, so they will be added with R4.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 
-from model.tables import LiteralTable
+from model.tables import LiteralTable,Reference
 
 
 def is_literal(operand: str | None) -> bool:
@@ -22,6 +22,7 @@ class PoolItem:
     address: int
     data: bytes | None          # None if the literal has an error (no code written)
     error: str | None = None
+    references: list[Reference] = field(default_factory=list)   # to correct, oldest first
 
 
 def place_pool(table: LiteralTable, locctr: int) -> tuple[list[PoolItem], int]:
@@ -32,6 +33,9 @@ def place_pool(table: LiteralTable, locctr: int) -> tuple[list[PoolItem], int]:
     takes its space, so later addresses stay right.
     """
     entries, new_locctr = table.place_pool(locctr)
-    items = [PoolItem(e.text, e.address, None if e.error else e.data(), e.error)
-             for e in entries]
+    items = []
+    for e in entries:
+        refs, e.references = e.references, []     # hand over the list and empty it
+        items.append(PoolItem(e.text, e.address,
+                              None if e.error else e.data(), e.error, refs))
     return items, new_locctr

@@ -4,10 +4,15 @@ Forward-reference lists are NOT here yet. They will be added together with
 R4 (forward references and corrections).
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass,field
+from typing import Any,NamedTuple
 
 from model.sizing import constant_bytes, literal_size   # literal length and its bytes
 
+class Reference(NamedTuple):
+    """One pending use of a name: where the instruction sits and what it was."""
+    address:int
+    statement:Any
 
 @dataclass
 class Symbol:
@@ -15,6 +20,7 @@ class Symbol:
     name: str
     address: int | None = None      # None until the label is reached
     defined: bool = False
+    references: list[Reference]=field(default_factory=list)   # oldest first
 
 
 class SymbolTable:
@@ -29,7 +35,7 @@ class SymbolTable:
         symbol = self._symbols.get(name)
         return symbol is not None and symbol.defined
 
-    def use(self, name: str) -> int | None:
+    def use(self, name: str, address: int, statement: Any) -> int | None:
         """A statement uses `name`.
 
         Defined: return its address.
@@ -39,21 +45,25 @@ class SymbolTable:
         symbol = self._symbols.get(name)
         if symbol is None:                       # first time we see this name
             symbol = self._symbols[name] = Symbol(name)
-        return symbol.address if symbol.defined else None
+        if symbol.defined:
+            return symbol.address
+        symbol.references.append(Reference(address, statement))   # forward reference
+        return None
 
-    def define(self, name: str, address: int) -> bool:
+    def define(self, name: str, address: int) -> list[Reference] | None:
         """The label `name` is reached at `address`.
-
+        Returns the references to correct (oldest first), or None for a duplicate label.
         Returns False if the name was already defined (duplicate label).
         """
         symbol = self._symbols.get(name)
-        if symbol is None:                       # label never used before: create it
+        if symbol is None:
             symbol = self._symbols[name] = Symbol(name)
         if symbol.defined:
-            return False                         # duplicate label, keep the first address
+            return None                      # duplicate label
         symbol.address = address
         symbol.defined = True
-        return True
+        refs, symbol.references = symbol.references, []
+        return refs
 
     def undefined_names(self) -> list[str]:
         """Names still undefined (the error at END)."""
@@ -72,6 +82,7 @@ class LiteralEntry:
     address: int | None = None               # None until the pool is placed
     placed: bool = False
     error: str | None = None                 # e.g. odd number of hex digits
+    references: list[Reference] = field(default_factory=list)
 
     def data(self) -> bytes:
         """The bytes written into the pool (only call if there is no error)."""
@@ -85,17 +96,20 @@ class LiteralTable:
     def get(self, text: str) -> LiteralEntry | None:
         return self._entries.get(text)
 
-    def use(self, text: str) -> int | None:
+    def use(self, text: str, address: int, statement: Any) -> int | None:
         """A statement uses the literal `text`.
 
         The same text is always one entry. If the pool is already placed
         (a backward reference) return its address, otherwise return None.
         """
         entry = self._entries.get(text)
-        if entry is None:                        # first use: create the entry
+        if entry is None:
             length, error = literal_size(text)
             entry = self._entries[text] = LiteralEntry(text, length, error=error)
-        return entry.address if entry.placed else None
+        if entry.placed:
+            return entry.address             # backward reference
+        entry.references.append(Reference(address, statement))
+        return None
 
     def place_pool(self, locctr: int) -> tuple[list[LiteralEntry], int]:
         """Place every waiting literal, starting at `locctr`.

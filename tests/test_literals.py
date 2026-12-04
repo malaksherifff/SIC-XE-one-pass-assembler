@@ -42,14 +42,14 @@ class TestLiterals(unittest.TestCase):
         self.assertIsNotNone(items[0].error)
         self.assertEqual(locctr, 0x2002)
 
-def test_pool_items_carry_references_and_empty_the_entry(self):
-    table = LiteralTable()
-    table.use("=C'EOF'", 0x100, "s1")
-    table.use("=C'EOF'", 0x106, "s2")
-    items, _ = place_pool(table, 0x2000)
-    self.assertEqual([(r.address, r.statement) for r in items[0].references],
-                     [(0x100, "s1"), (0x106, "s2")])
-    self.assertEqual(table.get("=C'EOF'").references, [])
+    def test_pool_items_carry_references_and_empty_the_entry(self):
+        table = LiteralTable()
+        table.use("=C'EOF'", 0x100, "s1")
+        table.use("=C'EOF'", 0x106, "s2")
+        items, _ = place_pool(table, 0x2000)
+        self.assertEqual([(r.address, r.statement) for r in items[0].references],
+                         [(0x100, "s1"), (0x106, "s2")])
+        self.assertEqual(table.get("=C'EOF'").references, [])
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,141 @@
 # SIC/XE One-Pass Assembler
-
+## Team: Mohamed Mazen Elagamy - Lojan Essam Farouk - Malak Sherif
 A one-pass assembler for a **modified SIC/XE** machine, written in Python (MVC layout, `unittest` tests).
 It follows the course project PDF (`docs/Project_ONE_PASS.pdf`), which is the source of truth.
 
-> **Status (3 Dec 2026):** the front half is done and tested (instruction table, parser, sizing,
+> **Status:** the front half is done and tested (instruction table, parser, sizing,
 > address counter, rearranger R1, symbol and literal tables). The encoder, forward-reference
-> corrections (R4), object records and mask (R6), trace (R7), full error reporting (R8) and the
+> corrections (R4), object records and mask (R6),# SIC/XE One-Pass Assembler
+
+A one-pass assembler for a modified SIC/XE machine, written in Python. It reads an assembly source file, moves variable definitions to the top of the program to remove as many forward references as possible, and then assembles the result in a single pass. The outputs are an object program (H, T and E records), a trace file and the rearranged source.
+
+The rules implemented here come from the course specification, `docs/Project_ONE_PASS.pdf`. Where this README and the PDF disagree, the PDF is correct.
+
+## Status
+
+Implemented and tested:
+
+- instruction table, parser, statement sizing, address counter
+- source rearranger (R1)
+- symbol table and literal table with forward-reference lists (R2)
+- operand reader and encoder for all six formats and the data directives (R3)
+- object record writer, including the relocation mask (R6)
+
+Still in progress: the main loop that connects these parts (forward-reference corrections, literal corrections, error reporting), the trace file, the output files and the GUI. Until the main loop is finished, `main.py` does not assemble a file from the command line.
+
+## Requirements
+
+Python 3.10 or newer. There are no third-party dependencies and nothing to build. Run every command from the project root. On macOS and Linux use `python3` in place of `py`.
+
+## Usage
+
+| Task | Command |
+| --- | --- |
+| Run all tests | `py -m unittest discover -v` |
+| Run one test file | `py -m unittest tests.test_encoder -v` |
+| Print the address of every line in a source file | `py -m tests.show_locctr input\TEST_REARRANGE.txt` |
+
+`pytest` also works if it is installed (`py -m pytest`), but it is not required.
+
+## The target machine
+
+| Format | Size | Written as | Notes |
+| --- | --- | --- | --- |
+| 1 | 1 byte | `FIX` | Opcode only |
+| 2 | 2 bytes | `ADDR A,S` | Register operands |
+| 3 | 3 bytes | `LDA BUF` | Labels are PC-relative, displacement -2048 to 2047. No base register |
+| 4 | 4 bytes | `+LDA BUF` | 20-bit address, e = 1 |
+| 5 | 3 bytes | `ADDK X,5` | ADDK is F8, SUBK is F9. Registers A, X, L, B, S, T. Constant 0 to 255 |
+| 6 | 3 bytes | `&LDA BUF` | 16-bit direct address. `,X`, `#` and `@` are errors |
+
+Directives: `START`, `END`, `LTORG`, `RESW`, `RESB`, `WORD`, `BYTE`. Literals are written `=C'...'` or `=X'...'`; identical text is one table entry, and the pool is placed at each `LTORG` and at `END`. `START` takes a hexadecimal value. `RESW`, `RESB`, `WORD` and `#n` take decimal values.
+
+The instruction set is the standard SIC/XE table without `SIO`, `HIO` and `TIO`, plus `ADDK` and `SUBK`. Not supported: SIC compatibility (n = i = 0 is how format 6 is recognised), `BASE`, `NOBASE`, `EQU`, `ORG`, `USE`, `CSECT` and expressions in operands.
+
+## How it works
+
+1. **Parse.** `parser.py` splits each line into label, mnemonic, operand and comment.
+2. **Rearrange (R1).** Labeled `RESW`, `RESB`, `BYTE` and `WORD` (with a decimal constant) are moved to just after `START`, keeping their order. A variable stays in place if moving it would push a format 3 reference that was in range out of range. A `WORD` whose operand is a label is never moved. The result includes a report that says, for each variable, whether it moved and, if not, which instruction prevented it.
+3. **Assemble in one pass.** For each statement the assembler computes its size, advances LOCCTR, encodes it, updates the symbol and literal tables and adds the code to the open T record.
+
+**Forward references.** When an instruction uses a name that is not defined yet, the encoder writes dummy zeros in the address field and the assembler adds the instruction's address and statement to that name's reference list. When the label is reached, the assembler flushes the open T record, encodes each listed instruction again at its original address, and writes each result as a correction T record, in list order. Literals work the same way: the first use is a forward reference, and the corrections are written after the pool is placed.
+
+**Relocation mask.** The mask has three hex digits and counts half-bytes from the end of the T record. A record is cut immediately after any item that holds a final address.
+
+| Item | Mask |
+| --- | --- |
+| Format 4 with a final address | `01F` |
+| Format 6 with a final address | `00F` |
+| `WORD` holding a final address | `03F` |
+| Everything else, including format 3 corrections and items written with dummy zeros | `000` |
+
+A T record holds at most 30 bytes. A gap in addresses (after `RESW` or `RESB`) starts a new record.
+
+**Errors.** A statement with an error produces no code, but LOCCTR still advances by the size the statement would have had, so later addresses are unaffected. Errors are reported with the line number in the trace and on the console.
+
+## Project layout
+
+```
+main.py             entry point
+controller/         connects the model to the user interface
+model/
+  optab.py          instruction table, register table, directives
+  parser.py         source line -> Statement
+  sizing.py         size in bytes of a statement
+  locctr.py         preliminary address pass (used by the rearranger)
+  rearranger.py     R1: moves variables after START
+  tables.py         R2: symbol table and literal table
+  literals.py       R5: literal pool placement
+  operands.py       splits #, @, ,X, literals, numbers and labels
+  encoder.py        R3: Statement -> object code
+  records.py        R6: H, T and E records and the mask
+  assembler.py      main loop
+  trace.py          R7: trace output
+view/gui.py         graphical interface (bonus)
+input/              test programs
+tests/              unit tests and golden files
+docs/               course specification
+output/             generated files
+```
+
+## Modules
+
+**`encoder.py`** exposes `encode(statement, address, symtab, littab)`, which returns an `EncodeResult(code, error, relocatable, undefined)`. `code` is empty when there is an error. `relocatable` is true only for a format 4, format 6 or `WORD` item that holds a final address. `undefined` is the name of the label or literal that is not known yet. The encoder only reads the tables, so encoding the same statement again later is safe; the main loop is responsible for recording references.
+
+**`tables.py`** keeps one `Symbol` per name and one `LiteralEntry` per distinct literal, each with a list of pending references (oldest first). `SymbolTable.use(name, address, statement)` returns the address, or `None` and a recorded reference if the name is not defined. `SymbolTable.define(name, address)` returns the references to correct, or `None` for a duplicate label. `LiteralTable.use` behaves the same way.
+
+**`rearranger.py`** tries each variable in original order, computes addresses for the trial layout with `compute_locctr`, and re-checks every format 3 instruction that was in range. It re-checks variables accepted earlier as well, because moving one variable can break a reference to another. `rearrange(statements)` returns the new statement order and a report; `rearranged_text` writes the new source.
+
+**`sizing.py`** returns `(size, error)` for a statement. On an error it still returns the size the statement would have had.
+
+**`locctr.py`** assigns an address to every statement. It is a preliminary pass for the rearranger; the assembler keeps its own LOCCTR in the main loop.
+
+## Testing
+
+Each module has its own test file in `tests/`. `test_rearranger_big` runs the rearranger on `input/TEST_REARRANGE.txt` and checks which variables move and why, including the rule that a format 3 instruction that was in range before the move is still in range afterwards.
+
+`tests/cases/` holds `TESTFW.txt` and `TESTFW_expected_obj.txt`, the reference object program for the course test file. Encoder tests use values taken from it.
+
+`input/TEST_CUSTOM.txt` is a general program with forward references, literals, `LTORG` and all formats. `input/TEST_REARRANGE.txt` has many late variable definitions, three that must stay in place, and one example of each address-pass error.
+
+## Assumptions
+
+These are points the specification leaves open. Each is a single decision in the code and is easy to change.
+
+- A T record is cut when a label is defined (before its corrections), not when a forward reference is used. The reference object program for `TESTFW` follows this.
+- An immediate constant in a format 3 instruction uses the same range as a displacement (-2048 to 2047).
+- `&RSUB` encodes as `4C 00 00`.
+- A labeled data line with a bad operand still counts as a variable and is moved.
+- `WORD 3,4,70` (a list) is not a variable and is a bad operand.
+- Source fields are separated by whitespace.
+
+## Output files
+
+For `TESTFW.txt` the assembler writes `TESTFW_student_obj.txt`, `TESTFW_student_trace.txt` and `TESTFW_student_rearranged.txt` to `output/`.
+
+## Team
+
+Malak Sherif, Mohamed Elagamy and Lojan. trace (R7), full error reporting (R8) and the
 > main loop are still open, so `main.py` does not assemble a file yet. See the checklist at the end.
 
 ## How to run

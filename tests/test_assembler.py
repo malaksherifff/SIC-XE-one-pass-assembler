@@ -4,7 +4,7 @@ from pathlib import Path
 from model.assembler import Assembler, assemble_file
 from model.parser import parse_source
 
-CASES = Path(__file__).parent / "cases"
+CASES = Path(__file__).parent.parent / "input"
 
 
 def run(text):

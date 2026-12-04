@@ -6,9 +6,10 @@ by statement_size, so later addresses stay right).
 
 from typing import NamedTuple
 
-from model.optab import OPTAB, REGTAB, Instruction
+from model.operands import MemoryOperand, parse_memory_operand
+from model.optab import DIRECTIVES, OPTAB, REGTAB, Instruction
 from model.parser import Statement
-from model.sizing import statement_size
+from model.sizing import constant_bytes, literal_size, statement_size
 
 # Format 2 instructions by operand shape.
 ONE_REGISTER = {"CLEAR", "TIXR"}         # r1 only, r2 = 0
@@ -86,21 +87,129 @@ def _format5(statement: Statement, instruction: Instruction) -> EncodeResult:
         return _fail(f"{name} constant must be 0 to 255, got {constant}")
     return EncodeResult(bytes([instruction.opcode, REGTAB[register] << 4, constant]))
 
+def _lookup(operand: MemoryOperand, symtab, littab) -> tuple[int | None, str | None]:
+    """Read-only lookup of a label or literal.
+
+    Returns (address, None) when the address is final, or (None, name) when it
+    is not known yet. It never changes a table, so encoding the same statement
+    again later (for a correction) is always safe.
+    """
+    if operand.kind == "literal":
+        entry = littab.get(operand.name)
+        if entry is not None and entry.placed:
+            return entry.address, None
+        return None, operand.name
+    symbol = symtab.get(operand.name)
+    if symbol is not None and symbol.defined:
+        return symbol.address, None
+    return None, operand.name
+
+
+def _memory_instruction(statement: Statement, instruction: Instruction, address: int,
+                        symtab, littab) -> EncodeResult:
+    """Formats 3, 4 and 6."""
+    name, fmt = statement.mnemonic, instruction.format
+
+    # RSUB is the only one without an operand: n = i = 1, everything else 0.
+    if statement.operand is None:
+        if name.lstrip("+&") != "RSUB":
+            return _fail(f"missing operand for {name}")
+        if fmt == 6:
+            return EncodeResult(bytes([instruction.opcode, 0, 0]))
+        first = instruction.opcode | 0b11
+        return EncodeResult(bytes([first, 0, 0]) if fmt == 3 else bytes([first, 0x10, 0, 0]))
+
+    operand, error = parse_memory_operand(statement.operand)
+    if error:
+        return _fail(error)
+    if fmt == 6 and (operand.indexed or operand.mode != "simple"):
+        return _fail("format 6 cannot use ,X, # or @")
+
+    # Find the value that goes into the address field.
+    undefined = None
+    if operand.kind == "number":
+        value = operand.number
+    else:
+        if operand.kind == "literal":
+            _, literal_error = literal_size(operand.name)
+            if literal_error:
+                return _fail(literal_error)
+        value, undefined = _lookup(operand, symtab, littab)
+        if value is None:
+            value = 0                    # dummy zeros until the name is known
+
+    n, i = {"simple": (1, 1), "immediate": (0, 1), "indirect": (1, 0)}[operand.mode]
+    x = 1 if operand.indexed else 0
+    first = instruction.opcode | (n << 1) | i
+    # Only a label or literal whose address is final needs relocation.
+    relocatable = operand.kind != "number" and undefined is None
+
+    if fmt == 6:
+        if not 0 <= value <= 0xFFFF:
+            return _fail(f"format 6 address {value:X} is above FFFF")
+        return EncodeResult(bytes([instruction.opcode]) + value.to_bytes(2, "big"),
+                            None, relocatable, undefined)
+
+    if fmt == 4:
+        if not 0 <= value <= 0xFFFFF:
+            return _fail(f"format 4 address {value} does not fit in 20 bits")
+        flags = (x << 3) | 1                                  # x b p e = x 0 0 1
+        return EncodeResult(bytes([first, (flags << 4) | (value >> 16),
+                                   (value >> 8) & 0xFF, value & 0xFF]),
+                            None, relocatable, undefined)
+
+    # Format 3. A number is used as it is (p = 0). A label or literal is
+    # PC-relative (p = 1), also while it is still unknown (dummy zeros).
+    if operand.kind == "number":
+        disp, p = value, 0
+    elif undefined is not None:
+        disp, p = 0, 1
+    else:
+        disp, p = value - (address + 3), 1
+    if not -2048 <= disp <= 2047:
+        return _fail(f"format 3 displacement {disp} is out of range (-2048 to 2047)")
+    disp &= 0xFFF                                             # 12-bit two's complement
+    flags = (x << 3) | (p << 1)                               # x b p e = x 0 p 0
+    return EncodeResult(bytes([first, (flags << 4) | (disp >> 8), disp & 0xFF]),
+                        None, False, undefined)
+
+
+def _directive(statement: Statement, symtab, littab) -> EncodeResult:
+    name = statement.mnemonic
+    if name == "BYTE":                    # statement_size already checked the constant
+        return EncodeResult(constant_bytes(statement.operand))
+    if name != "WORD":                    # START, END, LTORG, RESW, RESB: no object code
+        return EncodeResult(b"")
+
+    operand, error = parse_memory_operand(statement.operand)
+    if error:
+        return _fail(error)
+    if operand.mode != "simple" or operand.indexed or operand.kind == "literal":
+        return _fail(f"bad operand for WORD: {statement.operand}")
+    if operand.kind == "number":
+        if not -(1 << 23) <= operand.number < (1 << 24):
+            return _fail(f"WORD value {operand.number} does not fit in 3 bytes")
+        return EncodeResult((operand.number & 0xFFFFFF).to_bytes(3, "big"))
+    value, undefined = _lookup(operand, symtab, littab)
+    if undefined is not None:
+        return EncodeResult(bytes(3), None, False, undefined)       # 000000 for now
+    return EncodeResult(value.to_bytes(3, "big"), None, True, None)  # final address
 
 def encode(statement: Statement, address: int, symtab, littab) -> EncodeResult:
-    """Encode one statement located at `address`."""
+    """Encode one statement located at `address`. Never changes a table."""
     _, error = statement_size(statement)
     if error:
         return _fail(error)
 
-    instruction = OPTAB.get(statement.mnemonic)
-    if instruction is None:
-        return _fail(f"{statement.mnemonic} is not an instruction")   # directives come later
+    name = statement.mnemonic
+    if name in DIRECTIVES:
+        return _directive(statement, symtab, littab)
 
+    instruction = OPTAB[name]             # statement_size ruled out unknown names
     if instruction.format == 1:
         return _format1(instruction)
     if instruction.format == 2:
         return _format2(statement, instruction)
     if instruction.format == 5:
         return _format5(statement, instruction)
-    return _fail(f"format {instruction.format} is not implemented yet")
+    return _memory_instruction(statement, instruction, address, symtab, littab)

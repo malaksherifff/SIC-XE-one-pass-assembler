@@ -1,0 +1,45 @@
+"""Command line entry point.
+
+    py main.py input\\TESTFW.txt              writes the three files to output\\
+    py main.py input\\TESTFW.txt -o results   writes them to results\\
+
+Errors are printed on the console with their line numbers (R8); they are also
+listed in the trace file.
+"""
+
+import argparse
+import sys
+
+from controller.controller import assemble_to_files
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="One-pass SIC/XE assembler")
+    parser.add_argument("source", help="assembly source file, e.g. input\\TESTFW.txt")
+    parser.add_argument("-o", "--output", default="output",
+                        help="folder for the output files (default: output)")
+    args = parser.parse_args(argv)
+
+    try:
+        result, paths = assemble_to_files(args.source, args.output)
+    except OSError as error:
+        print(f"cannot read or write a file: {error}", file=sys.stderr)
+        return 2
+
+    print(f"Assembled {args.source}: program {result.program_name or '(none)'}, "
+          f"start {result.start_address:06X}, length {result.program_length:06X}, "
+          f"entry {result.entry_address:06X}")
+    if result.errors:
+        print(f"{len(result.errors)} error(s):")
+        for error in result.errors:
+            print(f"  {error}")
+    else:
+        print("no errors")
+    print("Wrote:")
+    for path in (paths.object_file, paths.trace_file, paths.rearranged_file):
+        print(f"  {path}")
+    return 1 if result.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

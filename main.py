@@ -1,5 +1,7 @@
 """Command line entry point.
 
+    py main.py                                opens the GUI
+    py main.py --gui input\\TESTFW.txt        opens the GUI with this file
     py main.py input\\TESTFW.txt              writes the three files to output\\
     py main.py input\\TESTFW.txt -o results   writes them to results\\
 
@@ -15,10 +17,21 @@ from controller.controller import assemble_to_files
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="One-pass SIC/XE assembler")
-    parser.add_argument("source", help="assembly source file, e.g. input\\TESTFW.txt")
+    parser.add_argument("source", nargs="?",
+                        help="assembly source file, e.g. input\\TESTFW.txt (none: open the GUI)")
     parser.add_argument("-o", "--output", default="output",
                         help="folder for the output files (default: output)")
+    parser.add_argument("--gui", action="store_true", help="open the graphical interface")
     args = parser.parse_args(argv)
+
+    if args.gui or args.source is None:
+        try:
+            from view.webapp import run   # the HTML interface (needs pywebview)
+            import webview  # noqa: F401
+        except ImportError:
+            from view.gui import run      # fallback: the simple tkinter window
+        run(args.source)
+        return 0
 
     try:
         result, paths = assemble_to_files(args.source, args.output)

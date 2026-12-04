@@ -23,16 +23,18 @@ Complete and tested (223 unit tests):
 
 For `TESTFW.txt` the object program is identical to the reference file `input/TESTFW_expected_obj.txt`.
 
-Still open: the graphical interface (bonus) and the report.
+Bonus graphical interface: the Assignment tab (R1-R8) works; extra feature tabs are in progress. Still open: the report.
 
 ## Requirements
 
-Python 3.10 or newer. There are no third-party dependencies and nothing to build. Run every command from the project root. On macOS and Linux use `python3` in place of `py`.
+Python 3.10 or newer. The assembler and command line use only the standard library; nothing to build. The GUI (bonus) needs `pywebview` (`py -m pip install pywebview`); without it, `--gui` falls back to the simple tkinter window. Run every command from the project root. On macOS and Linux use `python3` in place of `py`.
 
 ## Usage
 
 | Task | Command |
 | --- | --- |
+| Open the GUI | `py main.py` |
+| Open the GUI with a file loaded | `py main.py --gui input\TESTFW.txt` |
 | Assemble a file (output goes to `output\`) | `py main.py input\TESTFW.txt` |
 | Assemble into another folder | `py main.py input\TESTFW.txt -o results` |
 | Run all tests | `py -m unittest discover -v` |
@@ -122,7 +124,11 @@ model/
   records.py        R6: H, T and E records and the mask
   assembler.py      the one-pass main loop (R4, R5, R8)
   trace.py          R7: trace file
-view/gui.py         graphical interface (bonus, not started)
+  anatomy.py        GUI only: splits one line's code into labelled bit fields
+controller/snapshot.py  GUI only: the whole assembly as JSON, one entry per step
+view/webapp.py      graphical interface (bonus): opens view/web in a pywebview window
+view/web/           the GUI's HTML, CSS and JavaScript (no build step)
+view/gui.py         older tkinter interface, used when pywebview is missing
 input/              test programs and the TESTFW reference object file
 tests/              unit tests, one file per module
 docs/               course specification
@@ -155,7 +161,11 @@ output/             generated files
 
 **`trace.py`.** `trace_text(result)` builds the trace from the steps; `save_trace(result, path)` writes it.
 
-**`controller.py`.** `assemble_to_files(source, output_dir)` runs the assembler and writes the three output files. The GUI will use the same function.
+**`controller.py`.** `assemble(source)` returns the `AssemblyResult` without writing anything; `assemble_to_files(source, output_dir)` also writes the three output files. Both the command line and the GUI use these.
+
+**`webapp.py` and `web/`** (bonus). A debugger-style window. Python sends the page one JSON snapshot (`controller/snapshot.py`) with every step of the assembly: the line, LOCCTR, object code, SYMTAB and LITTAB with pending references, the records written so far, and an "instruction anatomy" (`model/anatomy.py`) that splits the code into its bit fields with a one-line explanation. The page only displays that data; it never parses the trace text. For UI work without the desktop window, serve `view/web` with `py -m http.server 8765 --directory view\web`: the page then loads `view/web/dev/testfw.json`, regenerated with `py -m controller.snapshot input\TESTFW.txt > view\web\dev\testfw.json`.
+
+**`gui.py`** (fallback). A tkinter window that shows the trace live instead of a file. The *Assignment (R1-R8)* tab has one panel per requirement: the trace rows (R7), the rearrangement report and rearranged source (R1), SYMTAB and LITTAB with pending references (R2), the object program so far with new records in green and the open T record in orange (R6), and the errors (R8, click one to jump to its line). Select a row or use Prev/Next to step through the assembly. *Export deliverables* writes the three output files.
 
 ## Testing
 

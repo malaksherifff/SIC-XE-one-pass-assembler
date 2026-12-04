@@ -30,6 +30,11 @@ def output_paths(source_path: str, output_dir: str) -> OutputFiles:
                        folder / f"{name}_student_rearranged.txt")
 
 
+def assemble(source_path: str) -> AssemblyResult:
+    """Assemble a file without writing anything (used by the GUI)."""
+    return assemble_file(source_path)
+
+
 def assemble_to_files(source_path: str, output_dir: str) -> tuple[AssemblyResult, OutputFiles]:
     """Assemble `source_path` and write the three output files into `output_dir`."""
     result = assemble_file(source_path)

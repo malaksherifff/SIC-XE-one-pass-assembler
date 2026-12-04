@@ -1,0 +1,3014 @@
+{
+ "file": "TESTFW.txt",
+ "program": {
+  "name": "TESTFW",
+  "start": "000000",
+  "length": "000028",
+  "entry": "000008"
+ },
+ "steps": [
+  {
+   "index": 0,
+   "line": 1,
+   "sourceLine": 1,
+   "address": "0000",
+   "statement": {
+    "label": "TESTFW",
+    "mnemonic": "START",
+    "operand": "0",
+    "comment": ""
+   },
+   "code": "",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    }
+   ],
+   "anatomy": {
+    "kind": "directive",
+    "format": null,
+    "fields": [],
+    "explanation": "Program TESTFW starts at 0000: LOCCTR is set to it."
+   }
+  },
+  {
+   "index": 1,
+   "line": 2,
+   "sourceLine": 2,
+   "address": "0000",
+   "statement": {
+    "label": "MSG",
+    "mnemonic": "BYTE",
+    "operand": "C'OK'",
+    "comment": ""
+   },
+   "code": "4F4B",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "byte",
+    "format": null,
+    "fields": [
+     {
+      "name": "byte 0",
+      "bits": 8,
+      "value": "01001111",
+      "hex": "4F",
+      "role": "constant"
+     },
+     {
+      "name": "byte 1",
+      "bits": 8,
+      "value": "01001011",
+      "hex": "4B",
+      "role": "constant"
+     }
+    ],
+    "explanation": "C'OK': 2 byte(s) of data, copied as is."
+   }
+  },
+  {
+   "index": 2,
+   "line": 3,
+   "sourceLine": 3,
+   "address": "0002",
+   "statement": {
+    "label": "RESULT",
+    "mnemonic": "RESW",
+    "operand": "1",
+    "comment": ""
+   },
+   "code": "",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "directive",
+    "format": null,
+    "fields": [],
+    "explanation": "Reserves 1 word(s) = 3 bytes. No object code; the T record is cut."
+   }
+  },
+  {
+   "index": 3,
+   "line": 4,
+   "sourceLine": 4,
+   "address": "0005",
+   "statement": {
+    "label": "PTR",
+    "mnemonic": "WORD",
+    "operand": "RESULT",
+    "comment": ""
+   },
+   "code": "000002",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "word",
+    "format": null,
+    "fields": [
+     {
+      "name": "value",
+      "bits": 24,
+      "value": "000000000000000000000010",
+      "hex": "000002",
+      "role": "address"
+     }
+    ],
+    "explanation": "Address of RESULT = 000002, needs relocation (mask 03F).",
+    "relocatable": true
+   }
+  },
+  {
+   "index": 4,
+   "line": 5,
+   "sourceLine": 5,
+   "address": "0008",
+   "statement": {
+    "label": "FIRST",
+    "mnemonic": "LDA",
+    "operand": "#5",
+    "comment": ""
+   },
+   "code": "010005",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "03",
+     "mask": "000",
+     "code": "010005",
+     "text": "T00000803000010005",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format3",
+    "format": 3,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "000000",
+      "hex": "00",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "x",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "b",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "p",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "e",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "disp",
+      "bits": 12,
+      "value": "000000000101",
+      "hex": "005",
+      "role": "displacement"
+     }
+    ],
+    "explanation": "immediate (n=0 i=1): the value 5 goes in disp as is (p=0).",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 5,
+   "line": 6,
+   "sourceLine": 6,
+   "address": "000B",
+   "statement": {
+    "label": "",
+    "mnemonic": "+STA",
+    "operand": "RESULT",
+    "comment": ""
+   },
+   "code": "0F100002",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format4",
+    "format": 4,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "000011",
+      "hex": "0C",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "x",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "b",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "p",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "e",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "address",
+      "bits": 20,
+      "value": "00000000000000000010",
+      "hex": "00002",
+      "role": "address"
+     }
+    ],
+    "explanation": "simple (n=1 i=1), e=1: address of RESULT = 00002, needs relocation (mask 01F).",
+    "relocatable": true
+   }
+  },
+  {
+   "index": 6,
+   "line": 7,
+   "sourceLine": 7,
+   "address": "000F",
+   "statement": {
+    "label": "",
+    "mnemonic": "&LDA",
+    "operand": "RESULT",
+    "comment": ""
+   },
+   "code": "000002",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format6",
+    "format": 6,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "000000",
+      "hex": "00",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "address",
+      "bits": 16,
+      "value": "0000000000000010",
+      "hex": "0002",
+      "role": "address"
+     }
+    ],
+    "explanation": "n=i=0 marks format 6: direct 16-bit address of RESULT = 0002, needs relocation (mask 00F).",
+    "relocatable": true
+   }
+  },
+  {
+   "index": 7,
+   "line": 8,
+   "sourceLine": 8,
+   "address": "0012",
+   "statement": {
+    "label": "",
+    "mnemonic": "&STA",
+    "operand": "DONE",
+    "comment": ""
+   },
+   "code": "0C0000",
+   "forward": true,
+   "error": null,
+   "events": [
+    {
+     "type": "forward",
+     "name": "DONE"
+    }
+   ],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012"
+     ]
+    }
+   ],
+   "literals": [],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "03",
+     "mask": "000",
+     "code": "0C0000",
+     "text": "T000012030000C0000",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format6",
+    "format": 6,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "000011",
+      "hex": "0C",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "address",
+      "bits": 16,
+      "value": "0000000000000000",
+      "hex": "0000",
+      "role": "address"
+     }
+    ],
+    "explanation": "n=i=0 marks format 6. DONE is not known yet: dummy address 0000, patched later.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 8,
+   "line": 9,
+   "sourceLine": 9,
+   "address": "0015",
+   "statement": {
+    "label": "",
+    "mnemonic": "ADD",
+    "operand": "=X'01'",
+    "comment": ""
+   },
+   "code": "1B2000",
+   "forward": true,
+   "error": null,
+   "events": [
+    {
+     "type": "forward",
+     "name": "=X'01'"
+    }
+   ],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012"
+     ]
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "06",
+     "mask": "000",
+     "code": "0C00001B2000",
+     "text": "T000012060000C00001B2000",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format3",
+    "format": 3,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "000110",
+      "hex": "18",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "x",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "b",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "p",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "e",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "disp",
+      "bits": 12,
+      "value": "000000000000",
+      "hex": "000",
+      "role": "displacement"
+     }
+    ],
+    "explanation": "=X'01' is not known yet: dummy displacement 000 with p=1, patched by a correction record.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 9,
+   "line": 10,
+   "sourceLine": 10,
+   "address": "0018",
+   "statement": {
+    "label": "",
+    "mnemonic": "JEQ",
+    "operand": "DONE",
+    "comment": ""
+   },
+   "code": "332000",
+   "forward": true,
+   "error": null,
+   "events": [
+    {
+     "type": "forward",
+     "name": "DONE"
+    }
+   ],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012",
+      "0018"
+     ]
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "09",
+     "mask": "000",
+     "code": "0C00001B2000332000",
+     "text": "T000012090000C00001B2000332000",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format3",
+    "format": 3,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "001100",
+      "hex": "30",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "x",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "b",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "p",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "e",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "disp",
+      "bits": 12,
+      "value": "000000000000",
+      "hex": "000",
+      "role": "displacement"
+     }
+    ],
+    "explanation": "DONE is not known yet: dummy displacement 000 with p=1, patched by a correction record.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 10,
+   "line": 11,
+   "sourceLine": 11,
+   "address": "001B",
+   "statement": {
+    "label": "PTR2",
+    "mnemonic": "WORD",
+    "operand": "DONE",
+    "comment": ""
+   },
+   "code": "000000",
+   "forward": true,
+   "error": null,
+   "events": [
+    {
+     "type": "forward",
+     "name": "DONE"
+    }
+   ],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012",
+      "0018",
+      "001B"
+     ]
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "0C",
+     "mask": "000",
+     "code": "0C00001B2000332000000000",
+     "text": "T0000120C0000C00001B2000332000000000",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "word",
+    "format": null,
+    "fields": [
+     {
+      "name": "value",
+      "bits": 24,
+      "value": "000000000000000000000000",
+      "hex": "000000",
+      "role": "address"
+     }
+    ],
+    "explanation": "DONE is not defined yet: written as 000000 and patched by a correction record.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 11,
+   "line": 12,
+   "sourceLine": 12,
+   "address": "001E",
+   "statement": {
+    "label": "",
+    "mnemonic": "FLOAT",
+    "operand": "",
+    "comment": ""
+   },
+   "code": "C0",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012",
+      "0018",
+      "001B"
+     ]
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "0D",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0",
+     "text": "T0000120D0000C00001B2000332000000000C0",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format1",
+    "format": 1,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 8,
+      "value": "11000000",
+      "hex": "C0",
+      "role": "opcode"
+     }
+    ],
+    "explanation": "FLOAT: the opcode alone, 1 byte.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 12,
+   "line": 13,
+   "sourceLine": 13,
+   "address": "001F",
+   "statement": {
+    "label": "",
+    "mnemonic": "CLEAR",
+    "operand": "X",
+    "comment": ""
+   },
+   "code": "B410",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012",
+      "0018",
+      "001B"
+     ]
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "0F",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0B410",
+     "text": "T0000120F0000C00001B2000332000000000C0B410",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format2",
+    "format": 2,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 8,
+      "value": "10110100",
+      "hex": "B4",
+      "role": "opcode"
+     },
+     {
+      "name": "r1",
+      "bits": 4,
+      "value": "0001",
+      "hex": "1",
+      "role": "register"
+     },
+     {
+      "name": "r2",
+      "bits": 4,
+      "value": "0000",
+      "hex": "0",
+      "role": "register"
+     }
+    ],
+    "explanation": "Registers X = 1.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 13,
+   "line": 14,
+   "sourceLine": 14,
+   "address": "0021",
+   "statement": {
+    "label": "",
+    "mnemonic": "ADDK",
+    "operand": "X,5",
+    "comment": ""
+   },
+   "code": "F81005",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": null,
+     "defined": false,
+     "pending": [
+      "0012",
+      "0018",
+      "001B"
+     ]
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "12",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0B410F81005",
+     "text": "T000012120000C00001B2000332000000000C0B410F81005",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format5",
+    "format": 5,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 8,
+      "value": "11111000",
+      "hex": "F8",
+      "role": "opcode"
+     },
+     {
+      "name": "reg",
+      "bits": 4,
+      "value": "0001",
+      "hex": "1",
+      "role": "register"
+     },
+     {
+      "name": "0000",
+      "bits": 4,
+      "value": "0000",
+      "hex": "0",
+      "role": "zero"
+     },
+     {
+      "name": "const",
+      "bits": 8,
+      "value": "00000101",
+      "hex": "05",
+      "role": "constant"
+     }
+    ],
+    "explanation": "ADDK: register X = 1, constant 5 in the last byte.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 14,
+   "line": 15,
+   "sourceLine": 15,
+   "address": "0024",
+   "statement": {
+    "label": "DONE",
+    "mnemonic": "RSUB",
+    "operand": "",
+    "comment": ""
+   },
+   "code": "4F0000",
+   "forward": false,
+   "error": null,
+   "events": [
+    {
+     "type": "resolve",
+     "name": "DONE",
+     "count": 3
+    }
+   ],
+   "notes": [
+    "DONE defined at 000024: 3 correction(s)"
+   ],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": "0024",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": null,
+     "placed": false,
+     "pending": [
+      "0015"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "12",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0B410F81005",
+     "text": "T000012120000C00001B2000332000000000C0B410F81005",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "03",
+     "mask": "00F",
+     "code": "0C0024",
+     "text": "T0000120300F0C0024",
+     "open": false,
+     "correction": true,
+     "new": true,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 7
+    },
+    {
+     "type": "T",
+     "start": "000018",
+     "length": "03",
+     "mask": "000",
+     "code": "332009",
+     "text": "T00001803000332009",
+     "open": false,
+     "correction": true,
+     "new": true,
+     "relocated": [],
+     "patches": 9
+    },
+    {
+     "type": "T",
+     "start": "00001B",
+     "length": "03",
+     "mask": "03F",
+     "code": "000024",
+     "text": "T00001B0303F000024",
+     "open": false,
+     "correction": true,
+     "new": true,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 10
+    },
+    {
+     "type": "T",
+     "start": "000024",
+     "length": "03",
+     "mask": "000",
+     "code": "4F0000",
+     "text": "T000024030004F0000",
+     "open": true,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    }
+   ],
+   "anatomy": {
+    "kind": "format3",
+    "format": 3,
+    "fields": [
+     {
+      "name": "opcode",
+      "bits": 6,
+      "value": "010011",
+      "hex": "4C",
+      "role": "opcode"
+     },
+     {
+      "name": "n",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "i",
+      "bits": 1,
+      "value": "1",
+      "hex": "1",
+      "role": "flag"
+     },
+     {
+      "name": "x",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "b",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "p",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "e",
+      "bits": 1,
+      "value": "0",
+      "hex": "0",
+      "role": "flag"
+     },
+     {
+      "name": "disp",
+      "bits": 12,
+      "value": "000000000000",
+      "hex": "000",
+      "role": "displacement"
+     }
+    ],
+    "explanation": "RSUB: no operand, n=1 i=1, displacement 0.",
+    "relocatable": false
+   }
+  },
+  {
+   "index": 15,
+   "line": 16,
+   "sourceLine": 16,
+   "address": "0027",
+   "statement": {
+    "label": "",
+    "mnemonic": "LTORG",
+    "operand": "",
+    "comment": ""
+   },
+   "code": "",
+   "forward": false,
+   "error": null,
+   "events": [
+    {
+     "type": "pool",
+     "names": [
+      "=X'01'"
+     ]
+    }
+   ],
+   "notes": [
+    "literal pool placed at 000027"
+   ],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": "0024",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": "0027",
+     "placed": true,
+     "pending": []
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000000",
+     "text": "HTESTFW000000000000"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "12",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0B410F81005",
+     "text": "T000012120000C00001B2000332000000000C0B410F81005",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "03",
+     "mask": "00F",
+     "code": "0C0024",
+     "text": "T0000120300F0C0024",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 7
+    },
+    {
+     "type": "T",
+     "start": "000018",
+     "length": "03",
+     "mask": "000",
+     "code": "332009",
+     "text": "T00001803000332009",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [],
+     "patches": 9
+    },
+    {
+     "type": "T",
+     "start": "00001B",
+     "length": "03",
+     "mask": "03F",
+     "code": "000024",
+     "text": "T00001B0303F000024",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 10
+    },
+    {
+     "type": "T",
+     "start": "000024",
+     "length": "04",
+     "mask": "000",
+     "code": "4F000001",
+     "text": "T000024040004F000001",
+     "open": false,
+     "correction": false,
+     "new": true,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000015",
+     "length": "03",
+     "mask": "000",
+     "code": "1B200F",
+     "text": "T000015030001B200F",
+     "open": false,
+     "correction": true,
+     "new": true,
+     "relocated": [],
+     "patches": 8
+    }
+   ],
+   "anatomy": {
+    "kind": "directive",
+    "format": null,
+    "fields": [],
+    "explanation": "Places every waiting literal here, then writes their correction records."
+   }
+  },
+  {
+   "index": 16,
+   "line": 17,
+   "sourceLine": 17,
+   "address": "0028",
+   "statement": {
+    "label": "",
+    "mnemonic": "END",
+    "operand": "FIRST",
+    "comment": ""
+   },
+   "code": "",
+   "forward": false,
+   "error": null,
+   "events": [],
+   "notes": [],
+   "symbols": [
+    {
+     "name": "MSG",
+     "address": "0000",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "RESULT",
+     "address": "0002",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR",
+     "address": "0005",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "FIRST",
+     "address": "0008",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "DONE",
+     "address": "0024",
+     "defined": true,
+     "pending": []
+    },
+    {
+     "name": "PTR2",
+     "address": "001B",
+     "defined": true,
+     "pending": []
+    }
+   ],
+   "literals": [
+    {
+     "text": "=X'01'",
+     "length": 1,
+     "address": "0027",
+     "placed": true,
+     "pending": []
+    }
+   ],
+   "records": [
+    {
+     "type": "H",
+     "name": "TESTFW",
+     "start": "000000",
+     "length": "000028",
+     "text": "HTESTFW000000000028"
+    },
+    {
+     "type": "T",
+     "start": "000000",
+     "length": "02",
+     "mask": "000",
+     "code": "4F4B",
+     "text": "T000000020004F4B",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000005",
+     "length": "03",
+     "mask": "03F",
+     "code": "000002",
+     "text": "T0000050303F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000008",
+     "length": "07",
+     "mask": "01F",
+     "code": "0100050F100002",
+     "text": "T0000080701F0100050F100002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "00000F",
+     "length": "03",
+     "mask": "00F",
+     "code": "000002",
+     "text": "T00000F0300F000002",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "12",
+     "mask": "000",
+     "code": "0C00001B2000332000000000C0B410F81005",
+     "text": "T000012120000C00001B2000332000000000C0B410F81005",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000012",
+     "length": "03",
+     "mask": "00F",
+     "code": "0C0024",
+     "text": "T0000120300F0C0024",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 7
+    },
+    {
+     "type": "T",
+     "start": "000018",
+     "length": "03",
+     "mask": "000",
+     "code": "332009",
+     "text": "T00001803000332009",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [],
+     "patches": 9
+    },
+    {
+     "type": "T",
+     "start": "00001B",
+     "length": "03",
+     "mask": "03F",
+     "code": "000024",
+     "text": "T00001B0303F000024",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "patches": 10
+    },
+    {
+     "type": "T",
+     "start": "000024",
+     "length": "04",
+     "mask": "000",
+     "code": "4F000001",
+     "text": "T000024040004F000001",
+     "open": false,
+     "correction": false,
+     "new": false,
+     "relocated": [],
+     "patches": null
+    },
+    {
+     "type": "T",
+     "start": "000015",
+     "length": "03",
+     "mask": "000",
+     "code": "1B200F",
+     "text": "T000015030001B200F",
+     "open": false,
+     "correction": true,
+     "new": false,
+     "relocated": [],
+     "patches": 8
+    },
+    {
+     "type": "E",
+     "entry": "000008",
+     "text": "E000008",
+     "new": true
+    }
+   ],
+   "anatomy": {
+    "kind": "directive",
+    "format": null,
+    "fields": [],
+    "explanation": "End of program; entry point is FIRST."
+   }
+  }
+ ],
+ "objectProgram": [
+  "HTESTFW000000000028",
+  "T000000020004F4B",
+  "T0000050303F000002",
+  "T0000080701F0100050F100002",
+  "T00000F0300F000002",
+  "T000012120000C00001B2000332000000000C0B410F81005",
+  "T0000120300F0C0024",
+  "T00001803000332009",
+  "T00001B0303F000024",
+  "T000024040004F000001",
+  "T000015030001B200F",
+  "E000008"
+ ],
+ "errors": [],
+ "report": [
+  {
+   "label": "MSG",
+   "line": 2,
+   "moved": true,
+   "reason": "",
+   "blockerLine": null,
+   "blockerText": null
+  },
+  {
+   "label": "RESULT",
+   "line": 3,
+   "moved": true,
+   "reason": "",
+   "blockerLine": null,
+   "blockerText": null
+  },
+  {
+   "label": "PTR",
+   "line": 4,
+   "moved": false,
+   "reason": "WORD with a label (or non-decimal) operand is never moved",
+   "blockerLine": null,
+   "blockerText": null
+  },
+  {
+   "label": "PTR2",
+   "line": 11,
+   "moved": false,
+   "reason": "WORD with a label (or non-decimal) operand is never moved",
+   "blockerLine": null,
+   "blockerText": null
+  }
+ ],
+ "originalSource": [
+  "TESTFW  START   0",
+  "MSG     BYTE    C'OK'",
+  "RESULT  RESW    1",
+  "PTR     WORD    RESULT",
+  "FIRST   LDA     #5",
+  "        +STA    RESULT",
+  "        &LDA    RESULT",
+  "        &STA    DONE",
+  "        ADD     =X'01'",
+  "        JEQ     DONE",
+  "PTR2    WORD    DONE",
+  "        FLOAT",
+  "        CLEAR   X",
+  "        ADDK    X,5",
+  "DONE    RSUB",
+  "        LTORG",
+  "        END     FIRST"
+ ],
+ "rearrangedSource": [
+  "TESTFW  START   0",
+  "MSG     BYTE    C'OK'",
+  "RESULT  RESW    1",
+  "PTR     WORD    RESULT",
+  "FIRST   LDA     #5",
+  "        +STA    RESULT",
+  "        &LDA    RESULT",
+  "        &STA    DONE",
+  "        ADD     =X'01'",
+  "        JEQ     DONE",
+  "PTR2    WORD    DONE",
+  "        FLOAT",
+  "        CLEAR   X",
+  "        ADDK    X,5",
+  "DONE    RSUB",
+  "        LTORG",
+  "        END     FIRST"
+ ]
+}

@@ -1,0 +1,110 @@
+/* Design tokens: the only place colours, spacing, radii and fonts are defined.
+   Colour carries meaning and means the same thing everywhere:
+     amber  = pending forward reference      green = resolved / patched
+     violet = literal                        cyan  = needs relocation
+     red    = error                          everything else is neutral */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
+
+  --topbar-h: 48px;
+  --rail-w: 52px;
+  --playback-h: 56px;
+
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0D12;
+  --surface: #131720;
+  --surface-2: #191E29;
+  --surface-3: #202634;
+  --border: rgba(255, 255, 255, .07);
+  --border-strong: rgba(255, 255, 255, .13);
+  --text: #E7E9EE;
+  --text-2: #A4AAB6;
+  --text-3: #6B7383;
+  --row-hover: rgba(255, 255, 255, .035);
+  --row-current: rgba(255, 255, 255, .075);
+  --current-bar: #E7E9EE;
+  --focus: rgba(255, 255, 255, .35);
+  --shadow: 0 12px 40px rgba(0, 0, 0, .45);
+
+  --amber: #F2AE45;
+  --green: #45C98C;
+  --violet: #A98BFA;
+  --cyan: #42C7DB;
+  --red: #F06363;
+  --amber-bg: rgba(242, 174, 69, .12);
+  --green-bg: rgba(69, 201, 140, .12);
+  --violet-bg: rgba(169, 139, 250, .13);
+  --cyan-bg: rgba(66, 199, 219, .12);
+  --red-bg: rgba(240, 99, 99, .12);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F5F8;
+  --surface: #FFFFFF;
+  --surface-2: #F6F7F9;
+  --surface-3: #ECEEF2;
+  --border: rgba(16, 22, 34, .09);
+  --border-strong: rgba(16, 22, 34, .17);
+  --text: #121620;
+  --text-2: #4D5565;
+  --text-3: #8A91A0;
+  --row-hover: rgba(16, 22, 34, .035);
+  --row-current: rgba(16, 22, 34, .07);
+  --current-bar: #121620;
+  --focus: rgba(16, 22, 34, .35);
+  --shadow: 0 12px 40px rgba(16, 22, 34, .14);
+
+  --amber: #B06D0A;
+  --green: #18885A;
+  --violet: #6D4FD1;
+  --cyan: #0B7F92;
+  --red: #CF3436;
+  --amber-bg: rgba(176, 109, 10, .10);
+  --green-bg: rgba(24, 136, 90, .10);
+  --violet-bg: rgba(109, 79, 209, .10);
+  --cyan-bg: rgba(11, 127, 146, .10);
+  --red-bg: rgba(207, 52, 54, .10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}

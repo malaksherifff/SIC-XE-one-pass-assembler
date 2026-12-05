@@ -281,7 +281,7 @@ Line 15   (source line  15)  LOCCTR 0024   DONE    RSUB
     T000024030004F0000   (open)
 ----------------------------------------------------------------------
 Line 16   (source line  16)  LOCCTR 0027   LTORG
-  Object code: -
+  Object code: 01
   literal pool placed at 000027
   SYMTAB
     Name     Address  Defined  Pending refs

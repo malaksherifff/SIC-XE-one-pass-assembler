@@ -125,7 +125,7 @@ class Assembler:
         length = self.locctr - self.start_address
         lines = self.writer.finish(length, entry)
         if end_statement is not None:
-            self._record_step(end_statement, end_address, b"", records=lines)
+            self._record_step(end_statement, end_address, self.end_pool, records=lines)
         return AssemblyResult(name, self.start_address, length, entry,
                               lines, self.steps, self.errors)
 
@@ -138,8 +138,7 @@ class Assembler:
             self._error(statement.line_number, "START must be the first statement")
             return b""
         if mnemonic == "LTORG":
-            self._place_pool()
-            return b""
+            return self._place_pool()                # the pool bytes are this line's code (R7)
 
         size, _ = statement_size(statement)
         if mnemonic in OPTAB and self.first_instruction is None:
@@ -185,24 +184,28 @@ class Assembler:
 
     # ---- literals and END ----
 
-    def _place_pool(self) -> None:
-        """At LTORG and END: write the pool, flush, then the literal corrections."""
+    def _place_pool(self) -> bytes:
+        """At LTORG and END: write the pool, flush, then the literal corrections.
+        Returns the pool bytes, shown as the object code of the LTORG/END line."""
         items, new_locctr = place_pool(self.littab, self.locctr)
         if not items:
-            return
+            return b""
         self._notes.append(f"literal pool placed at {self.locctr:06X}")
+        pool = b""
         for item in items:
             if item.data is not None:
                 self.writer.add(item.address, item.data)
+                pool += item.data
         self.locctr = new_locctr
         self.writer.flush()
         for item in items:                           # pool order, then reference order
             for reference in item.references:
                 self._correct(reference)
+        return pool
 
     def _finish(self, end_statement: Statement | None) -> int:
         """At END: pool, undefined symbols, entry point. Returns the entry address."""
-        self._place_pool()
+        self.end_pool = self._place_pool()           # shown as the END line's code (R7)
         for name in self.symtab.undefined_names():
             for reference in self.symtab.get(name).references:
                 self._error(reference.statement.line_number, f"undefined symbol {name}")

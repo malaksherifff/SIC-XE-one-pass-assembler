@@ -86,6 +86,16 @@ class TestSmallPrograms(unittest.TestCase):
             "T00000003000032000",           # correction for LDA
             "E000000",
         ])
+        self.assertEqual(result.steps[-1].code, "454F46")   # END line shows its pool (R7)
+
+    def test_ltorg_line_shows_the_pool_bytes(self):
+        result = run("TEST    START   0\n"
+                     "        LDA     =X'01'\n"
+                     "        LTORG\n"
+                     "        END\n")
+        ltorg = result.steps[2]
+        self.assertEqual(ltorg.code, "01")                  # R7: the object code produced
+        self.assertEqual(result.steps[-1].code, "")         # nothing left for END
 
 
 if __name__ == "__main__":

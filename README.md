@@ -135,8 +135,6 @@ docs/               course specification
 output/             generated files
 ```
 
-`model/errors.py`, `model/forward_refs.py` and `tests/test_forward_refs.py` are empty placeholders: forward references live in `tables.py` and `assembler.py`, and errors are plain `"line N: message"` strings.
-
 ## Modules
 
 **`optab.py`.** `OPTAB` maps each mnemonic to `Instruction(opcode, format, size)`. Formats 1, 2, 3 and 5 are written by hand; a loop adds `+NAME` (format 4) and `&NAME` (format 6) for every format 3 instruction, 137 entries in all. `REGTAB` holds the register numbers.

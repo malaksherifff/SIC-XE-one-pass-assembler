@@ -115,6 +115,22 @@ class TestApi(unittest.TestCase):
         self.assertEqual(api.initial()["program"]["name"], "TESTFW")
         self.assertEqual(api.reassemble()["file"], api.initial()["file"])
 
+    def test_samples_are_the_input_programs(self):
+        names = [s["name"] for s in Api().samples()]
+        self.assertIn("TESTFW.txt", names)
+        self.assertNotIn("TESTFW_expected_obj.txt", names)
+
+    def test_open_sample_only_opens_listed_files(self):
+        api = Api()
+        self.assertEqual(api.open_sample("TESTFW.txt")["program"]["name"], "TESTFW")
+        self.assertIsNone(api.open_sample("../main.py"))
+
+    def test_open_text_assembles_a_dropped_file(self):
+        api = Api()
+        data = api.open_text("sub/dropped.txt", Path(TESTFW).read_text(encoding="utf-8"))
+        self.assertEqual(data["file"], "dropped.txt")
+        self.assertEqual(api.reassemble()["program"]["name"], "TESTFW")   # re-assemble uses the saved copy
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -162,7 +162,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: var(--sp-2); height: 36px; padding: 0 var(--sp-2) 0 var(--sp-3);
   cursor: pointer; user-select: none;
 }
-.drawer-body { max-height: 160px; overflow: auto; border-top: 1px solid var(--border); }
+.drawer-body { max-height: 280px; overflow: auto; border-top: 1px solid var(--border); }
 .drawer:not(.open) .drawer-body { display: none; }
 
 /* ---- playback bar ---- */
@@ -240,3 +240,53 @@ button.chip:hover { filter: brightness(1.15); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .btn.sm { height: 26px; padding: 0 var(--sp-2); font-size: var(--fs-sm); }
 .btn.icon-only.sm { width: 26px; padding: 0; }
+
+/* ---- start screen ---- */
+.brand[data-act] { cursor: pointer; border-radius: var(--radius-sm); }
+.brand[data-act]:hover .mark { border-color: var(--text-3); }
+.start {
+  position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 40;
+  display: none; overflow: auto; background: var(--bg);
+}
+.start.open { display: grid; place-items: start center; }
+.start-inner { width: min(880px, 100% - 48px); padding: 56px 0 40px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.start-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-2); animation: start-in 500ms var(--ease) both; }
+.start-mark { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--green);
+  background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 0 40px var(--green-bg); }
+.start-mark .icon { width: 26px; height: 26px; }
+.start-hero h1 { margin: var(--sp-2) 0 0; font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+.start-hero p { margin: 0; max-width: 560px; color: var(--text-2); line-height: 1.6; }
+.start-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px; margin-top: var(--sp-3);
+  color: var(--text); font: inherit; cursor: pointer;
+  background: var(--surface); border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  animation: start-in 500ms 60ms var(--ease) both;
+}
+.start-drop .icon { color: var(--text-2); }
+.start-drop:hover, body.dragging .start-drop { border-color: var(--green); background: var(--green-bg); }
+body.dragging .start-drop .icon { color: var(--green); }
+.start-head { display: flex; align-items: center; margin-top: var(--sp-3); font-size: var(--fs-sm); font-weight: 600;
+  color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.start-head .btn { text-transform: none; letter-spacing: 0; }
+.start-samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.start-sample {
+  display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); text-align: left;
+  color: var(--text); font: inherit; font-size: var(--fs-sm); line-height: 1.5; cursor: pointer;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  animation: start-in 450ms var(--ease) both;
+}
+.start-sample:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.start-sample-head { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-md); }
+.start-go { margin-top: auto; display: flex; align-items: center; gap: 2px; color: var(--text-2); font-weight: 600; }
+.start-sample:hover .start-go { color: var(--green); }
+.start-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-4); font-size: var(--fs-sm); }
+.start-keys .kbd { margin-right: 3px; }
+body.dragging::after {                                  /* dropping works on any screen */
+  content: "Drop to assemble"; position: fixed; inset: 8px; z-index: 60; pointer-events: none;
+  display: grid; place-items: center; font-size: var(--fs-xl); font-weight: 600; color: var(--green);
+  border: 2px dashed var(--green); border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+@keyframes start-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .start-hero, .start-drop, .start-sample { animation: none; } }

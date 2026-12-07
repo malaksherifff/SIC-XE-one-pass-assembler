@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+from controller.troubleshoot import explain
 from model.anatomy import anatomy
 from model.assembler import AssemblyResult, Step, assemble_file
 from model.parser import parse_line
@@ -134,7 +135,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
         match = ERROR_LINE.match(error)
         line = int(match.group(1)) if match else None
         step = next((s["index"] for s in steps if s["sourceLine"] == line), None)
-        errors.append({"line": line, "message": match.group(2) if match else error, "step": step})
+        message = match.group(2) if match else error
+        errors.append({"line": line, "message": message, "step": step, "help": explain(message)})
 
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {

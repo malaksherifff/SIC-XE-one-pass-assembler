@@ -13248,137 +13248,299 @@
   {
    "line": 27,
    "message": "bad hex digit in X'GZ'",
-   "step": 1
+   "step": 1,
+   "help": {
+    "rule": "R8 \u00b7 BYTE / literals",
+    "title": "Bad hex digit",
+    "why": "X'...' may only contain 0\u20139 and A\u2013F.",
+    "fix": "Fix the digits in X'GZ'."
+   }
   },
   {
    "line": 28,
    "message": "bad operand for RESW: ABC",
-   "step": 2
+   "step": 2,
+   "help": {
+    "rule": "R8 \u00b7 Directives",
+    "title": "Bad operand",
+    "why": "RESW needs a decimal number (WORD can also hold a label).",
+    "fix": "Write a decimal number, e.g. RESW 1."
+   }
   },
   {
    "line": 29,
    "message": "bad operand for RESB: -4",
-   "step": 3
+   "step": 3,
+   "help": {
+    "rule": "R8 \u00b7 Directives",
+    "title": "Bad operand",
+    "why": "RESB needs a decimal number (WORD can also hold a label).",
+    "fix": "Write a decimal number, e.g. RESB 1."
+   }
   },
   {
    "line": 30,
    "message": "missing operand for BYTE",
-   "step": 4
+   "step": 4,
+   "help": {
+    "rule": "R8",
+    "title": "Missing operand",
+    "why": "BYTE needs an operand.",
+    "fix": "Add the operand after BYTE."
+   }
   },
   {
    "line": 7,
    "message": "format 3 displacement -70027 is out of range (-2048 to 2047)",
-   "step": 15
+   "step": 15,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70027.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 8,
    "message": "format 3 displacement -70027 is out of range (-2048 to 2047)",
-   "step": 16
+   "step": 16,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70027.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 9,
    "message": "format 3 displacement -70027 is out of range (-2048 to 2047)",
-   "step": 17
+   "step": 17,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70027.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 10,
    "message": "format 3 displacement -70027 is out of range (-2048 to 2047)",
-   "step": 18
+   "step": 18,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70027.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 11,
    "message": "format 3 displacement -70027 is out of range (-2048 to 2047)",
-   "step": 19
+   "step": 19,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70027.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 12,
    "message": "format 3 displacement -70025 is out of range (-2048 to 2047)",
-   "step": 20
+   "step": 20,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70025.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 21,
    "message": "unknown instruction FOO",
-   "step": 27
+   "step": 27,
+   "help": {
+    "rule": "R8 \u00b7 OPTAB",
+    "title": "Unknown instruction",
+    "why": "The mnemonic is not in the opcode table: the standard SIC/XE table without SIO, HIO and TIO, plus ADDK and SUBK.",
+    "fix": "Check the spelling of FOO, or use a supported instruction."
+   }
   },
   {
    "line": 22,
    "message": "duplicate label FIRST",
-   "step": 28
+   "step": 28,
+   "help": {
+    "rule": "R2 / R8 \u00b7 SYMTAB",
+    "title": "Duplicate label",
+    "why": "Each label can be defined once. The first definition keeps its address; this one is an error.",
+    "fix": "Rename one of the two FIRST labels."
+   }
   },
   {
    "line": 23,
    "message": "prefix + is not allowed on CLEAR",
-   "step": 29
+   "step": 29,
+   "help": {
+    "rule": "R8 \u00b7 Section 3",
+    "title": "Prefix on the wrong format",
+    "why": "+ (format 4) and & (format 6) only exist for format 3 instructions. A prefix on a format 1, 2 or 5 instruction is an error.",
+    "fix": "Remove the + from CLEAR."
+   }
   },
   {
    "line": 24,
    "message": "prefix & is not allowed on ADDR",
-   "step": 30
+   "step": 30,
+   "help": {
+    "rule": "R8 \u00b7 Section 3",
+    "title": "Prefix on the wrong format",
+    "why": "+ (format 4) and & (format 6) only exist for format 3 instructions. A prefix on a format 1, 2 or 5 instruction is an error.",
+    "fix": "Remove the & from ADDR."
+   }
   },
   {
    "line": 25,
    "message": "prefix + is not allowed on ADDK",
-   "step": 31
+   "step": 31,
+   "help": {
+    "rule": "R8 \u00b7 Section 3",
+    "title": "Prefix on the wrong format",
+    "why": "+ (format 4) and & (format 6) only exist for format 3 instructions. A prefix on a format 1, 2 or 5 instruction is an error.",
+    "fix": "Remove the + from ADDK."
+   }
   },
   {
    "line": 26,
    "message": "odd number of hex digits in X'ABC'",
-   "step": 32
+   "step": 32,
+   "help": {
+    "rule": "R8 \u00b7 BYTE / literals",
+    "title": "Odd number of hex digits",
+    "why": "X'...' is read two hex digits per byte, so it needs an even number of digits.",
+    "fix": "Add a leading 0, e.g. X'0ABC' instead of X'ABC'."
+   }
   },
   {
    "line": 33,
    "message": "ADDK constant must be 0 to 255, got 300",
-   "step": 33
+   "step": 33,
+   "help": {
+    "rule": "R8 \u00b7 Format 5",
+    "title": "Format 5 constant out of range",
+    "why": "The constant is the third byte of the instruction, so it must be 0 to 255. Got 300.",
+    "fix": "Use a constant from 0 to 255 (split a bigger value into several ADDK)."
+   }
   },
   {
    "line": 34,
    "message": "register Q is not allowed in SUBK (use A, X, L, B, S or T)",
-   "step": 34
+   "step": 34,
+   "help": {
+    "rule": "R8 \u00b7 Format 5",
+    "title": "Format 5 register",
+    "why": "ADDK and SUBK accept only A, X, L, B, S or T.",
+    "fix": "Replace Q with one of A, X, L, B, S, T."
+   }
   },
   {
    "line": 35,
    "message": "format 6 cannot use ,X, # or @",
-   "step": 35
+   "step": 35,
+   "help": {
+    "rule": "R8 \u00b7 Format 6",
+    "title": "Format 6 addressing",
+    "why": "Format 6 has n = i = 0 and no x bit, so there is no indexed (,X), immediate (#) or indirect (@) addressing.",
+    "fix": "Remove ,X / # / @, or use format 3 or 4 instead of &."
+   }
   },
   {
    "line": 37,
    "message": "format 6 cannot use ,X, # or @",
-   "step": 37
+   "step": 37,
+   "help": {
+    "rule": "R8 \u00b7 Format 6",
+    "title": "Format 6 addressing",
+    "why": "Format 6 has n = i = 0 and no x bit, so there is no indexed (,X), immediate (#) or indirect (@) addressing.",
+    "fix": "Remove ,X / # / @, or use format 3 or 4 instead of &."
+   }
   },
   {
    "line": 38,
    "message": "format 6 cannot use ,X, # or @",
-   "step": 38
+   "step": 38,
+   "help": {
+    "rule": "R8 \u00b7 Format 6",
+    "title": "Format 6 addressing",
+    "why": "Format 6 has n = i = 0 and no x bit, so there is no indexed (,X), immediate (#) or indirect (@) addressing.",
+    "fix": "Remove ,X / # / @, or use format 3 or 4 instead of &."
+   }
   },
   {
    "line": 40,
    "message": "format 3 displacement -70076 is out of range (-2048 to 2047)",
-   "step": 40
+   "step": 40,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70076.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
+   }
   },
   {
    "line": 13,
    "message": "format 3 displacement 4194 is out of range (-2048 to 2047) (correction not written)",
-   "step": 21
+   "step": 21,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 4194 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it."
+   }
   },
   {
    "line": 36,
    "message": "format 6 address 233EC is above FFFF (correction not written)",
-   "step": 36
+   "step": 36,
+   "help": {
+    "rule": "R4.4 \u00b7 Format 6",
+    "title": "Format 6 correction above FFFF",
+    "why": "Format 6 holds a 16-bit address (0000\u2013FFFF). When the symbol was defined its address was 233EC, so the correction cannot be written.",
+    "fix": "Use format 4 (+) for addresses above FFFF."
+   }
   },
   {
    "line": 14,
    "message": "format 3 displacement 70202 is out of range (-2048 to 2047) (correction not written)",
-   "step": 22
+   "step": 22,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 70202 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it."
+   }
   },
   {
    "line": 15,
    "message": "format 3 displacement 70201 is out of range (-2048 to 2047) (correction not written)",
-   "step": 23
+   "step": 23,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 70201 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it."
+   }
   },
   {
    "line": 39,
    "message": "undefined symbol NOWHERE",
-   "step": 39
+   "step": 39,
+   "help": {
+    "rule": "R4.5 \u00b7 R8",
+    "title": "Undefined symbol at END",
+    "why": "NOWHERE was used but never defined as a label. At END every symbol still undefined is an error, and its dummy zeros are never corrected.",
+    "fix": "Define NOWHERE as a label, or fix the spelling of the operand."
+   }
   }
  ],
  "report": [

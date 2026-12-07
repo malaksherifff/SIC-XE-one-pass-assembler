@@ -2,6 +2,7 @@
 import { registry } from "./core/registry.js";
 
 const commands = [
+  { id: "file.home", title: "Start screen", group: "File", icon: "layers", run: (c) => c.actions.home() },
   { id: "file.open", title: "Open source file…", group: "File", shortcut: "Ctrl O", icon: "folder", run: (c) => c.actions.open() },
   { id: "file.reassemble", title: "Re-assemble", group: "File", icon: "refresh", run: (c) => c.actions.reassemble() },
   { id: "file.export", title: "Export deliverables", group: "File", icon: "download", run: (c) => c.actions.export() },

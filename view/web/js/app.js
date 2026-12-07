@@ -6,6 +6,7 @@ import { LayoutHost, updatePanels } from "./core/layout.js";
 import { bridge } from "./core/bridge.js";
 import { mountTopbar, mountRail, mountDrawer, mountPlayback } from "./shell/chrome.js";
 import { mountPalette } from "./shell/palette.js";
+import { mountStart } from "./shell/start.js";
 
 const params = new URLSearchParams(location.search);
 const savedTheme = (() => { try { return localStorage.getItem("sicxe.theme"); } catch { return null; } })();
@@ -18,6 +19,7 @@ const store = createStore({
   theme: savedTheme || "dark",
   playing: false,
   speed: 1,
+  home: false,                                           // start screen shown over a loaded file
 });
 
 const hosts = new Map();                                 // viewId -> LayoutHost
@@ -45,7 +47,7 @@ function load(data) {
   if (!data) return;
   const last = data.steps.length - 1;
   const wanted = params.has("step") ? +params.get("step") : Math.min(9, last);
-  store.set({ data, step: Math.max(0, Math.min(wanted, last)), selection: null });
+  store.set({ data, step: Math.max(0, Math.min(wanted, last)), selection: null, home: false, playing: false });
 }
 
 // ---- small notice at the bottom of the screen ----
@@ -79,6 +81,13 @@ Object.assign(ctx.actions, {
     if (!(await bridge.isDesktop())) return toast(NEEDS_APP);
     load(await bridge.open());
   },
+  async openSample(name) { load(await bridge.openSample(name)); },
+  async openText(name, text) {
+    if (!(await bridge.isDesktop())) return toast(NEEDS_APP);
+    load(await bridge.openText(name, text));
+  },
+  home() { store.set({ home: true, playing: false }); },
+  closeHome() { if (store.get().data) store.set({ home: false }); },
   async reassemble() {
     if (!(await bridge.isDesktop())) return toast(NEEDS_APP);
     const step = store.get().step;
@@ -136,6 +145,7 @@ const chrome = [
   mountRail(document.querySelector(".rail"), ctx),
   (drawer = mountDrawer(document.querySelector(".drawer"), ctx)),
   mountPlayback(document.querySelector(".playback"), ctx),
+  mountStart(document.querySelector(".start"), ctx),
 ];
 palette = mountPalette(ctx);
 
@@ -184,6 +194,7 @@ window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && key === "k") { e.preventDefault(); palette.open(); return; }
   if ((e.ctrlKey || e.metaKey) && key === "o") { e.preventDefault(); ctx.actions.open(); return; }
   if (e.target.closest?.("input, textarea, .palette-backdrop.open") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (store.get().home || !store.get().data) { if (e.key === "Escape") ctx.actions.closeHome(); return; }
   const keys = {
     ArrowRight: ctx.actions.forward, ArrowDown: ctx.actions.forward,
     ArrowLeft: ctx.actions.back, ArrowUp: ctx.actions.back,

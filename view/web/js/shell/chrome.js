@@ -10,7 +10,7 @@ const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 
 export function mountTopbar(el, ctx) {
   el.innerHTML = `
-    <div class="brand"><span class="mark">${icon("binary", "sm")}</span>SIC/XE Assembler</div>
+    <div class="brand" data-act="home" title="Start screen" role="button"><span class="mark">${icon("binary", "sm")}</span>SIC/XE Assembler</div>
     <span class="divider-v"></span>
     <div class="file-chip">${icon("fileCode", "sm")}<span data-file class="mono">no file</span></div>
     <div class="meta" data-meta></div>
@@ -76,9 +76,18 @@ export function mountDrawer(el, ctx) {
   const toggle = () => el.classList.toggle("open");
   head.addEventListener("click", toggle);
   head.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  // clicking an error jumps to its line and opens its explanation (one open at a time)
   body.addEventListener("click", (e) => {
-    const row = e.target.closest("[data-step]");
-    if (row) ctx.actions.goto(+row.dataset.step);
+    const row = e.target.closest(".err");
+    if (!row) return;
+    const wasOpen = row.classList.contains("open");
+    body.querySelectorAll(".err.open").forEach((r) => r.classList.remove("open"));
+    if (!wasOpen) row.classList.add("open");
+    if (row.dataset.step !== "") {
+      const debuggerView = registry.views()[0].id;
+      if (ctx.store.get().view !== debuggerView) ctx.actions.setView(debuggerView);
+      ctx.actions.gotoByHand(+row.dataset.step);
+    }
   });
   return {
     toggle,
@@ -87,13 +96,22 @@ export function mountDrawer(el, ctx) {
       const errors = state.data ? state.data.errors : [];
       head.innerHTML = errors.length
         ? `<span style="color:var(--red)">${icon("alert", "sm")}</span><b>Errors</b>
-           <span class="chip sm red">${errors.length}</span><span class="faint">Click an error to jump to its line</span>
+           <span class="chip sm red">${errors.length}</span><span class="faint">Click an error to see why and how to fix it</span>
            <span class="spacer"></span>${icon("chevronUp", "sm")}`
         : `<span style="color:var(--green)">${icon("checkCircle", "sm")}</span><b>Errors</b>
            <span class="faint">None — every line assembled</span><span class="spacer"></span>${icon("chevronUp", "sm")}`;
-      body.innerHTML = errors.map((e) => `<div class="err-row" data-step="${e.step ?? ""}">
-          ${icon("alert", "sm")}<span class="mono faint">line ${e.line ?? "–"}</span><span>${esc(e.message)}</span></div>`).join("")
-        || `<div class="err-row faint">No errors.</div>`;
+      body.innerHTML = errors.map((e) => {
+        const help = e.help || { rule: "R8", title: "Error", why: e.message, fix: "" };
+        return `<div class="err" data-step="${e.step ?? ""}">
+          <div class="err-row">${icon("alert", "sm")}<span class="mono faint">line ${e.line ?? "–"}</span>
+            <span class="chip sm">${esc(help.title)}</span><span class="err-msg">${esc(e.message)}</span>
+            <span class="spacer"></span>${icon("chevronDown", "sm chev")}</div>
+          <div class="err-help">
+            <div><span class="err-k">Rule</span><span class="mono">${esc(help.rule)}</span></div>
+            <div><span class="err-k">Why</span><span>${esc(help.why)}</span></div>
+            <div><span class="err-k">Fix</span><span>${esc(help.fix)}</span></div>
+          </div></div>`;
+      }).join("") || `<div class="err-row faint">No errors.</div>`;
     },
   };
 }

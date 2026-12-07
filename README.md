@@ -8,7 +8,7 @@ The rules implemented here come from the course specification, `docs/Project_ONE
 
 ## Status
 
-Complete and tested (223 unit tests):
+Complete and tested (250 unit tests):
 
 - instruction table, parser, statement sizing, address counter
 - source rearranger and its report (R1)
@@ -23,7 +23,7 @@ Complete and tested (223 unit tests):
 
 For `TESTFW.txt` the object program is identical to the reference file `input/TESTFW_expected_obj.txt`.
 
-Bonus graphical interface: the Assignment tab (R1-R8) works; extra feature tabs are in progress. Still open: the report.
+Bonus graphical interface: complete (see `webapp.py` below). Still open: the report.
 
 ## Requirements
 
@@ -126,6 +126,7 @@ model/
   trace.py          R7: trace file
   anatomy.py        GUI only: splits one line's code into labelled bit fields
 controller/snapshot.py  GUI only: the whole assembly as JSON, one entry per step
+controller/troubleshoot.py  GUI only: explains each error message (rule, why, how to fix)
 view/webapp.py      graphical interface (bonus): opens view/web in a pywebview window
 view/web/           the GUI's HTML, CSS and JavaScript (no build step)
 view/gui.py         older tkinter interface, used when pywebview is missing
@@ -161,7 +162,16 @@ output/             generated files
 
 **`controller.py`.** `assemble(source)` returns the `AssemblyResult` without writing anything; `assemble_to_files(source, output_dir)` also writes the three output files. Both the command line and the GUI use these.
 
-**`webapp.py` and `web/`** (bonus). A debugger-style window. Python sends the page one JSON snapshot (`controller/snapshot.py`) with every step of the assembly: the line, LOCCTR, object code, SYMTAB and LITTAB with pending references, the records written so far, and an "instruction anatomy" (`model/anatomy.py`) that splits the code into its bit fields with a one-line explanation. The page only displays that data; it never parses the trace text. For UI work without the desktop window, serve `view/web` with `py -m http.server 8765 --directory view\web`: the page then loads `view/web/dev/testfw.json`, regenerated with `py -m controller.snapshot input\TESTFW.txt > view\web\dev\testfw.json`.
+**`webapp.py` and `web/`** (bonus). A debugger-style window. Python sends the page one JSON snapshot (`controller/snapshot.py`) with every step of the assembly: the line, LOCCTR, object code, SYMTAB and LITTAB with pending references, the records written so far, and an "instruction anatomy" (`model/anatomy.py`) that splits the code into its bit fields with a one-line explanation. The page only displays that data; it never parses the trace text. The window has:
+
+- **Start screen.** Shown when no file is given (and from the logo): drop a source file anywhere on the window, open one, or pick one of the samples in `input/`.
+- **Debugger.** The source with the current line, its instruction anatomy, SYMTAB, LITTAB and the object records, with playback controls and a timeline that marks forward references, corrections, literal pools and errors. When a label is defined, green lines connect it to every line it patches, and the patched digits flip from the dummy zeros to the real address. Hovering an instruction draws an arrow to the line it addresses, with the calculation (for example `PC 001B + 009 = 0024`).
+- **Rearrangement (R1).** The original and rearranged source side by side, with a connector for every variable that moved and the reason each one that stayed could not move.
+- **Object Program (R6).** Every record split into its fields, what each correction patches and which half-bytes the mask relocates, next to the exact object file text.
+- **Loader / Memory.** Loads the T records into memory one at a time: correction records visibly overwrite the dummy zeros, and entering another load address relocates every field the mask marks. Click a byte to open the line that wrote it.
+- **Errors drawer.** Every error with its line. Clicking one jumps to the line and explains it: the rule, why it is an error and how to fix it (`controller/troubleshoot.py`).
+
+For UI work without the desktop window, serve `view/web` with `py -m http.server 8765 --directory view\web` and open `http://localhost:8765/?file=testfw` (without `file` the start screen is shown). The page then loads `view/web/dev/testfw.json`, regenerated with `py -m controller.snapshot input\TESTFW.txt > view\web\dev\testfw.json` (likewise `test_rearrange.json` and `test_custom.json`).
 
 **`gui.py`** (fallback). A tkinter window that shows the trace live instead of a file. The *Assignment (R1-R8)* tab has one panel per requirement: the trace rows (R7), the rearrangement report and rearranged source (R1), SYMTAB and LITTAB with pending references (R2), the object program so far with new records in green and the open T record in orange (R6), and the errors (R8, click one to jump to its line). Select a row or use Prev/Next to step through the assembly. *Export deliverables* writes the three output files.
 

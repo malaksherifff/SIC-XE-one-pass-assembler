@@ -13,3 +13,4 @@ import "./panels/records.js";
 import "./views/debugger.js";
 import "./views/rearrangement.js";
 import "./views/object-program.js";
+import "./views/memory.js";

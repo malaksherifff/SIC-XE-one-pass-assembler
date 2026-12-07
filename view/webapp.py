@@ -7,6 +7,7 @@ trace text. The assembler itself is not changed by the GUI.
     py main.py --gui input\\TESTFW.txt
 """
 
+import tempfile
 from pathlib import Path
 
 from controller.controller import assemble_to_files
@@ -14,6 +15,8 @@ from controller.snapshot import snapshot_file
 
 WEB = Path(__file__).parent / "web"
 OUTPUT = Path(__file__).parent.parent / "output"
+INPUT = Path(__file__).parent.parent / "input"
+DROPPED = Path(tempfile.gettempdir()) / "sicxe-dropped"   # where a dragged-in file is saved
 
 
 class Api:
@@ -35,6 +38,27 @@ class Api:
         if not chosen:
             return None
         self._source = chosen[0]
+        return snapshot_file(self._source)
+
+    def samples(self):
+        """The sample programs in input/ (not the expected object file), for the start screen."""
+        files = sorted(p for p in INPUT.glob("*.txt") if "expected" not in p.stem.lower())
+        return [{"name": p.name, "lines": len(p.read_text(encoding="utf-8", errors="replace").splitlines())}
+                for p in files]
+
+    def open_sample(self, name):
+        """Opens input/<name>; only files listed by samples() are accepted."""
+        if name not in {s["name"] for s in self.samples()}:
+            return None
+        self._source = str(INPUT / name)
+        return snapshot_file(self._source)
+
+    def open_text(self, name, text):
+        """Assembles a file dragged into the window: its text is saved to a temp folder first."""
+        DROPPED.mkdir(exist_ok=True)
+        path = DROPPED / (Path(name).name or "dropped.txt")
+        path.write_text(text, encoding="utf-8")
+        self._source = str(path)
         return snapshot_file(self._source)
 
     def reassemble(self):

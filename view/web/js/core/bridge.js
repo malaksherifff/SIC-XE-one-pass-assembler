@@ -11,14 +11,30 @@ function waitForPywebview(timeout = 800) {
 }
 
 const desktop = waitForPywebview();
-const devFile = new URLSearchParams(location.search).get("file") || "testfw";
+const devFile = new URLSearchParams(location.search).get("file");   // none: show the start screen
+const DEV_SAMPLES = ["TESTFW.txt", "TEST_REARRANGE.txt", "TEST_CUSTOM.txt"];
+const devJson = async (name) => {
+  const response = await fetch(`dev/${name.replace(/\.txt$/i, "").toLowerCase()}.json`);
+  return response.ok ? response.json() : null;
+};
 
 export const bridge = {
   /** The snapshot of the file the app was started with, or null. */
   async initial() {
     if (await desktop) return window.pywebview.api.initial();
-    const response = await fetch(`dev/${devFile}.json`);
-    return response.ok ? response.json() : null;
+    return devFile ? devJson(devFile) : null;
+  },
+  /** The sample programs for the start screen: [{ name, lines }]. */
+  async samples() {
+    if (await desktop) return window.pywebview.api.samples();
+    return Promise.all(DEV_SAMPLES.map(async (name) => ({ name, lines: (await devJson(name))?.originalSource.length ?? 0 })));
+  },
+  async openSample(name) {
+    return (await desktop) ? window.pywebview.api.open_sample(name) : devJson(name);
+  },
+  /** Assembles a file dropped on the window (desktop app only). */
+  async openText(name, text) {
+    return (await desktop) ? window.pywebview.api.open_text(name, text) : null;
   },
   /** Shows the open dialog; returns the new snapshot, or null if cancelled. */
   async open() {

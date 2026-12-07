@@ -2,9 +2,9 @@
 
 assemble_to_files() runs the whole assembler on one source file and writes the
 three required output files next to each other:
-    <NAME>_student_obj.txt         the object program (H, T, E)
-    <NAME>_student_trace.txt       the trace (R7)
-    <NAME>_student_rearranged.txt  the rearranged source (R1)
+    <NAME>_obj.txt         the object program (H, T, E)
+    <NAME>_trace.txt       the trace (R7)
+    <NAME>_rearranged.txt  the rearranged source (R1)
 where NAME is the source file name without its extension (TESTFW.txt -> TESTFW).
 """
 
@@ -25,9 +25,9 @@ class OutputFiles:
 def output_paths(source_path: str, output_dir: str) -> OutputFiles:
     name = Path(source_path).stem
     folder = Path(output_dir)
-    return OutputFiles(folder / f"{name}_student_obj.txt",
-                       folder / f"{name}_student_trace.txt",
-                       folder / f"{name}_student_rearranged.txt")
+    return OutputFiles(folder / f"{name}_obj.txt",
+                       folder / f"{name}_trace.txt",
+                       folder / f"{name}_rearranged.txt")
 
 
 def assemble(source_path: str) -> AssemblyResult:

@@ -1,13 +1,13 @@
 REARRANGEMENT REPORT (R1)
 ======================================================================
-  INPTR    (line  42)  not moved: WORD with a label (or non-decimal) operand is never moved
-  OUTPTR   (line  43)  not moved: WORD with a label (or non-decimal) operand is never moved
-  INBUF    (line  44)  moved
-  OUTBUF   (line  45)  moved
-  STEPIDX  (line  46)  moved
-  HITCNT   (line  47)  moved
-  TOTALCNT (line  48)  moved
-  STATUS   (line  49)  moved
+  INP      (line  42)  not moved: WORD with a label (or non-decimal) operand is never moved
+  OUTP     (line  43)  not moved: WORD with a label (or non-decimal) operand is never moved
+  INB      (line  44)  moved
+  OUTB     (line  45)  moved
+  CNT      (line  46)  moved
+  HITS     (line  47)  moved
+  SUM      (line  48)  moved
+  FLAG     (line  49)  moved
 
 ASSEMBLY TRACE
 ======================================================================
@@ -22,1596 +22,1563 @@ Line 1    (source line   1)  LOCCTR 1000   TEST7   START   1000
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 2    (source line  44)  LOCCTR 1000   INBUF   RESB    24
+Line 2    (source line  44)  LOCCTR 1000   INB     RESB    16
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
+    INB      1000     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 3    (source line  45)  LOCCTR 1018   OUTBUF  RESB    24
+Line 3    (source line  45)  LOCCTR 1010   OUTB    RESB    16
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 4    (source line  46)  LOCCTR 1030   STEPIDX RESW    1
+Line 4    (source line  46)  LOCCTR 1020   CNT     RESW    1
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 5    (source line  47)  LOCCTR 1033   HITCNT  RESW    1
+Line 5    (source line  47)  LOCCTR 1023   HITS    RESW    1
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 6    (source line  48)  LOCCTR 1036   TOTALCNT RESW   1
+Line 6    (source line  48)  LOCCTR 1026   SUM     RESW    1
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 7    (source line  49)  LOCCTR 1039   STATUS  RESW    1
+Line 7    (source line  49)  LOCCTR 1029   FLAG    RESW    1
   Object code: -
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
 ----------------------------------------------------------------------
-Line 8    (source line   2)  LOCCTR 103C   MAIN    CLEAR   A
+Line 8    (source line   2)  LOCCTR 102C   MAIN    CLEAR   A
   Object code: B400
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C02000B400   (open)
+    T00102C02000B400   (open)
 ----------------------------------------------------------------------
-Line 9    (source line   3)  LOCCTR 103E   CLEAR   X
+Line 9    (source line   3)  LOCCTR 102E   CLEAR   X
   Object code: B410
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C04000B400B410   (open)
+    T00102C04000B400B410   (open)
 ----------------------------------------------------------------------
-Line 10   (source line   4)  LOCCTR 1040   LDT     #24
-  Object code: 750018
+Line 10   (source line   4)  LOCCTR 1030   LDT     #16
+  Object code: 750010
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C07000B400B410750018   (open)
+    T00102C07000B400B410750010   (open)
 ----------------------------------------------------------------------
-Line 11   (source line   5)  LOCCTR 1043   LDS     #1
+Line 11   (source line   5)  LOCCTR 1033   LDS     #1
   Object code: 6D0001
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C0A000B400B4107500186D0001   (open)
+    T00102C0A000B400B4107500106D0001   (open)
 ----------------------------------------------------------------------
-Line 12   (source line   6)  LOCCTR 1046   ADDK    S,1
+Line 12   (source line   6)  LOCCTR 1036   ADDK    S,1
   Object code: F84001
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C0D000B400B4107500186D0001F84001   (open)
+    T00102C0D000B400B4107500106D0001F84001   (open)
 ----------------------------------------------------------------------
-Line 13   (source line   7)  LOCCTR 1049   +LDX    #0
+Line 13   (source line   7)  LOCCTR 1039   +LDX    #0
   Object code: 05100000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
     (empty)
   Records
     HTEST7 001000000000
-    T00103C11000B400B4107500186D0001F8400105100000   (open)
+    T00102C11000B400B4107500106D0001F8400105100000   (open)
 ----------------------------------------------------------------------
-Line 14   (source line   8)  LOCCTR 104D   LDA     =X'000001'
+Line 14   (source line   8)  LOCCTR 103D   LDA     =X'01'
   Object code: 032000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
+    =X'01'       1       ----     no      103D
   Records
     HTEST7 001000000000
-    T00103C14000B400B4107500186D0001F8400105100000032000   (open)
+    T00102C14000B400B4107500106D0001F8400105100000032000   (open)
 ----------------------------------------------------------------------
-Line 15   (source line   9)  LOCCTR 1050   STA     STEPIDX
+Line 15   (source line   9)  LOCCTR 1040   STA     CNT
   Object code: 0F2FDD
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
+    =X'01'       1       ----     no      103D
   Records
     HTEST7 001000000000
-    T00103C17000B400B4107500186D0001F84001051000000320000F2FDD   (open)
+    T00102C17000B400B4107500106D0001F84001051000000320000F2FDD   (open)
 ----------------------------------------------------------------------
-Line 16   (source line  10)  LOCCTR 1053   COMP    =C'EOF'
+Line 16   (source line  10)  LOCCTR 1043   COMP    =C'EOF'
   Object code: 2B2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
   Records
     HTEST7 001000000000
-    T00103C1A000B400B4107500186D0001F84001051000000320000F2FDD2B2000   (open)
+    T00102C1A000B400B4107500106D0001F84001051000000320000F2FDD2B2000   (open)
 ----------------------------------------------------------------------
-Line 17   (source line  11)  LOCCTR 1056   JEQ     FINISH
+Line 17   (source line  11)  LOCCTR 1046   JEQ     DONE
   Object code: 332000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
   Records
     HTEST7 001000000000
-    T00103C1D000B400B4107500186D0001F84001051000000320000F2FDD2B2000332000   (open)
+    T00102C1D000B400B4107500106D0001F84001051000000320000F2FDD2B2000332000   (open)
 ----------------------------------------------------------------------
-Line 18   (source line  12)  LOCCTR 1059   JSUB    SCANNER
+Line 18   (source line  12)  LOCCTR 1049   JSUB    LOOP
   Object code: 4B2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  ----     no       1059
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     ----     no       1049
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A020002000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A020002000   (open)
 ----------------------------------------------------------------------
-Line 19   (source line  13)  LOCCTR 105C   LDA     =X'000002'
+Line 19   (source line  13)  LOCCTR 104C   LDA     =X'02'
   Object code: 032000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  ----     no       1059
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     ----     no       1049
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A050002000032000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A050002000032000   (open)
 ----------------------------------------------------------------------
-Line 20   (source line  14)  LOCCTR 105F   STA     ACCUM
-  Object code: 0F2000
+Line 20   (source line  14)  LOCCTR 104F   STA     SUM
+  Object code: 0F2FD4
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  ----     no       1059
-    ACCUM    ----     no       105F
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     ----     no       1049
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0800020000320000F2000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0800020000320000F2FD4   (open)
 ----------------------------------------------------------------------
-Line 21   (source line  15)  LOCCTR 1062   J       WRITEOUT
+Line 21   (source line  15)  LOCCTR 1052   J       PRINT
   Object code: 3F2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  ----     no       1059
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     ----     no       1049
+    PRINT    ----     no       1052
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000   (open)
 ----------------------------------------------------------------------
-Line 22   (source line  16)  LOCCTR 1065   SCANNER LDCH    @INPTR
+Line 22   (source line  16)  LOCCTR 1055   LOOP    LDCH    @INP
   Object code: 522000
-  SCANNER defined at 001065: 1 correction(s)
+  LOOP defined at 001055: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T00106503000522000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T00105503000522000   (open)
 ----------------------------------------------------------------------
-Line 23   (source line  17)  LOCCTR 1068   COMP    =C','
+Line 23   (source line  17)  LOCCTR 1058   COMP    =C','
   Object code: 2B2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065060005220002B2000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055060005220002B2000   (open)
 ----------------------------------------------------------------------
-Line 24   (source line  18)  LOCCTR 106B   JEQ     HIT
+Line 24   (source line  18)  LOCCTR 105B   JEQ     FOUND
   Object code: 332000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      ----     no       106B
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    ----     no       105B
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065090005220002B2000332000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055090005220002B2000332000   (open)
 ----------------------------------------------------------------------
-Line 25   (source line  19)  LOCCTR 106E   ADDR    S,A
+Line 25   (source line  19)  LOCCTR 105E   ADDR    S,A
   Object code: 9040
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      ----     no       106B
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    ----     no       105B
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T0010650B0005220002B20003320009040   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T0010550B0005220002B20003320009040   (open)
 ----------------------------------------------------------------------
-Line 26   (source line  20)  LOCCTR 1070   TIXR    T
+Line 26   (source line  20)  LOCCTR 1060   TIXR    T
   Object code: B850
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      ----     no       106B
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    ----     no       105B
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T0010650D0005220002B20003320009040B850   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T0010550D0005220002B20003320009040B850   (open)
 ----------------------------------------------------------------------
-Line 27   (source line  21)  LOCCTR 1072   JLT     SCANNER
+Line 27   (source line  21)  LOCCTR 1062   JLT     LOOP
   Object code: 3B2FF0
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      ----     no       106B
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    ----     no       105B
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065100005220002B20003320009040B8503B2FF0   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055100005220002B20003320009040B8503B2FF0   (open)
 ----------------------------------------------------------------------
-Line 28   (source line  22)  LOCCTR 1075   J       SCANEND
+Line 28   (source line  22)  LOCCTR 1065   J       LEND
   Object code: 3F2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      ----     no       106B
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    ----     no       105B
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000   (open)
 ----------------------------------------------------------------------
-Line 29   (source line  23)  LOCCTR 1078   HIT     +LDA    HITCNT
-  Object code: 03101033
-  HIT defined at 001078: 1 correction(s)
+Line 29   (source line  23)  LOCCTR 1068   FOUND   +LDA    HITS
+  Object code: 03101023
+  FOUND defined at 001068: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
 ----------------------------------------------------------------------
-Line 30   (source line  24)  LOCCTR 107C   ADD     =X'000001'
+Line 30   (source line  24)  LOCCTR 106C   ADD     =X'01'
   Object code: 1B2000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C030001B2000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C030001B2000   (open)
 ----------------------------------------------------------------------
-Line 31   (source line  25)  LOCCTR 107F   +STA    HITCNT
-  Object code: 0F101033
+Line 31   (source line  25)  LOCCTR 106F   +STA    HITS
+  Object code: 0F101023
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
 ----------------------------------------------------------------------
-Line 32   (source line  26)  LOCCTR 1083   ADDR    S,A
+Line 32   (source line  26)  LOCCTR 1073   ADDR    S,A
   Object code: 9040
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083020009040   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073020009040   (open)
 ----------------------------------------------------------------------
-Line 33   (source line  27)  LOCCTR 1085   TIXR    T
+Line 33   (source line  27)  LOCCTR 1075   TIXR    T
   Object code: B850
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083040009040B850   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073040009040B850   (open)
 ----------------------------------------------------------------------
-Line 34   (source line  28)  LOCCTR 1087   JLT     SCANNER
+Line 34   (source line  28)  LOCCTR 1077   JLT     LOOP
   Object code: 3B2FDB
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  ----     no       1075
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     ----     no       1065
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB   (open)
 ----------------------------------------------------------------------
-Line 35   (source line  29)  LOCCTR 108A   SCANEND &STA    TOTALCNT
-  Object code: 0C1036
-  SCANEND defined at 00108A: 1 correction(s)
+Line 35   (source line  29)  LOCCTR 107A   LEND    &STA    SUM
+  Object code: 0C1026
+  LEND defined at 00107A: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
 ----------------------------------------------------------------------
-Line 36   (source line  30)  LOCCTR 108D   RSUB
+Line 36   (source line  30)  LOCCTR 107D   RSUB
   Object code: 4F0000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       ----     no      104D 107C
-    =C'EOF'      3       ----     no      1053
-    =X'000002'   3       ----     no      105C
-    =C','        1       ----     no      1068
+    =X'01'       1       ----     no      103D 106C
+    =C'EOF'      3       ----     no      1043
+    =X'02'       1       ----     no      104C
+    =C','        1       ----     no      1058
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D030004F0000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D030004F0000   (open)
 ----------------------------------------------------------------------
-Line 37   (source line  31)  LOCCTR 1090   LTORG
-  Object code: 000001454F460000022C
-  literal pool placed at 001090
+Line 37   (source line  31)  LOCCTR 1080   LTORG
+  Object code: 01454F46022C
+  literal pool placed at 001080
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT ----     no       1062
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    ----     no       1052
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
 ----------------------------------------------------------------------
-Line 38   (source line  32)  LOCCTR 109A   WRITEOUT LDA    TOTALCNT
-  Object code: 032F99
-  WRITEOUT defined at 00109A: 1 correction(s)
+Line 38   (source line  32)  LOCCTR 1086   PRINT   LDA     SUM
+  Object code: 032F9D
+  PRINT defined at 001086: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A03000032F99   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T00108603000032F9D   (open)
 ----------------------------------------------------------------------
-Line 39   (source line  33)  LOCCTR 109D   SUB     =X'000001'
-  Object code: 1F2FF0
+Line 39   (source line  33)  LOCCTR 1089   SUB     =X'01'
+  Object code: 1F2FF4
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A06000032F991F2FF0   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T00108606000032F9D1F2FF4   (open)
 ----------------------------------------------------------------------
-Line 40   (source line  34)  LOCCTR 10A0   STA     TOTALCNT
-  Object code: 0F2F93
+Line 40   (source line  34)  LOCCTR 108C   STA     SUM
+  Object code: 0F2F97
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A09000032F991F2FF00F2F93   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T00108609000032F9D1F2FF40F2F97   (open)
 ----------------------------------------------------------------------
-Line 41   (source line  35)  LOCCTR 10A3   &LDA    OUTPTR
+Line 41   (source line  35)  LOCCTR 108F   &LDA    OUTP
   Object code: 000000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A0C000032F991F2FF00F2F93000000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010860C000032F9D1F2FF40F2F97000000   (open)
 ----------------------------------------------------------------------
-Line 42   (source line  36)  LOCCTR 10A6   +STA    STEPIDX
-  Object code: 0F101030
+Line 42   (source line  36)  LOCCTR 1092   +STA    CNT
+  Object code: 0F101020
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
 ----------------------------------------------------------------------
-Line 43   (source line  37)  LOCCTR 10AA   SUBK    A,1
+Line 43   (source line  37)  LOCCTR 1096   SUBK    A,1
   Object code: F90001
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA03000F90001   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109603000F90001   (open)
 ----------------------------------------------------------------------
-Line 44   (source line  38)  LOCCTR 10AD   RSUB
+Line 44   (source line  38)  LOCCTR 1099   RSUB
   Object code: 4F0000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   ----     no       1056
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     ----     no       1046
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000   (open)
 ----------------------------------------------------------------------
-Line 45   (source line  39)  LOCCTR 10B0   FINISH  LDA     =C'DONE'
+Line 45   (source line  39)  LOCCTR 109C   DONE    LDA     =C'OK'
   Object code: 032000
-  FINISH defined at 0010B0: 1 correction(s)
+  DONE defined at 00109C: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B003000032000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C03000032000   (open)
 ----------------------------------------------------------------------
-Line 46   (source line  40)  LOCCTR 10B3   STA     STATUS
-  Object code: 0F2F83
+Line 46   (source line  40)  LOCCTR 109F   STA     FLAG
+  Object code: 0F2F87
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0060000320000F2F83   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C060000320000F2F87   (open)
 ----------------------------------------------------------------------
-Line 47   (source line  41)  LOCCTR 10B6   RSUB
+Line 47   (source line  41)  LOCCTR 10A2   RSUB
   Object code: 4F0000
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    ----     no       1065
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      ----     no       1055
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0090000320000F2F834F0000   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C090000320000F2F874F0000   (open)
 ----------------------------------------------------------------------
-Line 48   (source line  42)  LOCCTR 10B9   INPTR   WORD    INBUF
+Line 48   (source line  42)  LOCCTR 10A5   INP     WORD    INB
   Object code: 001000
-  INPTR defined at 0010B9: 1 correction(s)
+  INP defined at 0010A5: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    10B9     yes      -
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   ----     no       10A3
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      10A5     yes      -
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     ----     no       108F
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0090000320000F2F834F0000
-    T00106503000522051
-    T0010B90303F001000
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C090000320000F2F874F0000
+    T0010550300052204D
+    T0010A50303F001000
 ----------------------------------------------------------------------
-Line 49   (source line  43)  LOCCTR 10BC   OUTPTR  WORD    OUTBUF
-  Object code: 001018
-  OUTPTR defined at 0010BC: 1 correction(s)
+Line 49   (source line  43)  LOCCTR 10A8   OUTP    WORD    OUTB
+  Object code: 001010
+  OUTP defined at 0010A8: 1 correction(s)
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    10B9     yes      -
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   10BC     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      10A5     yes      -
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     10A8     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0090000320000F2F834F0000
-    T00106503000522051
-    T0010B90303F001000
-    T0010A30300F0010BC
-    T0010BC0303F001018
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C090000320000F2F874F0000
+    T0010550300052204D
+    T0010A50303F001000
+    T00108F0300F0010A8
+    T0010A80303F001010
 ----------------------------------------------------------------------
-Line 50   (source line  50)  LOCCTR 10BF   BYTE    X'AA'
-  Object code: AA
+Line 50   (source line  50)  LOCCTR 10AB   BYTE    X'FF'
+  Object code: FF
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    10B9     yes      -
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   10BC     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      10A5     yes      -
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     10A8     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       ----     no      10B0
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       ----     no      109C
   Records
     HTEST7 001000000000
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0090000320000F2F834F0000
-    T00106503000522051
-    T0010B90303F001000
-    T0010A30300F0010BC
-    T0010BC0303F001018
-    T0010BF01000AA   (open)
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C090000320000F2F874F0000
+    T0010550300052204D
+    T0010A50303F001000
+    T00108F0300F0010A8
+    T0010A80303F001010
+    T0010AB01000FF   (open)
 ----------------------------------------------------------------------
-Line 51   (source line  51)  LOCCTR 10C0   END     MAIN
-  Object code: 444F4E45
-  literal pool placed at 0010C0
-  error: undefined symbol ACCUM
+Line 51   (source line  51)  LOCCTR 10AC   END     MAIN
+  Object code: 4F4B
+  literal pool placed at 0010AC
   SYMTAB
     Name     Address  Defined  Pending refs
-    INBUF    1000     yes      -
-    OUTBUF   1018     yes      -
-    STEPIDX  1030     yes      -
-    HITCNT   1033     yes      -
-    TOTALCNT 1036     yes      -
-    STATUS   1039     yes      -
-    MAIN     103C     yes      -
-    FINISH   10B0     yes      -
-    SCANNER  1065     yes      -
-    ACCUM    ----     no       105F
-    WRITEOUT 109A     yes      -
-    INPTR    10B9     yes      -
-    HIT      1078     yes      -
-    SCANEND  108A     yes      -
-    OUTPTR   10BC     yes      -
+    INB      1000     yes      -
+    OUTB     1010     yes      -
+    CNT      1020     yes      -
+    HITS     1023     yes      -
+    SUM      1026     yes      -
+    FLAG     1029     yes      -
+    MAIN     102C     yes      -
+    DONE     109C     yes      -
+    LOOP     1055     yes      -
+    PRINT    1086     yes      -
+    INP      10A5     yes      -
+    FOUND    1068     yes      -
+    LEND     107A     yes      -
+    OUTP     10A8     yes      -
   LITTAB
     Literal      Length  Address  Placed  Pending refs
-    =X'000001'   3       1090     yes     -
-    =C'EOF'      3       1093     yes     -
-    =X'000002'   3       1096     yes     -
-    =C','        1       1099     yes     -
-    =C'DONE'     4       10C0     yes     -
+    =X'01'       1       1080     yes     -
+    =C'EOF'      3       1081     yes     -
+    =X'02'       1       1084     yes     -
+    =C','        1       1085     yes     -
+    =C'OK'       2       10AC     yes     -
   Records
-    HTEST7 0010000000C4
-    T00103C1E000B400B4107500186D0001F84001051000000320000F2FDD2B20003320004B
-    T00105A0B00020000320000F20003F2000
-    T001059030004B2009
-    T001065130005220002B20003320009040B8503B2FF03F2000
-    T00106B0300033200A
-    T0010780401F03101033
-    T00107C0701F1B20000F101033
-    T001083070009040B8503B2FDB
-    T001075030003F2012
-    T00108A0300F0C1036
-    T00108D0D0004F0000000001454F460000022C
-    T00104D03000032040
-    T00107C030001B2011
-    T001053030002B203D
-    T00105C03000032037
-    T001068030002B202E
-    T001062030003F2035
-    T00109A1001F032F991F2FF00F2F930000000F101030
-    T0010AA06000F900014F0000
-    T00105603000332057
-    T0010B0090000320000F2F834F0000
-    T00106503000522051
-    T0010B90303F001000
-    T0010A30300F0010BC
-    T0010BC0303F001018
-    T0010BF05000AA444F4E45
-    T0010B00300003200D
-    E00103C
+    HTEST7 0010000000AE
+    T00102C1E000B400B4107500106D0001F84001051000000320000F2FDD2B20003320004B
+    T00104A0B00020000320000F2FD43F2000
+    T001049030004B2009
+    T001055130005220002B20003320009040B8503B2FF03F2000
+    T00105B0300033200A
+    T0010680401F03101023
+    T00106C0701F1B20000F101023
+    T001073070009040B8503B2FDB
+    T001065030003F2012
+    T00107A0300F0C1026
+    T00107D090004F000001454F46022C
+    T00103D03000032040
+    T00106C030001B2011
+    T001043030002B203B
+    T00104C03000032035
+    T001058030002B202A
+    T001052030003F2031
+    T0010861001F032F9D1F2FF40F2F970000000F101020
+    T00109606000F900014F0000
+    T00104603000332053
+    T00109C090000320000F2F874F0000
+    T0010550300052204D
+    T0010A50303F001000
+    T00108F0300F0010A8
+    T0010A80303F001010
+    T0010AB03000FF4F4B
+    T00109C0300003200D
+    E00102C
 ----------------------------------------------------------------------
 
-ERRORS (1)
+ERRORS (0)
 ======================================================================
-  line 14: undefined symbol ACCUM
+  none

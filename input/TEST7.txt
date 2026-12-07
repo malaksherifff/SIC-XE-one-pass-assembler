@@ -1,0 +1,51 @@
+TEST7   START   1000
+MAIN    CLEAR   A
+        CLEAR   X
+        LDT     #16
+        LDS     #1
+        ADDK    S,1
+        +LDX    #0
+        LDA     =X'01'
+        STA     CNT
+        COMP    =C'EOF'
+        JEQ     DONE
+        JSUB    LOOP
+        LDA     =X'02'
+        STA     SUM
+        J       PRINT
+LOOP    LDCH    @INP
+        COMP    =C','
+        JEQ     FOUND
+        ADDR    S,A
+        TIXR    T
+        JLT     LOOP
+        J       LEND
+FOUND   +LDA    HITS
+        ADD     =X'01'
+        +STA    HITS
+        ADDR    S,A
+        TIXR    T
+        JLT     LOOP
+LEND    &STA    SUM
+        RSUB
+        LTORG
+PRINT   LDA     SUM
+        SUB     =X'01'
+        STA     SUM
+        &LDA    OUTP
+        +STA    CNT
+        SUBK    A,1
+        RSUB
+DONE    LDA     =C'OK'
+        STA     FLAG
+        RSUB
+INP     WORD    INB
+OUTP    WORD    OUTB
+INB     RESB    16
+OUTB    RESB    16
+CNT     RESW    1
+HITS    RESW    1
+SUM     RESW    1
+FLAG    RESW    1
+        BYTE    X'FF'
+        END     MAIN

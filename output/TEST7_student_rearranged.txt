@@ -1,0 +1,51 @@
+TEST7   START   1000
+INBUF   RESB    24
+OUTBUF  RESB    24
+STEPIDX RESW    1
+HITCNT  RESW    1
+TOTALCNT RESW   1
+STATUS  RESW    1
+MAIN    CLEAR   A
+        CLEAR   X
+        LDT     #24
+        LDS     #1
+        ADDK    S,1
+        +LDX    #0
+        LDA     =X'000001'
+        STA     STEPIDX
+        COMP    =C'EOF'
+        JEQ     FINISH
+        JSUB    SCANNER
+        LDA     =X'000002'
+        STA     ACCUM
+        J       WRITEOUT
+SCANNER LDCH    @INPTR
+        COMP    =C','
+        JEQ     HIT
+        ADDR    S,A
+        TIXR    T
+        JLT     SCANNER
+        J       SCANEND
+HIT     +LDA    HITCNT
+        ADD     =X'000001'
+        +STA    HITCNT
+        ADDR    S,A
+        TIXR    T
+        JLT     SCANNER
+SCANEND &STA    TOTALCNT
+        RSUB
+        LTORG
+WRITEOUT LDA    TOTALCNT
+        SUB     =X'000001'
+        STA     TOTALCNT
+        &LDA    OUTPTR
+        +STA    STEPIDX
+        SUBK    A,1
+        RSUB
+FINISH  LDA     =C'DONE'
+        STA     STATUS
+        RSUB
+INPTR   WORD    INBUF
+OUTPTR  WORD    OUTBUF
+        BYTE    X'AA'
+        END     MAIN

@@ -103,7 +103,7 @@ export function mountDrawer(el, ctx) {
       body.innerHTML = errors.map((e) => {
         const help = e.help || { rule: "R8", title: "Error", why: e.message, fix: "" };
         return `<div class="err" data-step="${e.step ?? ""}">
-          <div class="err-row">${icon("alert", "sm")}<span class="mono faint">line ${e.line ?? "–"}</span>
+          <div class="err-row">${icon("alert", "sm")}<span class="mono faint" title="${e.sourceLine && e.sourceLine !== e.line ? `line ${e.sourceLine} in the original file` : ""}">line ${e.line ?? "–"}</span>
             <span class="chip sm">${esc(help.title)}</span><span class="err-msg">${esc(e.message)}</span>
             <span class="spacer"></span>${icon("chevronDown", "sm chev")}</div>
           <div class="err-help">

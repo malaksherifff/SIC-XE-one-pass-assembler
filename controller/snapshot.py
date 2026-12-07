@@ -136,7 +136,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
         line = int(match.group(1)) if match else None
         step = next((s["index"] for s in steps if s["sourceLine"] == line), None)
         message = match.group(2) if match else error
-        errors.append({"line": line, "message": message, "step": step, "help": explain(message)})
+        errors.append({"line": steps[step]["line"] if step is not None else line,   # as in the Source panel
+                       "sourceLine": line, "message": message, "step": step, "help": explain(message)})
 
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {

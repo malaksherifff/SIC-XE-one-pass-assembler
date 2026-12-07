@@ -33,7 +33,8 @@ RULES = [
      "When the symbol was finally defined, the PC-relative displacement {disp} did not fit "
      "in 12 bits (−2048 to 2047). R4 says: report an error and write no correction, so the "
      "dummy zeros stay.",
-     "Use format 4 (+) for this instruction, or define the symbol closer to it."),
+     "Use format 4 (+) for this instruction, or define the symbol closer to it. For a "
+     "literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."),
     (r"format 3 displacement (?P<disp>-?\d+) is out of range",
      "R8 · Format 3", "Displacement out of range",
      "Format 3 is PC-relative: disp = target − PC must fit in 12 bits, −2048 to 2047. "

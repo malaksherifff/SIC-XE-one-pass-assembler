@@ -103,6 +103,18 @@ class TestAnatomy(unittest.TestCase):
         self.assertFalse(self.anatomy(8)["relocatable"])      # &STA DONE, still pending
 
 
+class TestErrors(unittest.TestCase):
+    def test_error_line_is_the_line_shown_in_the_source_panel(self):
+        # the rearranger moves lines, so the file's line numbers and the trace's differ
+        data = snapshot_file(str(ROOT / "input" / "TEST_REARRANGE.txt"))
+        moved = [e for e in data["errors"] if e["step"] is not None and e["line"] != e["sourceLine"]]
+        self.assertTrue(moved)
+        for e in data["errors"]:
+            if e["step"] is not None:
+                self.assertEqual(e["line"], data["steps"][e["step"]]["line"])
+                self.assertEqual(e["sourceLine"], data["steps"][e["step"]]["sourceLine"])
+
+
 class TestApi(unittest.TestCase):
     def test_without_file(self):
         api = Api()

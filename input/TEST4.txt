@@ -1,0 +1,15 @@
+TEST4   START   100
+FIRST   CLEAR   A
+        CLEAR   X
+        LDA     =X'01'
+        ADD     FAR
+        STA     @PTR
+        RESB    2048
+        LDA     FAR
+        RSUB
+        LTORG
+PTR     WORD    VAL
+VAL     WORD    10
+FAR     BYTE    C'OK'
+        RESW    2
+        END     FIRST

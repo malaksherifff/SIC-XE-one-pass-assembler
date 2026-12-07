@@ -1,0 +1,31 @@
+TEST2  START   200
+FIRST   CLEAR   A
+        LDT     #COUNT
+        LDS     #0
+        +LDA    @PTR1
+        ADD     =X'0A'
+        STA     TEMP
+        COMP    =C'Z'
+        JEQ     ENDPROG
+        JSUB    CALC
+        J       LOOP
+LOOP    ADDR    S,A
+        TIXR    T
+        JLT     LOOP
+        J       ENDPROG
+CALC    LDA     TEMP
+        SUB     =C'L'
+        STA     RESULT
+        RSUB
+ENDPROG LDX     #0
+        LDA     @PTR2
+        STA     FINAL
+        RSUB
+        LTORG
+PTR1    WORD    RESULT
+PTR2    WORD    FINAL
+TEMP    RESW    1
+RESULT  RESW    1
+FINAL   RESW    1
+COUNT   EQU     ENDPROG-FIRST
+        END     FIRST

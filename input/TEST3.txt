@@ -1,0 +1,13 @@
+TEST3   START   100
+MAIN    CLEAR   A
+        LDA     =X'01'
+        ADD     FARVAR
+        STA     @PTR1
+        RESB    2048
+        LDA     FARVAR
+        RSUB
+        LTORG
+NEARVAR WORD    10
+FARVAR  BYTE    C'OK'
+PTR1    WORD    NEARVAR
+        END     MAIN

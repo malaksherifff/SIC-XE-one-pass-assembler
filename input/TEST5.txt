@@ -1,0 +1,15 @@
+TEST5   START   1000
+START1  ADDK    X,5
+        SUBK    A,255
+        ADDK    S,0
+        &LDA    NUM
+        +LDT    #1000
+        +LDA    SUM
+        &STA    SUM
+        +LDX    @PTR
+        RSUB
+        LTORG
+PTR     WORD    NUM
+NUM     WORD    25
+SUM     RESW    1
+        END

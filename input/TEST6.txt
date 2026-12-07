@@ -1,0 +1,17 @@
+TEST6   START   300
+RUN     LDA     =X'05'
+        COMP    =C'EOF'
+        +ADD    =X'05'
+        &STA    =C'EOF'
+        LDA     =C'TAG'
+        JSUB    SUB1
+        J       ENDP
+SUB1    SUB     =X'05'
+        COMP    =C'EOF'
+        RSUB
+        LTORG
+ENDP    ADD     =X'05'
+        LDCH    =X'FF'
+        LDA     =C'FIN'
+        RSUB
+        END     RUN

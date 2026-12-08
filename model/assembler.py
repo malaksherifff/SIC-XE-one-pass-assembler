@@ -122,6 +122,7 @@ class Assembler:
 
         end_statement = None
         for statement in body:
+            self._prepare_statement(statement)
             address = self.locctr
             self._define_label(statement)            # before the statement is assembled
             if statement.mnemonic == "END":
@@ -147,6 +148,9 @@ class Assembler:
                               lines, self.steps, self.errors, sic=self.sic)
 
     # ---- one statement ----
+
+    def _prepare_statement(self, statement: Statement) -> None:
+        """Hook for modes that need to set LOCCTR before processing a line."""
 
     def _assemble(self, statement: Statement) -> bytes:
         """Assemble one statement at LOCCTR. Returns its object code (empty if none)."""

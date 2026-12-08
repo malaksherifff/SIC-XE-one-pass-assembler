@@ -113,6 +113,24 @@ class TestPasses(unittest.TestCase):
         self.assertEqual(result.object_lines[1], "T0000000C00003200041420F2FFB6B200005")
         self.assertEqual(len(result.object_lines), 3)
 
+    def test_pass_2_uses_saved_pass_1_addresses(self):
+        class WrongPass2Sizer(TwoPassAssembler):
+            def _pass1(self):
+                super()._pass1()
+                self.size_of = lambda statement: (99, None)
+
+        result = WrongPass2Sizer(parse_source(
+            "P START 100\n LDA TARGET\n RSUB\nTARGET LDA 4096\n END"
+        )).run()
+        first_pass = [step for step in result.steps if step.pass_number == 1]
+        second_pass = pass2(result)
+
+        self.assertEqual([step.address for step in second_pass],
+                         [step.address for step in first_pass])
+        self.assertEqual([step.address for step in second_pass],
+                         [0x100, 0x100, 0x103, 0x106, 0x109])
+        self.assertEqual(result.program_length, 9)
+
     def test_undefined_symbol_is_reported_on_its_line_with_no_code(self):
         result = run("P START 0\n LDA NOPE\n RSUB\n END")
         self.assertEqual(result.errors, ["line 2: undefined symbol NOPE"])

@@ -97,8 +97,8 @@ Forward references, corrections, literals and the trace work as in SIC/XE; a SIC
 
 The assignment asks for one pass. For comparison, `py main.py --two-pass FILE` (or **Two** under **Passes** in the GUI) assembles SIC/XE the classic two-pass way. Add `--sic` to assemble a plain SIC program in two passes (`model/two_pass.py`):
 
-- **Pass 1** walks the rearranged source and only counts addresses: every label goes into SYMTAB and every literal pool gets its addresses. No code is written.
-- **Pass 2** is the normal loop of `assembler.py`, but every name is already known: no dummy zeros, no pending reference lists, no correction records. A name that is still unknown is an error on the line that uses it.
+- **Pass 1** walks the rearranged source and only counts addresses: every label goes into SYMTAB, every literal pool gets its addresses, and each statement's LOCCTR is saved. No code is written.
+- **Pass 2** uses those saved LOCCTR values while encoding with the complete tables; it does not recalculate line addresses. There are no dummy zeros, pending reference lists, or correction records. A name that is still unknown is an error on the line that uses it.
 
 | | One-pass (default) | Two-pass (`--two-pass`) |
 | --- | --- | --- |

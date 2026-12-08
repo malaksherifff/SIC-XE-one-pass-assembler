@@ -175,7 +175,7 @@ registry.registerPanel({
         gutter.title = st.error && !future ? st.error : "";
         const obj = row.querySelector(".obj");
         obj.classList.remove("reloc");
-        obj.innerHTML = future ? "" : `<span class="faint">pass 2</span>`;
+        obj.innerHTML = "";
       });
       patchLinks = [];
       clearArrow();

@@ -33,6 +33,7 @@ class TwoPassAssembler(Assembler):
         # The base assembler selects SIC sizing, encoding and records when requested.
         super().__init__(statements, sic=sic)
         self._pools: list[tuple[list[PoolItem], int]] = []   # pool items and LOCCTR after, per LTORG/END
+        self._pass1_addresses: dict[int, int] = {}
 
     def run(self) -> AssemblyResult:
         self.pass_number = 1
@@ -60,6 +61,7 @@ class TwoPassAssembler(Assembler):
             self._record_step(statements[0], locctr, b"", records=[])
         for statement in body:
             address = locctr
+            self._pass1_addresses[id(statement)] = address
             if statement.label:
                 if self.symtab.define(statement.label, locctr) is None:
                     self._error(statement.line_number, f"duplicate label {statement.label}")
@@ -100,6 +102,10 @@ class TwoPassAssembler(Assembler):
                 f"{len(self.littab.rows())} literals known before any code is written")
 
     # ---- pass 2: changes to the one-pass loop ----
+
+    def _prepare_statement(self, statement: Statement) -> None:
+        """Use the address assigned to this line in pass 1."""
+        self.locctr = self._pass1_addresses[id(statement)]
 
     def _define_label(self, statement: Statement) -> None:
         """Labels were all defined in pass 1 (duplicates reported there)."""

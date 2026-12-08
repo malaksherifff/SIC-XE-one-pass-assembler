@@ -1,0 +1,345 @@
+REARRANGEMENT REPORT (R1)
+======================================================================
+  no variables in the program
+
+ASSEMBLY TRACE
+======================================================================
+Line 1    (source line   1)  LOCCTR 0300   TEST6   START   300
+  Object code: -
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    (empty)
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    (empty)
+  Records
+    HTEST6 000300000000
+----------------------------------------------------------------------
+Line 2    (source line   2)  LOCCTR 0300   RUN     LDA     =X'05'
+  Object code: 032000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300
+  Records
+    HTEST6 000300000000
+    T00030003000032000   (open)
+----------------------------------------------------------------------
+Line 3    (source line   3)  LOCCTR 0303   COMP    =C'EOF'
+  Object code: 2B2000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300
+    =C'EOF'      3       ----     no      0303
+  Records
+    HTEST6 000300000000
+    T000300060000320002B2000   (open)
+----------------------------------------------------------------------
+Line 4    (source line   4)  LOCCTR 0306   +ADD    =X'05'
+  Object code: 1B100000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306
+    =C'EOF'      3       ----     no      0303
+  Records
+    HTEST6 000300000000
+    T0003000A0000320002B20001B100000   (open)
+----------------------------------------------------------------------
+Line 5    (source line   5)  LOCCTR 030A   &STA    =C'EOF'
+  Object code: 0C0000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306
+    =C'EOF'      3       ----     no      0303 030A
+  Records
+    HTEST6 000300000000
+    T0003000D0000320002B20001B1000000C0000   (open)
+----------------------------------------------------------------------
+Line 6    (source line   6)  LOCCTR 030D   LDA     =C'TAG'
+  Object code: 032000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306
+    =C'EOF'      3       ----     no      0303 030A
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300100000320002B20001B1000000C0000032000   (open)
+----------------------------------------------------------------------
+Line 7    (source line   7)  LOCCTR 0310   JSUB    SUB1
+  Object code: 4B2000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     ----     no       0310
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306
+    =C'EOF'      3       ----     no      0303 030A
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300130000320002B20001B1000000C00000320004B2000   (open)
+----------------------------------------------------------------------
+Line 8    (source line   8)  LOCCTR 0313   J       ENDP
+  Object code: 3F2000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     ----     no       0310
+    ENDP     ----     no       0313
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306
+    =C'EOF'      3       ----     no      0303 030A
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000   (open)
+----------------------------------------------------------------------
+Line 9    (source line   9)  LOCCTR 0316   SUB1    SUB     =X'05'
+  Object code: 1F2000
+  SUB1 defined at 000316: 1 correction(s)
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     ----     no       0313
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306 0316
+    =C'EOF'      3       ----     no      0303 030A
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316030001F2000   (open)
+----------------------------------------------------------------------
+Line 10   (source line  10)  LOCCTR 0319   COMP    =C'EOF'
+  Object code: 2B2000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     ----     no       0313
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306 0316
+    =C'EOF'      3       ----     no      0303 030A 0319
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316060001F20002B2000   (open)
+----------------------------------------------------------------------
+Line 11   (source line  11)  LOCCTR 031C   RSUB
+  Object code: 4F0000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     ----     no       0313
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       ----     no      0300 0306 0316
+    =C'EOF'      3       ----     no      0303 030A 0319
+    =C'TAG'      3       ----     no      030D
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316090001F20002B20004F0000   (open)
+----------------------------------------------------------------------
+Line 12   (source line  12)  LOCCTR 031F   LTORG
+  Object code: 05454F46544147
+  literal pool placed at 00031F
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     ----     no       0313
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+----------------------------------------------------------------------
+Line 13   (source line  13)  LOCCTR 0326   ENDP    ADD     =X'05'
+  Object code: 1B2FF6
+  ENDP defined at 000326: 1 correction(s)
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     0326     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+    T000313030003F2010
+    T000326030001B2FF6   (open)
+----------------------------------------------------------------------
+Line 14   (source line  14)  LOCCTR 0329   LDCH    =X'FF'
+  Object code: 532000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     0326     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+    =X'FF'       1       ----     no      0329
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+    T000313030003F2010
+    T000326060001B2FF6532000   (open)
+----------------------------------------------------------------------
+Line 15   (source line  15)  LOCCTR 032C   LDA     =C'FIN'
+  Object code: 032000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     0326     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+    =X'FF'       1       ----     no      0329
+    =C'FIN'      3       ----     no      032C
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+    T000313030003F2010
+    T000326090001B2FF6532000032000   (open)
+----------------------------------------------------------------------
+Line 16   (source line  16)  LOCCTR 032F   RSUB
+  Object code: 4F0000
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     0326     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+    =X'FF'       1       ----     no      0329
+    =C'FIN'      3       ----     no      032C
+  Records
+    HTEST6 000300000000
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+    T000313030003F2010
+    T0003260C0001B2FF65320000320004F0000   (open)
+----------------------------------------------------------------------
+Line 17   (source line  17)  LOCCTR 0332   END     RUN
+  Object code: FF46494E
+  literal pool placed at 000332
+  SYMTAB
+    Name     Address  Defined  Pending refs
+    RUN      0300     yes      -
+    SUB1     0316     yes      -
+    ENDP     0326     yes      -
+  LITTAB
+    Literal      Length  Address  Placed  Pending refs
+    =X'05'       1       031F     yes     -
+    =C'EOF'      3       0320     yes     -
+    =C'TAG'      3       0323     yes     -
+    =X'FF'       1       0332     yes     -
+    =C'FIN'      3       0333     yes     -
+  Records
+    HTEST6 000300000036
+    T000300160000320002B20001B1000000C00000320004B20003F2000
+    T000310030004B2003
+    T000316100001F20002B20004F000005454F46544147
+    T0003000300003201C
+    T0003060401F1B10031F
+    T000316030001F2006
+    T000303030002B201A
+    T00030A0300F0C0320
+    T000319030002B2004
+    T00030D03000032013
+    T000313030003F2010
+    T000326100001B2FF65320000320004F0000FF46494E
+    T00032903000532006
+    T00032C03000032004
+    E000300
+----------------------------------------------------------------------
+
+ERRORS (0)
+======================================================================
+  none

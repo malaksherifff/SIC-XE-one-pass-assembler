@@ -111,7 +111,8 @@ def trace_text(result: AssemblyResult) -> str:
     lines = (["MODE: SIC (3-byte instructions, 15-bit direct addresses, "
                "one relocation bit per word)", ""] if result.sic else [])
     if result.two_pass:
-        lines += ["MODE: TWO-PASS SIC/XE (pass 1 fills SYMTAB and LITTAB, pass 2 writes the code: "
+        machine = "SIC" if result.sic else "SIC/XE"
+        lines += [f"MODE: TWO-PASS {machine} (pass 1 fills SYMTAB and LITTAB, pass 2 writes the code: "
                   "no dummy zeros, no correction records)", ""]
     lines += rearrangement_report(result.report) + ["ASSEMBLY TRACE", RULE]
     for number, step in enumerate(result.steps, start=1):

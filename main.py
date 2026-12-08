@@ -17,17 +17,16 @@ from model.trace import error_texts
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="One-pass SIC/XE assembler")
+    parser = argparse.ArgumentParser(description="SIC/XE and SIC assembler")
     parser.add_argument("source", nargs="?",
                         help="assembly source file, e.g. input\\TESTFW.txt (none: open the GUI)")
     parser.add_argument("-o", "--output", default="output",
                         help="folder for the output files (default: output)")
     parser.add_argument("--gui", action="store_true", help="open the graphical interface")
-    machine = parser.add_mutually_exclusive_group()
-    machine.add_argument("--sic", action="store_true",
-                         help="assemble for plain SIC instead of SIC/XE (extra feature)")
-    machine.add_argument("--two-pass", action="store_true",
-                         help="assemble SIC/XE in two passes, for comparison (extra feature)")
+    parser.add_argument("--sic", action="store_true",
+                        help="assemble for plain SIC instead of SIC/XE")
+    parser.add_argument("--two-pass", action="store_true",
+                        help="use two passes (combine with --sic for plain SIC)")
     args = parser.parse_args(argv)
 
     if args.gui or args.source is None:
@@ -38,7 +37,9 @@ def main(argv: list[str] | None = None) -> int:
             from view.gui import run      # fallback: the simple tkinter window
             run(args.source)
             return 0
-        run(args.source, "sic" if args.sic else "twopass" if args.two_pass else "sicxe")
+        mode = ("sictwopass" if args.sic else "twopass") if args.two_pass else (
+            "sic" if args.sic else "sicxe")
+        run(args.source, mode)
         return 0
 
     try:
@@ -47,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cannot read or write a file: {error}", file=sys.stderr)
         return 2
 
-    print(f"Assembled {args.source}{' in SIC mode' if args.sic else ' in two passes' if args.two_pass else ''}: program {result.program_name or '(none)'}, "
+    mode_text = (" in two-pass SIC mode" if args.sic else " in two passes") if args.two_pass else (
+        " in SIC mode" if args.sic else "")
+    print(f"Assembled {args.source}{mode_text}: program {result.program_name or '(none)'}, "
           f"start {result.start_address:06X}, length {result.program_length:06X}, "
           f"entry {result.entry_address:06X}")
     if result.errors:

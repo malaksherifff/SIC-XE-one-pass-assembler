@@ -80,11 +80,11 @@ export function mountStart(el, ctx) {
       const shown = state.home || !state.data;
       el.classList.toggle("open", shown);
       const mode = modeOf(state);
-      const sic = mode === "sic";
-      titleEl.innerHTML = sic ? 'One-pass <span class="start-mode">SIC</span> assembler'
-        : mode === "twopass" ? '<span class="start-mode">Two-pass</span> SIC/XE assembler' : MODES.sicxe.heading;
-      leadEl.textContent = mode === "twopass"
-        ? "Pass 1 fills SYMTAB and LITTAB; pass 2 writes every line with the full tables: no dummy zeros, no corrections. Switch back to SIC/XE to compare."
+      const sic = mode === "sic" || mode === "sictwopass";
+      const twoPass = mode === "twopass" || mode === "sictwopass";
+      titleEl.textContent = MODES[mode].heading;
+      leadEl.textContent = twoPass
+        ? `Pass 1 fills SYMTAB and LITTAB; pass 2 writes every line with the full tables: no dummy zeros, no corrections. Switch back to ${sic ? "one-pass SIC" : "SIC/XE"} to compare.`
         : lead;
       hintEl.textContent = sic ? "these are SIC/XE programs: in SIC mode they show which lines plain SIC cannot assemble" : "";
       if (!prev || state.data !== prev.data) {

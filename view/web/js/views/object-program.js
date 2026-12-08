@@ -79,7 +79,8 @@ registry.registerPanel({
             <div><span class="op-cap">Records</span><b class="mono">${records.length}</b></div>
             <div><span class="op-cap">Corrections</span><b class="mono">${corrections}</b></div>
           </div>
-          ${records.map((r) => recordHtml(r, state.data.steps, state.data.mode === "sic")).join("")}`;
+          ${records.map((r) => recordHtml(r, state.data.steps,
+            state.data.mode === "sic" || state.data.mode === "sictwopass")).join("")}`;
       },
     };
   },

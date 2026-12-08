@@ -6,7 +6,7 @@ const commands = [
   { id: "file.open", title: "Open source file…", group: "File", shortcut: "Ctrl O", icon: "folder", run: (c) => c.actions.open() },
   { id: "file.reassemble", title: "Re-assemble", group: "File", icon: "refresh", run: (c) => c.actions.reassemble() },
   { id: "file.export", title: "Export deliverables", group: "File", icon: "download", run: (c) => c.actions.export() },
-  { id: "ui.theme", title: "Toggle light / dark theme", group: "Appearance", icon: "sun", run: (c) => c.actions.theme() },
+  { id: "ui.theme", title: "Cycle color theme", group: "Appearance", icon: "sun", run: (c) => c.actions.theme() },
   { id: "ui.resetLayout", title: "Reset layout", group: "Layout", icon: "reset", run: (c) => c.actions.resetLayout() },
   { id: "ui.errors", title: "Show / hide errors", group: "View", icon: "alert", run: (c) => c.actions.errors() },
 ];

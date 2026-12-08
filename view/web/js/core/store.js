@@ -6,7 +6,7 @@
 //   step:      index of the current step
 //   selection: { kind: "symbol" | "literal" | "address" | "record", value } or null
 //   view:      id of the active view
-//   theme:     "dark" | "light"
+//   theme:     a color-theme id from core/themes.js
 // }
 
 export function createStore(initial) {

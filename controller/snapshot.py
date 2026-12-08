@@ -156,7 +156,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {
         "file": Path(source_path).name,
-        "mode": "sic" if result.sic else "twopass" if result.two_pass else "sicxe",
+        "mode": ("sictwopass" if result.sic else "twopass") if result.two_pass else (
+            "sic" if result.sic else "sicxe"),
         "program": {"name": result.program_name, "start": f"{result.start_address:06X}",
                     "length": f"{result.program_length:06X}", "entry": f"{result.entry_address:06X}"},
         "steps": steps,

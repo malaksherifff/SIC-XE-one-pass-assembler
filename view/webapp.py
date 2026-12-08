@@ -24,7 +24,7 @@ class Api:
 
     def __init__(self, source: str | None = None, mode="sicxe"):
         self._source = str(Path(source).resolve()) if source else None
-        self._mode = _mode_name(mode)            # "sicxe" (one pass), "twopass" or "sic"
+        self._mode = _mode_name(mode)            # SIC/XE and SIC, each in one or two passes
         self._window = None   # set by run(); private so pywebview does not expose it to the page
 
     def initial(self):
@@ -32,7 +32,7 @@ class Api:
         return self._snapshot() if self._source else None
 
     def set_mode(self, mode):
-        """Switches between one-pass SIC/XE, two-pass SIC/XE and SIC; assembles the open file again."""
+        """Switches assembler modes and assembles the open file again."""
         self._mode = _mode_name(mode)
         return self._snapshot() if self._source else None
 
@@ -40,7 +40,8 @@ class Api:
         return self._mode
 
     def _snapshot(self):
-        return snapshot_file(self._source, sic=self._mode == "sic", two_pass=self._mode == "twopass")
+        return snapshot_file(self._source, sic=self._mode in ("sic", "sictwopass"),
+                             two_pass=self._mode in ("twopass", "sictwopass"))
 
     def open_dialog(self):
         """Lets the user pick a source file; returns its snapshot, or None if cancelled."""
@@ -81,7 +82,9 @@ class Api:
         """Writes the three deliverable files to output/ and returns their paths."""
         if not self._source:
             return None
-        _, paths = assemble_to_files(self._source, str(OUTPUT), self._mode == "sic", self._mode == "twopass")
+        _, paths = assemble_to_files(self._source, str(OUTPUT),
+                                     self._mode in ("sic", "sictwopass"),
+                                     self._mode in ("twopass", "sictwopass"))
         return [str(paths.object_file), str(paths.trace_file), str(paths.rearranged_file)]
 
 
@@ -89,7 +92,7 @@ def _mode_name(mode) -> str:
     """True/False (older calls: SIC or not) or one of the mode names."""
     if mode is True:
         return "sic"
-    return mode if mode in ("sic", "twopass") else "sicxe"
+    return mode if mode in ("sic", "twopass", "sictwopass") else "sicxe"
 
 
 def run(source: str | None = None, mode="sicxe") -> None:

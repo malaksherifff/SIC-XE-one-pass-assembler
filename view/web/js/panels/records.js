@@ -96,7 +96,7 @@ registry.registerPanel({
         if (!step) { el.innerHTML = ""; return; }
         if (prev && prev.data === state.data && prev.step === state.step) return;
         const atEnd = step.statement.mnemonic === "END";
-        const sic = state.data.mode === "sic";
+        const sic = state.data.mode === "sic" || state.data.mode === "sictwopass";
         if (sic) el.dataset.sic = "1"; else delete el.dataset.sic;
         el.innerHTML = `<div class="rec-head"><span>Type</span><span>Start</span><span>Len</span><span>Mask</span><span>Object code</span></div>`
           + step.records.map((r) => recordHtml(r, state.data.steps, atEnd, sic)).join("");

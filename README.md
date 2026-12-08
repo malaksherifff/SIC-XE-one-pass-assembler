@@ -20,8 +20,9 @@ Complete and tested (280 unit tests):
 - trace file (R7)
 - error reporting on the console and in the trace (R8)
 - command line that writes the three output files
-- extra: a plain SIC mode (`--sic`, or the SIC/XE | 2-pass | SIC switch in the GUI)
+- extra: plain SIC and two-pass modes (`--sic`, `--two-pass`, or the Machine and Passes selectors in the GUI)
 - extra: a two-pass SIC/XE mode for comparison (`--two-pass`)
+- extra: a two-pass plain SIC mode (`--sic --two-pass`)
 
 For `TESTFW.txt` the object program is identical to the reference file `input/TESTFW_expected_obj.txt`.
 
@@ -42,6 +43,7 @@ Python 3.10 or newer. The assembler and command line use only the standard libra
 | Assemble for plain SIC (extra) | `py main.py --sic PROG.txt` |
 | Open the GUI in SIC mode | `py main.py --gui --sic PROG.txt` |
 | Assemble SIC/XE in two passes (extra) | `py main.py --two-pass input\TESTFW.txt` |
+| Assemble SIC in two passes (extra) | `py main.py --sic --two-pass PROG.txt` |
 | Run all tests | `py -m unittest discover -v` |
 | Run one test file | `py -m unittest tests.test_encoder -v` |
 | Print the address of every line in a source file | `py -m tests.show_locctr input\TEST_REARRANGE.txt` |
@@ -77,7 +79,7 @@ The instruction set is the standard SIC/XE table without `SIO`, `HIO` and `TIO`,
 
 ## SIC mode (extra feature)
 
-The assignment is SIC/XE only. As an extra, the same one-pass assembler can also assemble plain SIC programs: `py main.py --sic PROG.txt`, or the **SIC** button of the **SIC/XE | 2-pass | SIC** switch in the GUI's top bar, which assembles the open file again in the other mode. Without `--sic` nothing changes; TESTFW still matches its reference file.
+The assignment is SIC/XE only. As extras, the assembler supports plain SIC and two-pass assembly. In the GUI, choose the machine and pass count independently using the **Machine** and **Passes** selectors in the top bar. For example, choose **SIC** plus **Two** for two-pass plain SIC. Without changing either selector, SIC/XE remains one-pass and TESTFW still matches its reference file.
 
 | | SIC/XE (default) | SIC (`--sic`) |
 | --- | --- | --- |
@@ -93,7 +95,7 @@ Forward references, corrections, literals and the trace work as in SIC/XE; a SIC
 
 ## Two-pass mode (extra feature)
 
-The assignment asks for one pass. For comparison, `py main.py --two-pass FILE` (or **2-pass** in the GUI) assembles the same SIC/XE program the classic two-pass way (`model/two_pass.py`):
+The assignment asks for one pass. For comparison, `py main.py --two-pass FILE` (or **Two** under **Passes** in the GUI) assembles SIC/XE the classic two-pass way. Add `--sic` to assemble a plain SIC program in two passes (`model/two_pass.py`):
 
 - **Pass 1** walks the rearranged source and only counts addresses: every label goes into SYMTAB and every literal pool gets its addresses. No code is written.
 - **Pass 2** is the normal loop of `assembler.py`, but every name is already known: no dummy zeros, no pending reference lists, no correction records. A name that is still unknown is an error on the line that uses it.
@@ -105,7 +107,11 @@ The assignment asks for one pass. For comparison, `py main.py --two-pass FILE` (
 | TESTFW object program | 11 lines (4 corrections) | 9 lines (no corrections) |
 | Memory after loading | | byte for byte the same (checked for every error-free file in `input/`) |
 
-The encoder, the record writer, the masks and the rearrangement are shared, so the only difference is when an address becomes known. One small difference with errors: one-pass has already written dummy zeros before it finds that a correction is impossible, two-pass writes nothing for that line. `--sic` and `--two-pass` cannot be combined.
+The encoder, the record writer, the masks and the rearrangement are selected for the requested machine, so the shared pass logic only changes when an address becomes known. One small difference with errors: one-pass has already written dummy zeros before it finds that a correction is impossible, two-pass writes nothing for that line.
+
+## GUI themes
+
+The sidebar **Appearance** picker offers Midnight, Light, Sunset Arcade, Cold Industrial, Arctic Glass, Matrix Terminal, Retro Home Computer, Blueprint Drafting Board, and Engineer's Field Notebook. The choice is saved locally between launches. Each palette keeps the same semantic colors for pending references, resolved symbols, literals, relocation, and errors; terminal-style themes use bundled fonts with system fallbacks.
 
 ## How it works
 
@@ -161,7 +167,7 @@ model/
   records.py        R6: H, T and E records and the mask
   sic.py            extra: SIC mode instruction table, sizing and encoding
   sic_records.py    extra: SIC T records with one relocation bit per word
-  two_pass.py       extra: SIC/XE in two passes (pass 1 tables, pass 2 code)
+  two_pass.py       extra: SIC/XE or SIC in two passes (pass 1 tables, pass 2 code)
   assembler.py      the one-pass main loop (R4, R5, R8)
   trace.py          R7: trace file
   anatomy.py        GUI only: splits one line's code into labelled bit fields

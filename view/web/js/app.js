@@ -5,23 +5,31 @@ import { createStore } from "./core/store.js";
 import { LayoutHost, updatePanels } from "./core/layout.js";
 import { bridge } from "./core/bridge.js";
 import { MODES, modeOf } from "./core/modes.js";
+import { THEMES, THEME_IDS } from "./core/themes.js";
 import { mountTopbar, mountRail, mountDrawer, mountPlayback } from "./shell/chrome.js";
 import { mountPalette } from "./shell/palette.js";
 import { mountStart } from "./shell/start.js";
 
 const params = new URLSearchParams(location.search);
-const savedTheme = (() => { try { return localStorage.getItem("sicxe.theme"); } catch { return null; } })();
+const savedTheme = (() => {
+  try {
+    const saved = localStorage.getItem("sicxe.theme");
+    return THEME_IDS.has(saved) ? saved : "dark";
+  } catch {
+    return "dark";
+  }
+})();
 
 const store = createStore({
   data: null,
   step: 0,
   selection: null,
   view: registry.views()[0].id,
-  theme: savedTheme || "dark",
+  theme: savedTheme,
   playing: false,
   speed: 1,
   home: false,                                           // start screen shown over a loaded file
-  mode: "sicxe",                                         // "sicxe" (the assignment), "twopass" or "sic"
+  mode: "sicxe",                                         // SIC/XE or SIC, each available in one or two passes
 });
 
 const hosts = new Map();                                 // viewId -> LayoutHost
@@ -89,7 +97,7 @@ Object.assign(ctx.actions, {
     load(await bridge.openText(name, text));
   },
   home() { store.set({ home: true, playing: false }); },
-  /** One-pass SIC/XE, two-pass SIC/XE or SIC: assembles the open file again in that mode. */
+  /** Applies a machine/pass-count combination and assembles the open file again. */
   async setMode(mode) {
     if (modeOf(store.get()) === mode) return;
     if (!(await bridge.isDesktop())) return toast(`Switching to ${MODES[mode].button} needs Python: start the app with  py main.py`);
@@ -139,7 +147,13 @@ Object.assign(ctx.actions, {
   resetLayout() { activeHost()?.reset(); },
   openPanel(id) { activeHost()?.open(id); },
   closedPanels() { return activeHost()?.closedPanels() || []; },
-  theme() { store.set({ theme: store.get().theme === "dark" ? "light" : "dark" }); },
+  setTheme(theme) {
+    if (THEME_IDS.has(theme)) store.set({ theme });
+  },
+  theme() {
+    const current = THEMES.findIndex((theme) => theme.id === store.get().theme);
+    ctx.actions.setTheme(THEMES[(current + 1) % THEMES.length].id);
+  },
   palette() { palette.open(); },
   errors() { drawer.toggle(); },
   goto(index) {

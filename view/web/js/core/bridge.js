@@ -51,7 +51,7 @@ export const bridge = {
   async setMode(mode) {
     return (await desktop) ? window.pywebview.api.set_mode(mode) : null;
   },
-  /** "sicxe", "twopass" or "sic": the mode the app was started in. */
+  /** The machine and pass-count mode the app was started in. */
   async mode() {
     return (await desktop) ? window.pywebview.api.mode() : "sicxe";
   },

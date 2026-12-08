@@ -1,4 +1,4 @@
-"""Two-pass SIC/XE assembly (extra feature, for comparison with the one-pass assembler).
+"""Two-pass SIC/XE or SIC assembly (extra feature, for comparison with one-pass).
 
 The assignment asks for a ONE-pass assembler: a name used before its label is
 written as dummy zeros and patched later by a correction record (R4). The
@@ -13,8 +13,8 @@ classic textbook assembler reads the source twice instead:
 
 Pass 2 is the normal one-pass loop of assembler.py with two changes: labels are
 not defined again (pass 1 did it), and a literal pool writes the literals pass
-1 already placed there. The encoder, the record writer and the masks are the
-same, so after loading, memory is byte for byte the same as in one-pass mode.
+1 already placed there. The assembler selects the SIC or SIC/XE encoder,
+record writer and masks, so memory after loading matches one-pass mode.
 """
 
 from model.assembler import Assembler, AssemblyResult
@@ -25,8 +25,11 @@ from model.rearranger import rearrange, rearranged_text
 
 
 class TwoPassAssembler(Assembler):
-    def __init__(self, statements: list[Statement]) -> None:
-        super().__init__(statements)            # always SIC/XE
+    """Run the shared two-pass algorithm using either machine's assembler rules."""
+
+    def __init__(self, statements: list[Statement], sic: bool = False) -> None:
+        # The base assembler selects SIC sizing, encoding and records when requested.
+        super().__init__(statements, sic=sic)
         self._pools: list[tuple[list[PoolItem], int]] = []   # pool items and LOCCTR after, per LTORG/END
         self._pass1_errors: list[tuple[int, str]] = []
 
@@ -43,6 +46,7 @@ class TwoPassAssembler(Assembler):
     # ---- pass 1: addresses only ----
 
     def _pass1(self) -> None:
+        """Assign all label and literal addresses without generating object code."""
         statements = self.statements
         locctr = 0
         body = statements
@@ -71,6 +75,7 @@ class TwoPassAssembler(Assembler):
         """Labels were all defined in pass 1 (duplicates reported there)."""
 
     def _assemble(self, statement: Statement) -> bytes:
+        """Encode with complete tables; unresolved names are errors, not corrections."""
         if statement.mnemonic not in ("START", "LTORG") and statement.mnemonic in self.instructions:
             result = self.encode(statement, self.locctr, self.symtab, self.littab)
             if not result.error and result.undefined is not None:
@@ -111,10 +116,10 @@ def _hex_or_zero(text: str | None) -> int:
         return 0                                 # pass 2 reports the bad START
 
 
-def assemble_file_two_pass(path: str) -> AssemblyResult:
-    """Parse, rearrange (R1, as in one-pass mode) and assemble a file in two passes."""
-    rearranged = rearrange(parse_file(path))
-    result = TwoPassAssembler(rearranged.statements).run()
+def assemble_file_two_pass(path: str, sic: bool = False) -> AssemblyResult:
+    """Parse, machine-aware rearrange, and assemble a file in two passes."""
+    rearranged = rearrange(parse_file(path), sic=sic)
+    result = TwoPassAssembler(rearranged.statements, sic=sic).run()
     result.report = rearranged.report
     result.rearranged_source = rearranged_text(rearranged.statements)
     return result

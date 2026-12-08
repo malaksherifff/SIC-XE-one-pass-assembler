@@ -4,6 +4,7 @@ import { registry } from "../core/registry.js";
 import { icon } from "../core/icons.js";
 import { currentStep } from "../core/store.js";
 import { MODES, modeOf } from "../core/modes.js";
+import { THEME_GROUPS } from "../core/themes.js";
 
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -15,8 +16,18 @@ export function mountTopbar(el, ctx) {
     <span class="divider-v"></span>
     <div class="file-chip">${icon("fileCode", "sm")}<span data-file class="mono">no file</span></div>
     <div class="meta" data-meta></div>
-    <div class="speed mode-switch" role="group" aria-label="Machine" title="SIC/XE in one pass (the assignment), SIC/XE in two passes, or plain SIC">
-      ${Object.entries(MODES).map(([id, m]) => `<button data-mode="${id}">${m.button}</button>`).join("")}</div>
+    <div class="mode-picker" role="group" aria-label="Assembler configuration">
+      <div class="mode-group" role="group" aria-labelledby="machine-label">
+        <span class="mode-label" id="machine-label">Machine</span>
+        <button data-machine="sicxe" aria-label="Use SIC/XE machine">SIC/XE</button>
+        <button data-machine="sic" aria-label="Use plain SIC machine">SIC</button>
+      </div>
+      <div class="mode-group" role="group" aria-labelledby="passes-label">
+        <span class="mode-label" id="passes-label">Passes</span>
+        <button data-passes="one" aria-label="Assemble in one pass">One-pass</button>
+        <button data-passes="two" aria-label="Assemble in two passes">Two-pass</button>
+      </div>
+    </div>
     <span class="mode-note" data-mode-note></span>
     <span class="spacer"></span>
     <button class="btn" data-act="open" title="Open a source file (Ctrl+O)">${icon("folder", "sm")}<span class="lbl">Open</span></button>
@@ -24,18 +35,24 @@ export function mountTopbar(el, ctx) {
     <button class="btn" data-act="export" title="Write the three deliverable files">${icon("download", "sm")}<span class="lbl">Export</span></button>
     <span data-errors></span>
     <span class="divider-v"></span>
-    <button class="btn ghost icon-only" data-act="theme" title="Switch theme"></button>
     <button class="btn" data-act="palette" title="Command palette">${icon("command", "sm")}<span class="kbd">Ctrl K</span></button>`;
+  let activeMode = "sicxe";
   el.addEventListener("click", (e) => {
     const action = e.target.closest("[data-act]")?.dataset.act;
     if (action) ctx.actions[action]?.();
-    const mode = e.target.closest("[data-mode]")?.dataset.mode;
-    if (mode) ctx.actions.setMode(mode);
+    const option = e.target.closest("[data-machine], [data-passes]");
+    if (option) {
+      const current = MODES[activeMode];
+      const machine = option.dataset.machine || current.machine;
+      const passes = option.dataset.passes || current.passes;
+      const match = Object.entries(MODES).find(([, candidate]) =>
+        candidate.machine === machine && candidate.passes === passes);
+      if (match) ctx.actions.setMode(match[0]);
+    }
   });
   const file = el.querySelector("[data-file]");
   const meta = el.querySelector("[data-meta]");
   const errors = el.querySelector("[data-errors]");
-  const theme = el.querySelector('[data-act="theme"]');
   const brand = el.querySelector("[data-brand]");
   const modeNote = el.querySelector("[data-mode-note]");
   return {
@@ -48,10 +65,19 @@ export function mountTopbar(el, ctx) {
       errors.innerHTML = !data ? "" : count
         ? `<button class="chip red" data-act="errors">${icon("alert", "sm")}${count} error${count > 1 ? "s" : ""}</button>`
         : `<span class="chip green">${icon("checkCircle", "sm")}No errors</span>`;
-      theme.innerHTML = icon(state.theme === "dark" ? "sun" : "moon", "sm");
       const mode = modeOf(state);
       const m = MODES[mode];
-      el.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      activeMode = mode;
+      el.querySelectorAll("[data-machine]").forEach((b) => {
+        const active = b.dataset.machine === m.machine;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      el.querySelectorAll("[data-passes]").forEach((b) => {
+        const active = b.dataset.passes === m.passes;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       brand.textContent = m.brand;
       document.title = `${m.brand}${data ? ` · ${data.file}` : ""}`;
       document.body.dataset.mode = mode;
@@ -68,16 +94,72 @@ export function mountRail(el, ctx) {
   el.innerHTML = views.map((v) =>
     `<button class="rail-btn" data-view="${v.id}" data-tip="${v.title}" aria-label="${v.title}">${icon(v.icon, "lg")}</button>`).join("")
     + `<span class="spacer"></span>
-       <button class="rail-btn" data-act="resetLayout" data-tip="Reset layout" aria-label="Reset layout">${icon("reset")}</button>`;
+       <button class="rail-btn" data-act="resetLayout" data-tip="Reset layout" aria-label="Reset layout">${icon("reset")}</button>
+       <button class="rail-btn" data-theme-toggle data-tip="Appearance" aria-label="Choose appearance theme"
+         aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-menu">${icon("palette")}</button>
+       <div class="theme-menu" id="theme-menu" role="dialog" aria-label="Appearance themes" hidden>
+         <div class="theme-menu-title">Appearance</div>
+         ${THEME_GROUPS.map((group) => `<section class="theme-menu-group">
+           <h3>${group.label}</h3>
+           ${group.themes.map((theme) => `<button class="theme-option" data-theme-id="${theme.id}"
+             style="--swatch-bg:${theme.swatchBg};--swatch-accent:${theme.swatchAccent}"
+             aria-label="${theme.name} theme" aria-pressed="false">
+             <span class="theme-swatch" aria-hidden="true"></span><span>${theme.name}</span>
+             <span class="theme-selected" aria-hidden="true"></span>
+           </button>`).join("")}
+         </section>`).join("")}
+       </div>`;
+  const themeMenu = el.querySelector("#theme-menu");
+  const themeToggle = el.querySelector("[data-theme-toggle]");
+  const closeThemeMenu = (restoreFocus = false) => {
+    themeMenu.hidden = true;
+    themeToggle.setAttribute("aria-expanded", "false");
+    themeToggle.classList.remove("active");
+    if (restoreFocus) themeToggle.focus();
+  };
   el.addEventListener("click", (e) => {
+    const themeOption = e.target.closest("[data-theme-id]");
+    if (themeOption) {
+      ctx.actions.setTheme(themeOption.dataset.themeId);
+      closeThemeMenu(true);
+      return;
+    }
+    if (e.target.closest("[data-theme-toggle]")) {
+      const open = themeMenu.hidden;
+      themeMenu.hidden = !open;
+      themeToggle.setAttribute("aria-expanded", String(open));
+      themeToggle.classList.toggle("active", open);
+      if (open) {
+        const selected = [...themeMenu.querySelectorAll("[data-theme-id]")]
+          .find((button) => button.dataset.themeId === ctx.store.get().theme);
+        (selected || themeMenu.querySelector("[data-theme-id]")).focus();
+      }
+      return;
+    }
+    if (!e.target.closest(".theme-menu") && !themeMenu.hidden) closeThemeMenu();
     const button = e.target.closest("button");
     if (!button) return;
     if (button.dataset.view) ctx.actions.setView(button.dataset.view);
     if (button.dataset.act) ctx.actions[button.dataset.act]();
   });
+  document.addEventListener("pointerdown", (e) => {
+    if (!el.contains(e.target)) closeThemeMenu();
+  });
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !themeMenu.hidden) {
+      e.preventDefault();
+      closeThemeMenu(true);
+    }
+  });
   return {
     update(state) {
       el.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
+      themeMenu.querySelectorAll("[data-theme-id]").forEach((button) => {
+        const selected = button.dataset.themeId === state.theme;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+        button.querySelector(".theme-selected").textContent = selected ? "Selected" : "";
+      });
     },
   };
 }

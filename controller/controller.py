@@ -33,17 +33,16 @@ def output_paths(source_path: str, output_dir: str) -> OutputFiles:
 
 def assemble(source_path: str, sic: bool = False, two_pass: bool = False) -> AssemblyResult:
     """Assemble a file without writing anything (used by the GUI).
-    sic=True: plain SIC (model/sic.py). two_pass=True: SIC/XE in two passes (model/two_pass.py)."""
+    Combine sic=True and two_pass=True for plain SIC in two passes."""
     if two_pass:
-        return assemble_file_two_pass(source_path)
+        return assemble_file_two_pass(source_path, sic=sic)
     return assemble_file(source_path, sic)
 
 
 def assemble_to_files(source_path: str, output_dir: str,
                       sic: bool = False, two_pass: bool = False) -> tuple[AssemblyResult, OutputFiles]:
     """Assemble `source_path` and write the three output files into `output_dir`.
-    sic=True assembles for plain SIC instead of SIC/XE (see model/sic.py);
-    two_pass=True assembles SIC/XE in two passes (see model/two_pass.py)."""
+    sic=True selects plain SIC; two_pass=True selects the two-pass workflow."""
     result = assemble(source_path, sic, two_pass)
     paths = output_paths(source_path, output_dir)
     paths.object_file.parent.mkdir(parents=True, exist_ok=True)

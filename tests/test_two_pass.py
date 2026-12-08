@@ -1,4 +1,4 @@
-"""Two-pass SIC/XE mode (extra feature): same program, no dummy zeros, no corrections."""
+"""Two-pass SIC/XE and SIC modes: no dummy zeros or correction records."""
 import contextlib
 import io
 import tempfile
@@ -7,8 +7,9 @@ from pathlib import Path
 
 from controller.snapshot import snapshot_file
 from main import main
-from model.assembler import assemble_file
+from model.assembler import Assembler, assemble_file
 from model.parser import parse_source
+from model.rearranger import rearrange
 from model.two_pass import TwoPassAssembler, assemble_file_two_pass
 from view.webapp import Api
 
@@ -29,6 +30,11 @@ def memory(object_lines):
 
 def run(text):
     return TwoPassAssembler(parse_source(text)).run()
+
+
+def run_sic(text):
+    statements = rearrange(parse_source(text), sic=True).statements
+    return TwoPassAssembler(statements, sic=True).run()
 
 
 class TestTestfw(unittest.TestCase):
@@ -95,6 +101,37 @@ class TestPasses(unittest.TestCase):
         result = run("P START 0\nA RSUB\nA RSUB\n END")
         self.assertEqual(result.errors, ["line 3: duplicate label A"])
 
+    def test_sic_two_pass_resolves_forward_instruction_references(self):
+        source = "P START 1000\n LDA TARGET\n RSUB\nTARGET LDA 4096\n END TARGET"
+        statements = rearrange(parse_source(source), sic=True).statements
+        one = Assembler(statements, sic=True).run()
+        two = TwoPassAssembler(statements, sic=True).run()
+
+        self.assertEqual(two.errors, [])
+        self.assertTrue(two.sic)
+        self.assertTrue(two.two_pass)
+        self.assertEqual(two.steps[1].code, "001006")
+        self.assertEqual((two.program_length, two.entry_address), (9, 0x1006))
+        self.assertEqual(memory(two.object_lines), memory(one.object_lines))
+        self.assertFalse(any("correction" in note.lower()
+                             for step in two.steps for note in step.notes))
+        self.assertTrue(all(not row.pending for step in two.steps
+                            for row in step.symbols + step.literals))
+
+    def test_sic_two_pass_uses_pass_one_literal_pool_addresses(self):
+        result = run_sic("P START 0\n LDA =C'AB'\n LTORG\n STA =C'AB'\n END")
+
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.steps[1].code, "000003")
+        self.assertEqual(result.steps[2].code, "4142")
+        self.assertEqual(result.steps[3].code, "0C0003")
+
+    def test_sic_two_pass_reports_undefined_names_on_the_using_line(self):
+        result = run_sic("P START 0\n LDA MISSING\n RSUB\n END")
+
+        self.assertEqual(result.errors, ["line 2: undefined symbol MISSING"])
+        self.assertEqual(result.steps[1].code, "")
+
 
 class TestEntryPoints(unittest.TestCase):
     def test_main_two_pass_flag(self):
@@ -107,9 +144,23 @@ class TestEntryPoints(unittest.TestCase):
         self.assertIn("in two passes", out.getvalue())
         self.assertTrue(trace.startswith("MODE: TWO-PASS"))
 
-    def test_sic_and_two_pass_cannot_be_combined(self):
-        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            main([TESTFW, "--sic", "--two-pass"])
+    def test_sic_two_pass_cli_and_gui_modes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder, "SIC.txt")
+            source.write_text("P START 0\n LDA TARGET\nTARGET RSUB\n END TARGET\n",
+                              encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([str(source), "--sic", "--two-pass", "-o", folder])
+            trace = Path(folder, "SIC_student_trace.txt").read_text(encoding="utf-8")
+            api = Api(str(source))
+            snapshot = api.set_mode("sictwopass")
+
+        self.assertEqual(code, 0)
+        self.assertIn("two-pass SIC mode", output.getvalue())
+        self.assertIn("MODE: TWO-PASS SIC", trace)
+        self.assertEqual(snapshot["mode"], "sictwopass")
+        self.assertEqual(snapshot["errors"], [])
 
     def test_snapshot_and_gui_mode(self):
         self.assertEqual(snapshot_file(TESTFW, two_pass=True)["mode"], "twopass")

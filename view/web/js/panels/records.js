@@ -26,7 +26,7 @@ function maskBits(mask) {
   return html;
 }
 
-function recordHtml(r, steps, atEnd) {
+function recordHtml(r, steps, atEnd, sic) {
   if (r.type === "H") {
     const length = r.length === "000000" && !atEnd
       ? `<span class="seg mono">${r.length}<small>set at END</small></span>` : `<span class="seg mono">${r.length}</span>`;
@@ -51,7 +51,7 @@ function recordHtml(r, steps, atEnd) {
   return `<div class="rec t${r.open ? " open" : ""}${r.correction ? " correction" : ""}${r.new ? " new" : ""}"
     ${name ? `data-ref="${name.replace(/"/g, "&quot;")}"` : ""}>
     <span class="seg type">T</span><span class="seg mono">${r.start}</span><span class="seg mono">${r.length}</span>
-    <span class="seg mask${r.mask !== "000" ? " nonzero" : ""}" title="Mask ${r.mask}: one bit per half-byte, counted from the end">
+    <span class="seg mask${r.mask !== "000" ? " nonzero" : ""}" title="Mask ${r.mask}: ${sic ? "one bit per 3-byte word, from the left" : "one bit per half-byte, counted from the end"}">
       <span class="mono">${r.mask}</span><span class="bits">${maskBits(r.mask)}</span></span>
     <span class="seg code mono">${codeDigits(r.code, r.relocated)}</span>
     <span class="tags">${tags.join("")}</span></div>`;
@@ -79,8 +79,11 @@ registry.registerPanel({
       const rec = e.target.closest(".rec");
       if (!rec) return;
       if (bit) {
-        const digits = rec.querySelectorAll(".code .d");
-        digits[digits.length - 1 - +bit.dataset.bit]?.classList.add("hl");
+        const digits = [...rec.querySelectorAll(".code .d")];
+        if (el.dataset.sic) {                       // SIC: the bit marks a whole word, from the left
+          const word = 11 - +bit.dataset.bit;
+          digits.slice(word * 6, word * 6 + 6).forEach((d) => d.classList.add("hl"));
+        } else digits[digits.length - 1 - +bit.dataset.bit]?.classList.add("hl");
       } else if (e.target.closest(".mask")) {
         rec.querySelectorAll(".code .d.reloc").forEach((d) => d.classList.add("hl"));
       }
@@ -93,8 +96,10 @@ registry.registerPanel({
         if (!step) { el.innerHTML = ""; return; }
         if (prev && prev.data === state.data && prev.step === state.step) return;
         const atEnd = step.statement.mnemonic === "END";
+        const sic = state.data.mode === "sic";
+        if (sic) el.dataset.sic = "1"; else delete el.dataset.sic;
         el.innerHTML = `<div class="rec-head"><span>Type</span><span>Start</span><span>Len</span><span>Mask</span><span>Object code</span></div>`
-          + step.records.map((r) => recordHtml(r, state.data.steps, atEnd)).join("");
+          + step.records.map((r) => recordHtml(r, state.data.steps, atEnd, sic)).join("");
         el.querySelector(".rec.open, .rec.new:last-of-type")?.scrollIntoView({ block: "nearest" });
       },
     };

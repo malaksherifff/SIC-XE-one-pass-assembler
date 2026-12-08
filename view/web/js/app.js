@@ -20,6 +20,7 @@ const store = createStore({
   playing: false,
   speed: 1,
   home: false,                                           // start screen shown over a loaded file
+  mode: "sicxe",                                         // "sicxe" (the specification) or "sic"
 });
 
 const hosts = new Map();                                 // viewId -> LayoutHost
@@ -87,6 +88,15 @@ Object.assign(ctx.actions, {
     load(await bridge.openText(name, text));
   },
   home() { store.set({ home: true, playing: false }); },
+  /** SIC/XE <-> SIC: assembles the open file again in the other mode. */
+  async setMode(mode) {
+    if ((store.get().data?.mode || store.get().mode) === mode) return;
+    if (!(await bridge.isDesktop())) return toast(`Switching to ${mode === "sic" ? "SIC" : "SIC/XE"} needs Python: start the app with  py main.py`);
+    const data = await bridge.setMode(mode === "sic");
+    store.set({ mode });
+    if (data) { load(data); toast(mode === "sic" ? "Assembled as plain SIC" : "Assembled as SIC/XE"); }
+    else toast(mode === "sic" ? "SIC mode: the next file is assembled as plain SIC" : "SIC/XE mode");
+  },
   closeHome() { if (store.get().data) store.set({ home: false }); },
   async reassemble() {
     if (!(await bridge.isDesktop())) return toast(NEEDS_APP);
@@ -207,4 +217,5 @@ window.addEventListener("keydown", (e) => {
 document.documentElement.dataset.theme = store.get().theme;
 showView(store.get().view);
 chrome.forEach((part) => part.update(store.get(), store.get()));
+store.set({ mode: await bridge.mode() });
 load(await bridge.initial());

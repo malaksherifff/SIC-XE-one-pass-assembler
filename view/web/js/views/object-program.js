@@ -18,7 +18,7 @@ function codeBytes(code, relocated) {
       `<span class="${marked.has(k * 2 + j) ? "reloc" : ""}">${d}</span>`).join("")}</span>`).join("");
 }
 
-function recordHtml(r, steps) {
+function recordHtml(r, steps, sic) {
   let fields, notes = [];
   if (r.type === "H") {
     fields = field("Name", r.name.padEnd(6, " ").replace(/ /g, "·")) + field("Start", r.start) + field("Length", r.length);
@@ -36,7 +36,7 @@ function recordHtml(r, steps) {
       notes.push(`<button class="chip sm green" data-goto="${r.patches ?? ""}" ${name ? `data-ref="${name}"` : ""}
         title="Open the patched line in the Debugger">${icon("link", "sm")}correction · line ${step ? step.line : "?"}${name ? ` · ${name}` : ""}</button>`);
     }
-    if (r.mask !== "000") notes.push(`<span class="chip sm cyan">${icon("anchor", "sm")}relocate ${r.relocated.length} half-bytes</span>`);
+    if (r.mask !== "000") notes.push(`<span class="chip sm cyan">${icon("anchor", "sm")}${sic ? `relocate ${r.relocated.length / 4} word${r.relocated.length > 4 ? "s" : ""}` : `relocate ${r.relocated.length} half-bytes`}</span>`);
   }
   return `<div class="op-rec ${r.type.toLowerCase()}${r.correction ? " correction" : ""}">
     <span class="op-type mono">${r.type}</span><div class="op-fields">${fields}</div>
@@ -79,7 +79,7 @@ registry.registerPanel({
             <div><span class="op-cap">Records</span><b class="mono">${records.length}</b></div>
             <div><span class="op-cap">Corrections</span><b class="mono">${corrections}</b></div>
           </div>
-          ${records.map((r) => recordHtml(r, state.data.steps)).join("")}`;
+          ${records.map((r) => recordHtml(r, state.data.steps, state.data.mode === "sic")).join("")}`;
       },
     };
   },

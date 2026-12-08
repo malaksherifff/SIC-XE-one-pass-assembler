@@ -23,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("-o", "--output", default="output",
                         help="folder for the output files (default: output)")
     parser.add_argument("--gui", action="store_true", help="open the graphical interface")
+    parser.add_argument("--sic", action="store_true",
+                        help="assemble for plain SIC instead of SIC/XE (extra feature)")
     args = parser.parse_args(argv)
 
     if args.gui or args.source is None:
@@ -31,16 +33,18 @@ def main(argv: list[str] | None = None) -> int:
             import webview  # noqa: F401
         except ImportError:
             from view.gui import run      # fallback: the simple tkinter window
-        run(args.source)
+            run(args.source)
+            return 0
+        run(args.source, args.sic)
         return 0
 
     try:
-        result, paths = assemble_to_files(args.source, args.output)
+        result, paths = assemble_to_files(args.source, args.output, args.sic)
     except OSError as error:
         print(f"cannot read or write a file: {error}", file=sys.stderr)
         return 2
 
-    print(f"Assembled {args.source}: program {result.program_name or '(none)'}, "
+    print(f"Assembled {args.source}{' in SIC mode' if args.sic else ''}: program {result.program_name or '(none)'}, "
           f"start {result.start_address:06X}, length {result.program_length:06X}, "
           f"entry {result.entry_address:06X}")
     if result.errors:

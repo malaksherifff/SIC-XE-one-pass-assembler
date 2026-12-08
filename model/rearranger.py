@@ -97,14 +97,16 @@ def _build(statements: list[Statement], moved: list[Statement]) -> list[Statemen
     return start + moved + rest             # START, then moved variables, then the rest (END stays last)
 
 
-def rearrange(statements: list[Statement]) -> RearrangeResult:
+def rearrange(statements: list[Statement], sic: bool = False) -> RearrangeResult:
+    """sic=True: plain SIC has no PC-relative range (addresses are direct),
+    so no move can push an instruction out of range and every variable moves."""
     original = compute_locctr(statements)               # addresses of the original program
     original_addresses = _addresses(original)           # line number -> original address
 
     # Watch list: format 3 instructions that were IN RANGE originally.
     # If a move pushes one of them out of range, the move is not allowed.
     watched = []
-    for s in statements:
+    for s in ([] if sic else statements):
         name = _target_name(s)                          # what does this instruction refer to?
         if name is not None and _in_range(_displacement(s, original, original_addresses, name)):
             watched.append((s, name))                   # remember (instruction, its target name)

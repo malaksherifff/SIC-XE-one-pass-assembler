@@ -15,7 +15,7 @@ export function mountStart(el, ctx) {
     <div class="start-inner">
       <div class="start-hero">
         <span class="start-mark">${icon("binary")}</span>
-        <h1>One-pass SIC/XE assembler</h1>
+        <h1 data-title>One-pass SIC/XE assembler</h1>
         <p>Watch every line being assembled: dummy zeros written, forward references patched,
           literals pooled and object records cut, one step at a time.</p>
       </div>
@@ -24,7 +24,7 @@ export function mountStart(el, ctx) {
         <b>Drop a source file here</b>
         <span class="faint">or click to open one (Ctrl O) · .txt or .asm</span>
       </button>
-      <div class="start-head"><span>Samples</span><span class="spacer"></span><span data-continue></span></div>
+      <div class="start-head"><span>Samples</span><span class="faint start-hint" data-hint></span><span class="spacer"></span><span data-continue></span></div>
       <div class="start-samples" data-samples></div>
       <div class="start-keys faint">
         <span><span class="kbd">←</span><span class="kbd">→</span> step</span>
@@ -36,6 +36,8 @@ export function mountStart(el, ctx) {
 
   const samplesEl = el.querySelector("[data-samples]");
   const continueEl = el.querySelector("[data-continue]");
+  const titleEl = el.querySelector("[data-title]");
+  const hintEl = el.querySelector("[data-hint]");
   bridge.samples().then((list) => {
     list.sort((a, b) => (ORDER.indexOf(a.name) + 1 || 99) - (ORDER.indexOf(b.name) + 1 || 99));
     samplesEl.innerHTML = list.map((s, i) => `
@@ -74,6 +76,9 @@ export function mountStart(el, ctx) {
     update(state, prev) {
       const shown = state.home || !state.data;
       el.classList.toggle("open", shown);
+      const sic = (state.data?.mode || state.mode) === "sic";
+      titleEl.innerHTML = sic ? 'One-pass <span class="start-mode">SIC</span> assembler' : "One-pass SIC/XE assembler";
+      hintEl.textContent = sic ? "these are SIC/XE programs: in SIC mode they show which lines plain SIC cannot assemble" : "";
       if (!prev || state.data !== prev.data) {
         continueEl.innerHTML = state.data
           ? `<button class="btn sm" data-start="continue">Back to ${state.data.file} ${icon("chevronRight", "sm")}</button>` : "";

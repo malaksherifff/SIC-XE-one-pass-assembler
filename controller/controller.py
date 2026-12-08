@@ -30,14 +30,16 @@ def output_paths(source_path: str, output_dir: str) -> OutputFiles:
                        folder / f"{name}_student_rearranged.txt")
 
 
-def assemble(source_path: str) -> AssemblyResult:
+def assemble(source_path: str, sic: bool = False) -> AssemblyResult:
     """Assemble a file without writing anything (used by the GUI)."""
-    return assemble_file(source_path)
+    return assemble_file(source_path, sic)
 
 
-def assemble_to_files(source_path: str, output_dir: str) -> tuple[AssemblyResult, OutputFiles]:
-    """Assemble `source_path` and write the three output files into `output_dir`."""
-    result = assemble_file(source_path)
+def assemble_to_files(source_path: str, output_dir: str,
+                      sic: bool = False) -> tuple[AssemblyResult, OutputFiles]:
+    """Assemble `source_path` and write the three output files into `output_dir`.
+    sic=True assembles for plain SIC instead of SIC/XE (see model/sic.py)."""
+    result = assemble_file(source_path, sic)
     paths = output_paths(source_path, output_dir)
     paths.object_file.parent.mkdir(parents=True, exist_ok=True)
     paths.object_file.write_text("\n".join(result.object_lines) + "\n", encoding="utf-8")

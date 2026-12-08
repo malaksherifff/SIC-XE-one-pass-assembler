@@ -8,7 +8,7 @@ The rules implemented here come from the course specification, `docs/Project_ONE
 
 ## Status
 
-Complete and tested (254 unit tests):
+Complete and tested (269 unit tests):
 
 - instruction table, parser, statement sizing, address counter
 - source rearranger and its report (R1)
@@ -20,10 +20,11 @@ Complete and tested (254 unit tests):
 - trace file (R7)
 - error reporting on the console and in the trace (R8)
 - command line that writes the three output files
+- extra: a plain SIC mode (`--sic`, or the SIC/XE | SIC switch in the GUI)
 
 For `TESTFW.txt` the object program is identical to the reference file `input/TESTFW_expected_obj.txt`.
 
-Bonus graphical interface: complete (see `webapp.py` below). Still open: the report.
+Bonus graphical interface: complete (see `webapp.py` below). Report: `docs/Submission_Report.pdf`.
 
 ## Requirements
 
@@ -37,6 +38,8 @@ Python 3.10 or newer. The assembler and command line use only the standard libra
 | Open the GUI with a file loaded | `py main.py --gui input\TESTFW.txt` |
 | Assemble a file (output goes to `output\`) | `py main.py input\TESTFW.txt` |
 | Assemble into another folder | `py main.py input\TESTFW.txt -o results` |
+| Assemble for plain SIC (extra) | `py main.py --sic PROG.txt` |
+| Open the GUI in SIC mode | `py main.py --gui --sic PROG.txt` |
 | Run all tests | `py -m unittest discover -v` |
 | Run one test file | `py -m unittest tests.test_encoder -v` |
 | Print the address of every line in a source file | `py -m tests.show_locctr input\TEST_REARRANGE.txt` |
@@ -68,7 +71,23 @@ The files for `TESTFW.txt` are in `output/`.
 
 Directives: `START`, `END`, `LTORG`, `RESW`, `RESB`, `WORD`, `BYTE`. Literals are written `=C'...'` or `=X'...'`; identical text is one table entry, and the pool is placed at each `LTORG` and at `END`. `START` takes a hexadecimal value. `RESW`, `RESB`, `WORD` and `#n` take decimal values.
 
-The instruction set is the standard SIC/XE table without `SIO`, `HIO` and `TIO`, plus `ADDK` and `SUBK`. Not supported: SIC compatibility (n = i = 0 is how format 6 is recognised), `BASE`, `NOBASE`, `EQU`, `ORG`, `USE`, `CSECT` and expressions in operands.
+The instruction set is the standard SIC/XE table without `SIO`, `HIO` and `TIO`, plus `ADDK` and `SUBK`. Not supported: SIC compatibility inside a SIC/XE program (n = i = 0 is how format 6 is recognised; plain SIC programs use the separate SIC mode below), `BASE`, `NOBASE`, `EQU`, `ORG`, `USE`, `CSECT` and expressions in operands.
+
+## SIC mode (extra feature)
+
+The assignment is SIC/XE only. As an extra, the same one-pass assembler can also assemble plain SIC programs: `py main.py --sic PROG.txt`, or the **SIC/XE | SIC** switch in the GUI's top bar, which assembles the open file again in the other mode. Without `--sic` nothing changes; TESTFW still matches its reference file.
+
+| | SIC/XE (default) | SIC (`--sic`) |
+| --- | --- | --- |
+| Instructions | formats 1 to 6 | always 3 bytes: opcode (8 bits), x (1 bit), address (15 bits) |
+| Addressing | PC-relative, `#`, `@`, `+`, `&` | direct only, `,X` allowed; `#`, `@`, `+`, `&` are errors |
+| Instruction set | full table | the SIC subset (`LDA`, `STA`, `JSUB`, `TIX`, `RSUB` ...); `CLEAR`, `LDB` ... are errors |
+| Memory | 1 MB | 32 KB, an address above `7FFF` is an error |
+| Rearrangement | a variable stays if a format 3 reference would go out of range | every variable moves (no range limit) |
+| Relocation mask | half-bytes from the end of the record (`01F`, `00F`, `03F`) | one bit per 3-byte word from the left, up to 10 words per record (`3DC`, `FC0`); a correction is `800` |
+| `END` operand | a label | a label or a hex address (`END 0000`) |
+
+Forward references, corrections, literals and the trace work as in SIC/XE; a SIC correction rewrites the whole 3-byte word. The code is in `model/sic.py` (instruction table, sizing, encoding) and `model/sic_records.py` (the per-word mask); the assembler picks them when `sic=True`.
 
 ## How it works
 
@@ -122,6 +141,8 @@ model/
   operands.py       splits #, @, ,X, literals, numbers and labels
   encoder.py        R3: Statement -> object code
   records.py        R6: H, T and E records and the mask
+  sic.py            extra: SIC mode instruction table, sizing and encoding
+  sic_records.py    extra: SIC T records with one relocation bit per word
   assembler.py      the one-pass main loop (R4, R5, R8)
   trace.py          R7: trace file
   anatomy.py        GUI only: splits one line's code into labelled bit fields
@@ -177,10 +198,11 @@ For UI work without the desktop window, serve `view/web` with `py -m http.server
 
 ## Testing
 
-`py -m unittest discover -v` runs all 223 tests. Each module has its own test file in `tests/`. The most important ones:
+`py -m unittest discover -v` runs all 269 tests. Each module has its own test file in `tests/`. The most important ones:
 
 - `test_assembler` and `test_main` assemble `input/TESTFW.txt` and compare the object program with `input/TESTFW_expected_obj.txt`, line by line.
 - `test_records` replays TESTFW through the record writer and checks every cutting and mask rule, including the example record from the PDF.
+- `test_sic` covers SIC mode: encoding, the SIC/XE-only errors, the 15-bit limit, the per-word masks on the Prog1 exercise and the snapshot.
 - `test_rearranger_big` runs the rearranger on `input/TEST_REARRANGE.txt` and checks which variables move and why, and that every format 3 instruction that was in range before the move is still in range afterwards.
 
 Test programs in `input/`:

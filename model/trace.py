@@ -108,7 +108,9 @@ def step_lines(number: int, step: Step) -> list[str]:
 
 
 def trace_text(result: AssemblyResult) -> str:
-    lines = rearrangement_report(result.report) + ["ASSEMBLY TRACE", RULE]
+    lines = (["MODE: SIC (3-byte instructions, 15-bit direct addresses, "
+               "one relocation bit per word)", ""] if result.sic else [])
+    lines += rearrangement_report(result.report) + ["ASSEMBLY TRACE", RULE]
     for number, step in enumerate(result.steps, start=1):
         lines += step_lines(number, step)
     lines += ["", f"ERRORS ({len(result.errors)})", RULE]

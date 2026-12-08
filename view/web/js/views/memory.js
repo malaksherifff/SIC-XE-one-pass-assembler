@@ -13,11 +13,18 @@ function relocate(records, delta) {
   return records.map((r) => {
     if (!delta || !r.relocated.length) return { ...r, loaded: r.code };
     const digits = [...r.code];
-    // the marked half-bytes form one run (the address field); add delta to it
-    const from = r.relocated[0], to = r.relocated[r.relocated.length - 1] + 1;
-    const width = to - from;
-    const value = (parseInt(r.code.slice(from, to), 16) + delta) % 16 ** width;
-    digits.splice(from, width, ...hex((value + 16 ** width) % 16 ** width, width));
+    // each run of marked half-bytes is one address field (SIC/XE: one per record,
+    // SIC: one per relocated word); add delta to each
+    const runs = [];
+    r.relocated.forEach((d) => {
+      const last = runs.at(-1);
+      if (last && last.to === d) last.to = d + 1; else runs.push({ from: d, to: d + 1 });
+    });
+    for (const { from, to } of runs) {
+      const width = to - from;
+      const value = (parseInt(r.code.slice(from, to), 16) + delta) % 16 ** width;
+      digits.splice(from, width, ...hex((value + 16 ** width) % 16 ** width, width));
+    }
     return { ...r, loaded: digits.join("") };
   });
 }

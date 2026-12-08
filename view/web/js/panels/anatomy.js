@@ -62,7 +62,7 @@ function byteCards(code) {
 
 const KIND_LABEL = {
   format1: "Format 1", format2: "Format 2", format3: "Format 3", format4: "Format 4",
-  format5: "Format 5", format6: "Format 6", word: "WORD", byte: "BYTE", directive: "Directive", error: "Error",
+  format5: "Format 5", format6: "Format 6", sic: "SIC", word: "WORD", byte: "BYTE", directive: "Directive", error: "Error",
 };
 
 registry.registerPanel({

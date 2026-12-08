@@ -10,14 +10,17 @@ const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 
 export function mountTopbar(el, ctx) {
   el.innerHTML = `
-    <div class="brand" data-act="home" title="Start screen" role="button"><span class="mark">${icon("binary", "sm")}</span>SIC/XE Assembler</div>
+    <div class="brand" data-act="home" title="Start screen" role="button"><span class="mark">${icon("binary", "sm")}</span><span data-brand>SIC/XE Assembler</span></div>
     <span class="divider-v"></span>
     <div class="file-chip">${icon("fileCode", "sm")}<span data-file class="mono">no file</span></div>
     <div class="meta" data-meta></div>
+    <div class="speed mode-switch" role="group" aria-label="Machine" title="Assemble for SIC/XE (the specification) or plain SIC">
+      <button data-mode="sicxe">SIC/XE</button><button data-mode="sic">SIC</button></div>
+    <span class="mode-note" data-mode-note></span>
     <span class="spacer"></span>
-    <button class="btn" data-act="open" title="Open a source file (Ctrl+O)">${icon("folder", "sm")}Open</button>
-    <button class="btn" data-act="reassemble" title="Assemble the file again">${icon("refresh", "sm")}Re-assemble</button>
-    <button class="btn" data-act="export" title="Write the three deliverable files">${icon("download", "sm")}Export</button>
+    <button class="btn" data-act="open" title="Open a source file (Ctrl+O)">${icon("folder", "sm")}<span class="lbl">Open</span></button>
+    <button class="btn" data-act="reassemble" title="Assemble the file again">${icon("refresh", "sm")}<span class="lbl">Re-assemble</span></button>
+    <button class="btn" data-act="export" title="Write the three deliverable files">${icon("download", "sm")}<span class="lbl">Export</span></button>
     <span data-errors></span>
     <span class="divider-v"></span>
     <button class="btn ghost icon-only" data-act="theme" title="Switch theme"></button>
@@ -25,11 +28,15 @@ export function mountTopbar(el, ctx) {
   el.addEventListener("click", (e) => {
     const action = e.target.closest("[data-act]")?.dataset.act;
     if (action) ctx.actions[action]?.();
+    const mode = e.target.closest("[data-mode]")?.dataset.mode;
+    if (mode) ctx.actions.setMode(mode);
   });
   const file = el.querySelector("[data-file]");
   const meta = el.querySelector("[data-meta]");
   const errors = el.querySelector("[data-errors]");
   const theme = el.querySelector('[data-act="theme"]');
+  const brand = el.querySelector("[data-brand]");
+  const modeNote = el.querySelector("[data-mode-note]");
   return {
     update(state) {
       const data = state.data;
@@ -41,6 +48,16 @@ export function mountTopbar(el, ctx) {
         ? `<button class="chip red" data-act="errors">${icon("alert", "sm")}${count} error${count > 1 ? "s" : ""}</button>`
         : `<span class="chip green">${icon("checkCircle", "sm")}No errors</span>`;
       theme.innerHTML = icon(state.theme === "dark" ? "sun" : "moon", "sm");
+      const mode = data?.mode || state.mode;
+      el.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      const sic = mode === "sic";
+      brand.textContent = `${sic ? "SIC" : "SIC/XE"} Assembler`;
+      document.title = `${sic ? "SIC" : "SIC/XE"} Assembler${data ? ` · ${data.file}` : ""}`;
+      document.body.dataset.mode = mode;
+      modeNote.innerHTML = sic
+        ? "<b>SIC mode</b>"
+        : "";
+      modeNote.title = sic ? "Plain SIC: every instruction is 3 bytes (opcode, x, 15-bit address); no formats 1, 2, 4, 5, 6; no #, @, + or &; one relocation bit per word; memory up to 7FFF" : "";
     },
   };
 }

@@ -15,6 +15,7 @@ from pathlib import Path
 from controller.troubleshoot import explain
 from model.anatomy import anatomy
 from model.assembler import AssemblyResult, Step, assemble_file
+from model.sic import SIC_OPTAB, sic_anatomy
 from model.parser import parse_line
 
 DEFINE_NOTE = re.compile(r"^(\S+) defined at ([0-9A-F]+): (\d+) correction")
@@ -28,13 +29,22 @@ def _statement(step: Step) -> dict:
             "operand": statement.operand or "", "comment": statement.comment or ""}
 
 
-def _relocated_digits(mask: int, code_digits: int) -> list[int]:
-    """Indexes (from the left) of the hex digits of the code the mask marks."""
+def _relocated_digits(mask: int, code_digits: int, sic: bool = False) -> list[int]:
+    """Indexes (from the left) of the hex digits of the code the mask marks.
+
+    SIC/XE: one mask bit per half-byte, counted from the end of the record.
+    SIC: one mask bit per 3-byte word, from the left; the word's last 4 digits
+    (x bit + 15-bit address) are the ones the loader changes.
+    """
+    if sic:
+        return [6 * word + d for word in range(12) if mask & (0x800 >> word)
+                for d in range(2, 6) if 6 * word + d < code_digits]
     return sorted(code_digits - 1 - bit for bit in range(12)
                   if mask >> bit & 1 and code_digits - 1 - bit >= 0)
 
 
-def _records(texts: list[str], finished_before: int, address_to_step: dict) -> list[dict]:
+def _records(texts: list[str], finished_before: int, address_to_step: dict,
+             sic: bool = False) -> list[dict]:
     """Structured H, T and E records. `finished_before`: T records already
     finished at the previous step (the rest are new on this step)."""
     records, covered, t_count = [], [], 0
@@ -55,7 +65,7 @@ def _records(texts: list[str], finished_before: int, address_to_step: dict) -> l
                 "type": "T", "start": text[1:7], "length": text[7:9], "mask": text[9:12],
                 "code": code, "text": text, "open": is_open, "correction": correction,
                 "new": not is_open and t_count >= finished_before,
-                "relocated": _relocated_digits(mask, len(code)),
+                "relocated": _relocated_digits(mask, len(code), sic),
                 "patches": address_to_step.get(start) if correction else None,
             })
             if not is_open:
@@ -103,7 +113,7 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
             elif note.startswith("error: "):
                 events.append({"type": "error", "text": note.removeprefix("error: ")})
 
-        records = _records(step.records, finished_before, address_to_step)
+        records = _records(step.records, finished_before, address_to_step, result.sic)
         finished_before = sum(1 for r in records if r["type"] == "T" and not r["open"])
         steps.append({
             "index": index, "line": index + 1, "sourceLine": step.line_number,
@@ -118,8 +128,10 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
                           "placed": e.placed, "pending": [f"{a:04X}" for a in e.pending]}
                          for e in step.literals],
             "records": records,
-            "anatomy": anatomy(statement, step.address, bytes.fromhex(step.code),
-                               symbols, literals, forward, error),
+            "anatomy": (sic_anatomy(statement, bytes.fromhex(step.code), symbols, literals, forward)
+                        if result.sic and statement.mnemonic in SIC_OPTAB and step.code and not error
+                        else anatomy(statement, step.address, bytes.fromhex(step.code),
+                                     symbols, literals, forward, error)),
         })
 
     report = []
@@ -143,6 +155,7 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {
         "file": Path(source_path).name,
+        "mode": "sic" if result.sic else "sicxe",
         "program": {"name": result.program_name, "start": f"{result.start_address:06X}",
                     "length": f"{result.program_length:06X}", "entry": f"{result.entry_address:06X}"},
         "steps": steps,
@@ -154,8 +167,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     }
 
 
-def snapshot_file(source_path: str) -> dict:
-    return build_snapshot(assemble_file(source_path), source_path)
+def snapshot_file(source_path: str, sic: bool = False) -> dict:
+    return build_snapshot(assemble_file(source_path, sic), source_path)
 
 
 if __name__ == "__main__":

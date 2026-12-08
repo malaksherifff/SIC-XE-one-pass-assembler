@@ -212,7 +212,7 @@ registry.registerPanel({
           row.className = "code-row" + (future ? " future" : "") + (i === state.step ? " current" : "")
             + (isPending ? " pending" : "") + (patch ? " patched" : "") + (st.error && !future ? " error" : "")
             + (patchedNow.has(i) ? " patched-now" : "");
-          row.querySelector(".loc").textContent = future ? "" : st.address;
+          row.querySelector(".loc").textContent = base > 0 || !future ? st.address : "";
           const gutter = row.querySelector(".gutter");
           const obj = row.querySelector(".obj");
           obj.classList.remove("reloc");

@@ -15,7 +15,7 @@ from model.parser import Statement, parse_file
 from model.rearranger import rearrange, rearranged_text
 from model.records import (MASK_FORMAT4, MASK_FORMAT6, MASK_NONE, MASK_WORD,
                            ObjectWriter)
-from model.sic import MASK_SIC, SIC_OPTAB, sic_encode, sic_statement_size
+from model.sic import MASK_SIC, MAX_ADDRESS, SIC_OPTAB, sic_encode, sic_statement_size
 from model.sic_records import SicObjectWriter
 from model.sizing import statement_size
 from model.tables import LiteralTable, Reference, SymbolTable
@@ -133,6 +133,11 @@ class Assembler:
         end_address = self.locctr
         entry = self._finish(end_statement)
         length = self.locctr - self.start_address
+        top = MAX_ADDRESS if self.sic else 0xFFFFF        # last address in memory (SIC: 32 KB, SIC/XE: 1 MB)
+        if self.locctr - 1 > top:
+            last = end_statement or (statements[-1] if statements else None)
+            self._error(last.line_number if last else 0,
+                        f"the program ends at {self.locctr - 1:X}, past the end of memory ({top:X})")
         lines = self.writer.finish(length, entry)
         if end_statement is not None:
             self._record_step(end_statement, end_address, self.end_pool, records=lines)

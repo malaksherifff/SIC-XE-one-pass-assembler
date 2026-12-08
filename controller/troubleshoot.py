@@ -125,6 +125,22 @@ RULES = [
      "R8", "Bad operand",
      "The operand could not be read.",
      "Check the operand against the source layout in TESTFW.txt."),
+    (r"the program ends at (?P<end>[0-9A-F]+), past the end of memory \((?P<top>[0-9A-F]+)\)",
+     "Memory", "Program too large",
+     "The last byte would be at {end}, but memory ends at {top}.",
+     "Use a lower START address or smaller RESB / RESW reservations."),
+    (r"SIC address (?P<addr>[0-9A-F]+) is above 7FFF",
+     "SIC mode", "Address above 15 bits",
+     "A SIC instruction has a 15-bit address field, so it can reach 0000 to 7FFF only; this one needs {addr}.",
+     "Move the data closer, make reservations smaller, or assemble as SIC/XE (format 4 reaches 1 MB)."),
+    (r"# and @ do not exist in SIC|prefix (?P<prefix>\S+) does not exist in SIC",
+     "SIC mode", "SIC/XE syntax",
+     "Plain SIC has only direct addressing (with optional ,X): no immediate #, indirect @, format 4 + or format 6 &.",
+     "Remove the prefix, or switch to SIC/XE to assemble this program."),
+    (r"(?P<name>\S+) is a SIC/XE instruction, not available in SIC",
+     "SIC mode", "SIC/XE-only instruction",
+     "{name} was added in SIC/XE; plain SIC has only the 3-byte instructions (LDA, STA, COMP, J, JSUB, TIX ...).",
+     "Rewrite it with SIC instructions, or switch to SIC/XE."),
 ]
 
 _COMPILED = [(re.compile(pattern, re.IGNORECASE), rest) for pattern, *rest in RULES]

@@ -8,7 +8,7 @@ The rules implemented here come from the course specification, `docs/Project_ONE
 
 ## Status
 
-Complete and tested (280 unit tests):
+Complete and tested (288 unit tests):
 
 - instruction table, parser, statement sizing, address counter
 - source rearranger and its report (R1)
@@ -223,7 +223,7 @@ For UI work without the desktop window, serve `view/web` with `py -m http.server
 
 ## Testing
 
-`py -m unittest discover -v` runs all 280 tests. Each module has its own test file in `tests/`. The most important ones:
+`py -m unittest discover -v` runs all 288 tests. Each module has its own test file in `tests/`. The most important ones:
 
 - `test_assembler` and `test_main` assemble `input/TESTFW.txt` and compare the object program with `input/TESTFW_expected_obj.txt`, line by line.
 - `test_records` replays TESTFW through the record writer and checks every cutting and mask rule, including the example record from the PDF.

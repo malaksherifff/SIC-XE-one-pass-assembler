@@ -74,8 +74,21 @@ class TestEncoding(unittest.TestCase):
 
     def test_address_above_15_bits_is_an_error(self):
         errors = run("X START 0\n LDA A\nB RESB 32768\nA WORD 1\n END").errors
-        self.assertEqual(len(errors), 1)
-        self.assertIn("above 7FFF", errors[0])
+        self.assertEqual(len(errors), 2)
+        self.assertIn("SIC address 8003 is above 7FFF", errors[0])
+        self.assertIn("past the end of memory (7FFF)", errors[1])    # A itself is past 32 KB
+
+    def test_program_past_7fff_is_an_error(self):
+        errors = run("X START 7FFE\n RSUB\n END")
+        self.assertEqual(errors.errors, ["line 3: the program ends at 8000, past the end of memory (7FFF)"])
+
+    def test_sic_errors_are_explained(self):
+        from controller.troubleshoot import explain
+        for message, title in [("# and @ do not exist in SIC (only in SIC/XE)", "SIC/XE syntax"),
+                               ("prefix + does not exist in SIC (only in SIC/XE)", "SIC/XE syntax"),
+                               ("CLEAR is a SIC/XE instruction, not available in SIC", "SIC/XE-only instruction"),
+                               ("SIC address 8003 is above 7FFF (15 bits)", "Address above 15 bits")]:
+            self.assertEqual(explain(message)["title"], title)
 
     def test_number_operand_is_absolute(self):
         statement = parse_source(" LDA 256\n")[0]

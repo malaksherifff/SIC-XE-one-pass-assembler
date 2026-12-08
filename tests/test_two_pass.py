@@ -97,6 +97,12 @@ class TestPasses(unittest.TestCase):
         self.assertEqual(result.errors, ["line 2: undefined symbol NOPE"])
         self.assertEqual(result.steps[1].code, "")
 
+    def test_missing_end_still_places_the_last_pool(self):
+        source = "P START 0\n LDA =C'AB'\n RSUB\n"
+        one, two = Assembler(parse_source(source)).run(), run(source)
+        self.assertEqual(two.errors, ["line 3: missing END"])        # not "undefined symbol =C'AB'"
+        self.assertEqual(memory(two.object_lines), memory(one.object_lines))
+
     def test_duplicate_label(self):
         result = run("P START 0\nA RSUB\nA RSUB\n END")
         self.assertEqual(result.errors, ["line 3: duplicate label A"])

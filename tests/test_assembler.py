@@ -98,5 +98,15 @@ class TestSmallPrograms(unittest.TestCase):
         self.assertEqual(result.steps[-1].code, "")         # nothing left for END
 
 
+
+class TestMemoryLimit(unittest.TestCase):
+    def test_program_past_ffff_is_an_error(self):
+        result = run("P START FFFFF\n RSUB\n RSUB\n END")
+        self.assertEqual(result.errors, ["line 4: the program ends at 100004, past the end of memory (FFFFF)"])
+
+    def test_program_ending_at_fffff_is_fine(self):
+        self.assertEqual(run("P START FFFFD\n RSUB\n END").errors, [])
+
+
 if __name__ == "__main__":
     unittest.main()

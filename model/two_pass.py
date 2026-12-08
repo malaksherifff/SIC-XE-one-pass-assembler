@@ -67,6 +67,8 @@ class TwoPassAssembler(Assembler):
                 self.littab.use(literal, locctr, statement)
             size, _ = self.size_of(statement)
             locctr += size
+        else:                                    # no END: the last pool still goes at the end, as in one-pass
+            self._pools.append(place_pool(self.littab, locctr))
         # place_pool hands the literal references over; pass 2 needs none of them
 
     # ---- pass 2: changes to the one-pass loop ----

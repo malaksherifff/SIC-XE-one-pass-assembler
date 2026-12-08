@@ -35,6 +35,11 @@ RULES = [
      "dummy zeros stay.",
      "Use format 4 (+) for this instruction, or define the symbol closer to it. For a "
      "literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."),
+    (r"format 3 constant (?P<value>-?\d+) is out of range",
+     "R8 · Format 3", "Constant out of range",
+     "A number in format 3 (like #5) goes straight into the 12-bit field with b = p = 0, "
+     "so it must be 0 to 4095. Here it is {value}.",
+     "Use format 4 (+) for a larger constant, for example +LDA #{value}."),
     (r"format 3 displacement (?P<disp>-?\d+) is out of range",
      "R8 · Format 3", "Displacement out of range",
      "Format 3 is PC-relative: disp = target − PC must fit in 12 bits, −2048 to 2047. "

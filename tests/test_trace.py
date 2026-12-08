@@ -5,7 +5,7 @@ from pathlib import Path
 
 from model.assembler import LiteralRow, SymbolRow, assemble_file
 from model.rearranger import MoveReport
-from model.trace import (littab_lines, rearrangement_report, save_trace,
+from model.trace import (error_text, littab_lines, rearrangement_report, save_trace,
                          symtab_lines, trace_text)
 
 TESTFW = str(Path(__file__).resolve().parent.parent / "input" / "TESTFW.txt")
@@ -82,6 +82,18 @@ class TestTESTFWTrace(unittest.TestCase):
             if header.endswith(statement):
                 return block
         self.fail(f"no block for {statement}")
+
+
+class TestErrorLineNumbers(unittest.TestCase):
+    def test_moved_line_shows_both_numbers(self):
+        root = Path(__file__).resolve().parent.parent
+        result = assemble_file(str(root / "input" / "TEST3.txt"))
+        texts = [error_text(result, e) for e in result.errors]
+        self.assertTrue(texts[0].startswith("line 4 (source line 3): "), texts[0])
+
+    def test_same_number_is_shown_once(self):
+        result = assemble_file(str(Path(__file__).resolve().parent.parent / "input" / "TESTFW.txt"))
+        self.assertEqual(error_text(result, "line 2: x"), "line 2: x")
 
 
 if __name__ == "__main__":

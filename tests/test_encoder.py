@@ -142,6 +142,16 @@ class TestFormat3(unittest.TestCase):
     def test_constant_too_big_for_the_field(self):
         self.assertIsNotNone(enc("         LDA     #5000").error)
 
+    def test_constant_uses_all_12_bits(self):
+        # b = p = 0: the field is an unsigned value 0 to 4095
+        self.assertEqual(enc("         LDA     #4095").code, bytes([0x01, 0x0F, 0xFF]))
+        self.assertEqual(enc("         LDA     #2048").code, bytes([0x01, 0x08, 0x00]))
+        self.assertEqual(enc("         LDA     #0").code, bytes([0x01, 0x00, 0x00]))
+        for line in ("         LDA     #4096", "         LDA     #-1"):
+            result = enc(line)
+            self.assertEqual(result.code, b"", line)
+            self.assertIn("0 to 4095", result.error, line)
+
     def test_missing_operand_and_bad_operand(self):
         for line in ("         LDA", "         LDA     #", "         LDA     1BAD"):
             result = enc(line)

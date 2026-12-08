@@ -39,7 +39,7 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             code, out = run_main(str(INPUT / "TEST_REARRANGE.txt"), "-o", folder)
             self.assertEqual(code, 1)
-            self.assertIn("line 21: unknown instruction FOO", out)
+            self.assertIn("line 28 (source line 21): unknown instruction FOO", out)
 
     def test_missing_source_file(self):
         with contextlib.redirect_stderr(io.StringIO()):

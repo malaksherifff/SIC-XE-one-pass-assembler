@@ -158,15 +158,18 @@ def _memory_instruction(statement: Statement, instruction: Instruction, address:
                                    (value >> 8) & 0xFF, value & 0xFF]),
                             None, relocatable, undefined)
 
-    # Format 3. A number is used as it is (p = 0). A label or literal is
+    # Format 3. A number is used as it is (b = p = 0), so its 12 bits are an
+    # unsigned value 0 to 4095 (#4095 is FFF). A label or literal is
     # PC-relative (p = 1), also while it is still unknown (dummy zeros).
     if operand.kind == "number":
+        if not 0 <= value <= 4095:
+            return _fail(f"format 3 constant {value} is out of range (0 to 4095)")
         disp, p = value, 0
     elif undefined is not None:
         disp, p = 0, 1
     else:
         disp, p = value - (address + 3), 1
-    if not -2048 <= disp <= 2047:
+    if p == 1 and not -2048 <= disp <= 2047:
         return _fail(f"format 3 displacement {disp} is out of range (-2048 to 2047)")
     disp &= 0xFFF                                             # 12-bit two's complement
     flags = (x << 3) | (p << 1)                               # x b p e = x 0 p 0

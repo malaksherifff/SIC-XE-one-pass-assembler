@@ -46,7 +46,7 @@ const activeHost = () => hosts.get(store.get().view)?.host;
 function load(data) {
   if (!data) return;
   const last = data.steps.length - 1;
-  const wanted = params.has("step") ? +params.get("step") : Math.min(9, last);
+  const wanted = params.has("step") ? +params.get("step") : 0;      // start at the first line
   store.set({ data, step: Math.max(0, Math.min(wanted, last)), selection: null, home: false, playing: false });
 }
 

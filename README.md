@@ -8,7 +8,7 @@ The rules implemented here come from the course specification, `docs/Project_ONE
 
 ## Status
 
-Complete and tested (250 unit tests):
+Complete and tested (254 unit tests):
 
 - instruction table, parser, statement sizing, address counter
 - source rearranger and its report (R1)
@@ -61,7 +61,7 @@ The files for `TESTFW.txt` are in `output/`.
 | --- | --- | --- | --- |
 | 1 | 1 byte | `FIX` | Opcode only |
 | 2 | 2 bytes | `ADDR A,S` | Register operands |
-| 3 | 3 bytes | `LDA BUF` | Labels are PC-relative, displacement -2048 to 2047. No base register |
+| 3 | 3 bytes | `LDA BUF` | Labels are PC-relative, displacement -2048 to 2047. A number (`#5`, `#4095`) is used as it is, 0 to 4095. No base register |
 | 4 | 4 bytes | `+LDA BUF` | 20-bit address, e = 1 |
 | 5 | 3 bytes | `ADDK X,5` | ADDK is F8, SUBK is F9. Registers A, X, L, B, S, T. Constant 0 to 255 |
 | 6 | 3 bytes | `&LDA BUF` | 16-bit direct address, n = i = 0. `,X`, `#` and `@` are errors |
@@ -101,7 +101,7 @@ source file
 
 Records are written without spaces, as in the reference file: `T0000050303F000002`.
 
-**Errors (R8).** A statement with an error produces no code, but LOCCTR still advances by the size the statement would have had, so later addresses are unaffected. A correction that cannot be made (format 3 out of range, format 6 above FFFF) is reported and not written. Every symbol still undefined at `END` is an error. Errors are reported with the line number on the console and in the trace.
+**Errors (R8).** A statement with an error produces no code, but LOCCTR still advances by the size the statement would have had, so later addresses are unaffected. A correction that cannot be made (format 3 out of range, format 6 above FFFF) is reported and not written. Every symbol still undefined at `END` is an error. Errors are reported on the console and in the trace in line order, with the line number in the rearranged source and, when the rearranger moved the line, its number in the original file: `line 4 (source line 3): ...`.
 
 **Entry point and length.** The E record holds the address of the `END` operand, or the first executable instruction if `END` has none. The program length is the final LOCCTR minus the start address, including literal pools.
 

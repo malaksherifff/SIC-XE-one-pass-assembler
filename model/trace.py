@@ -13,6 +13,7 @@ Layout:
 - a list of all errors at the bottom (R8).
 """
 
+import re
 from pathlib import Path
 
 from model.assembler import AssemblyResult, LiteralRow, Step, SymbolRow
@@ -20,6 +21,32 @@ from model.rearranger import MoveReport
 
 RULE = "=" * 70
 LINE = "-" * 70
+
+
+def error_text(result: AssemblyResult, error: str) -> str:
+    """An error with the line number used in the trace (rearranged source).
+
+    Errors are recorded with the line number in the original file. After
+    rearranging, the same statement may sit on another line, so both are
+    shown: "line 4 (source line 3): ...". When they are equal, only one.
+    """
+    match = re.match(r"line (\d+): (.*)$", error, re.S)
+    if not match:
+        return error
+    source_line, message = int(match.group(1)), match.group(2)
+    number = next((k for k, step in enumerate(result.steps, start=1)
+                   if step.line_number == source_line), None)
+    if number is None or number == source_line:
+        return error
+    return f"line {number} (source line {source_line}): {message}"
+
+
+def error_texts(result: AssemblyResult) -> list[str]:
+    """Every error as error_text() writes it, in line order (rearranged source)."""
+    def line_of(text: str) -> int:
+        match = re.match(r"line (\d+)", text)
+        return int(match.group(1)) if match else 0
+    return sorted((error_text(result, e) for e in result.errors), key=line_of)
 
 
 def _hex_address(address: int | None) -> str:
@@ -85,7 +112,7 @@ def trace_text(result: AssemblyResult) -> str:
     for number, step in enumerate(result.steps, start=1):
         lines += step_lines(number, step)
     lines += ["", f"ERRORS ({len(result.errors)})", RULE]
-    lines += [f"  {error}" for error in result.errors] or ["  none"]
+    lines += [f"  {text}" for text in error_texts(result)] or ["  none"]
     return "\n".join(lines) + "\n"
 
 

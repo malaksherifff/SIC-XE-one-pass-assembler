@@ -139,6 +139,7 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
         errors.append({"line": steps[step]["line"] if step is not None else line,   # as in the Source panel
                        "sourceLine": line, "message": message, "step": step, "help": explain(message)})
 
+    errors.sort(key=lambda e: e["line"] or 0)          # in line order, as on the console
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {
         "file": Path(source_path).name,

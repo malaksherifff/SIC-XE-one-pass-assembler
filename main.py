@@ -13,6 +13,7 @@ import argparse
 import sys
 
 from controller.controller import assemble_to_files
+from model.trace import error_texts
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -44,8 +45,8 @@ def main(argv: list[str] | None = None) -> int:
           f"entry {result.entry_address:06X}")
     if result.errors:
         print(f"{len(result.errors)} error(s):")
-        for error in result.errors:
-            print(f"  {error}")
+        for text in error_texts(result):
+            print(f"  {text}")
     else:
         print("no errors")
     print("Wrote:")

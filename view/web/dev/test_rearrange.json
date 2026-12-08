@@ -13366,6 +13366,42 @@
    }
   },
   {
+   "line": 22,
+   "sourceLine": 13,
+   "message": "format 3 displacement 4194 is out of range (-2048 to 2047) (correction not written)",
+   "step": 21,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 4194 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
+   }
+  },
+  {
+   "line": 23,
+   "sourceLine": 14,
+   "message": "format 3 displacement 70202 is out of range (-2048 to 2047) (correction not written)",
+   "step": 22,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 70202 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
+   }
+  },
+  {
+   "line": 24,
+   "sourceLine": 15,
+   "message": "format 3 displacement 70201 is out of range (-2048 to 2047) (correction not written)",
+   "step": 23,
+   "help": {
+    "rule": "R4.4 \u00b7 R8",
+    "title": "Correction out of range",
+    "why": "When the symbol was finally defined, the PC-relative displacement 70201 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
+    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
+   }
+  },
+  {
    "line": 28,
    "sourceLine": 21,
    "message": "unknown instruction FOO",
@@ -13474,6 +13510,18 @@
    }
   },
   {
+   "line": 37,
+   "sourceLine": 36,
+   "message": "format 6 address 233EC is above FFFF (correction not written)",
+   "step": 36,
+   "help": {
+    "rule": "R4.4 \u00b7 Format 6",
+    "title": "Format 6 correction above FFFF",
+    "why": "Format 6 holds a 16-bit address (0000\u2013FFFF). When the symbol was defined its address was 233EC, so the correction cannot be written.",
+    "fix": "Use format 4 (+) for addresses above FFFF."
+   }
+  },
+  {
    "line": 38,
    "sourceLine": 37,
    "message": "format 6 cannot use ,X, # or @",
@@ -13498,66 +13546,6 @@
    }
   },
   {
-   "line": 41,
-   "sourceLine": 40,
-   "message": "format 3 displacement -70076 is out of range (-2048 to 2047)",
-   "step": 40,
-   "help": {
-    "rule": "R8 \u00b7 Format 3",
-    "title": "Displacement out of range",
-    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70076.",
-    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
-   }
-  },
-  {
-   "line": 22,
-   "sourceLine": 13,
-   "message": "format 3 displacement 4194 is out of range (-2048 to 2047) (correction not written)",
-   "step": 21,
-   "help": {
-    "rule": "R4.4 \u00b7 R8",
-    "title": "Correction out of range",
-    "why": "When the symbol was finally defined, the PC-relative displacement 4194 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
-    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
-   }
-  },
-  {
-   "line": 37,
-   "sourceLine": 36,
-   "message": "format 6 address 233EC is above FFFF (correction not written)",
-   "step": 36,
-   "help": {
-    "rule": "R4.4 \u00b7 Format 6",
-    "title": "Format 6 correction above FFFF",
-    "why": "Format 6 holds a 16-bit address (0000\u2013FFFF). When the symbol was defined its address was 233EC, so the correction cannot be written.",
-    "fix": "Use format 4 (+) for addresses above FFFF."
-   }
-  },
-  {
-   "line": 23,
-   "sourceLine": 14,
-   "message": "format 3 displacement 70202 is out of range (-2048 to 2047) (correction not written)",
-   "step": 22,
-   "help": {
-    "rule": "R4.4 \u00b7 R8",
-    "title": "Correction out of range",
-    "why": "When the symbol was finally defined, the PC-relative displacement 70202 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
-    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
-   }
-  },
-  {
-   "line": 24,
-   "sourceLine": 15,
-   "message": "format 3 displacement 70201 is out of range (-2048 to 2047) (correction not written)",
-   "step": 23,
-   "help": {
-    "rule": "R4.4 \u00b7 R8",
-    "title": "Correction out of range",
-    "why": "When the symbol was finally defined, the PC-relative displacement 70201 did not fit in 12 bits (\u22122048 to 2047). R4 says: report an error and write no correction, so the dummy zeros stay.",
-    "fix": "Use format 4 (+) for this instruction, or define the symbol closer to it. For a literal, add an LTORG before the large RESB/RESW so the pool is placed nearer."
-   }
-  },
-  {
    "line": 40,
    "sourceLine": 39,
    "message": "undefined symbol NOWHERE",
@@ -13567,6 +13555,18 @@
     "title": "Undefined symbol at END",
     "why": "NOWHERE was used but never defined as a label. At END every symbol still undefined is an error, and its dummy zeros are never corrected.",
     "fix": "Define NOWHERE as a label, or fix the spelling of the operand."
+   }
+  },
+  {
+   "line": 41,
+   "sourceLine": 40,
+   "message": "format 3 displacement -70076 is out of range (-2048 to 2047)",
+   "step": 40,
+   "help": {
+    "rule": "R8 \u00b7 Format 3",
+    "title": "Displacement out of range",
+    "why": "Format 3 is PC-relative: disp = target \u2212 PC must fit in 12 bits, \u22122048 to 2047. Here it is -70076.",
+    "fix": "Use format 4 (+), which has a 20-bit address, or move the data closer."
    }
   }
  ],

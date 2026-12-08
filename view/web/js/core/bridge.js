@@ -48,10 +48,10 @@ export const bridge = {
     return (await desktop) ? window.pywebview.api.export_files() : null;
   },
   /** Switches SIC/XE <-> SIC (desktop app only); returns the re-assembled snapshot or null. */
-  async setMode(sic) {
-    return (await desktop) ? window.pywebview.api.set_mode(sic) : null;
+  async setMode(mode) {
+    return (await desktop) ? window.pywebview.api.set_mode(mode) : null;
   },
-  /** "sicxe" or "sic": the mode the app was started in. */
+  /** "sicxe", "twopass" or "sic": the mode the app was started in. */
   async mode() {
     return (await desktop) ? window.pywebview.api.mode() : "sicxe";
   },

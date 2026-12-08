@@ -2,6 +2,7 @@
 // Drop a source file anywhere on the window, open one, or pick a sample.
 import { icon } from "../core/icons.js";
 import { bridge } from "../core/bridge.js";
+import { MODES, modeOf } from "../core/modes.js";
 
 const ABOUT = {
   "TESTFW.txt": "The test program from the assignment: all six formats, forward references, a literal pool and correction records.",
@@ -16,7 +17,7 @@ export function mountStart(el, ctx) {
       <div class="start-hero">
         <span class="start-mark">${icon("binary")}</span>
         <h1 data-title>One-pass SIC/XE assembler</h1>
-        <p>Watch every line being assembled: dummy zeros written, forward references patched,
+        <p data-lead>Watch every line being assembled: dummy zeros written, forward references patched,
           literals pooled and object records cut, one step at a time.</p>
       </div>
       <button class="start-drop" data-start="open">
@@ -38,6 +39,8 @@ export function mountStart(el, ctx) {
   const continueEl = el.querySelector("[data-continue]");
   const titleEl = el.querySelector("[data-title]");
   const hintEl = el.querySelector("[data-hint]");
+  const leadEl = el.querySelector("[data-lead]");
+  const lead = leadEl.textContent;
   bridge.samples().then((list) => {
     list.sort((a, b) => (ORDER.indexOf(a.name) + 1 || 99) - (ORDER.indexOf(b.name) + 1 || 99));
     samplesEl.innerHTML = list.map((s, i) => `
@@ -76,8 +79,13 @@ export function mountStart(el, ctx) {
     update(state, prev) {
       const shown = state.home || !state.data;
       el.classList.toggle("open", shown);
-      const sic = (state.data?.mode || state.mode) === "sic";
-      titleEl.innerHTML = sic ? 'One-pass <span class="start-mode">SIC</span> assembler' : "One-pass SIC/XE assembler";
+      const mode = modeOf(state);
+      const sic = mode === "sic";
+      titleEl.innerHTML = sic ? 'One-pass <span class="start-mode">SIC</span> assembler'
+        : mode === "twopass" ? '<span class="start-mode">Two-pass</span> SIC/XE assembler' : MODES.sicxe.heading;
+      leadEl.textContent = mode === "twopass"
+        ? "Pass 1 fills SYMTAB and LITTAB; pass 2 writes every line with the full tables: no dummy zeros, no corrections. Switch back to SIC/XE to compare."
+        : lead;
       hintEl.textContent = sic ? "these are SIC/XE programs: in SIC mode they show which lines plain SIC cannot assemble" : "";
       if (!prev || state.data !== prev.data) {
         continueEl.innerHTML = state.data

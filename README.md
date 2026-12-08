@@ -8,7 +8,7 @@ The rules implemented here come from the course specification, `docs/Project_ONE
 
 ## Status
 
-Complete and tested (269 unit tests):
+Complete and tested (280 unit tests):
 
 - instruction table, parser, statement sizing, address counter
 - source rearranger and its report (R1)
@@ -20,7 +20,8 @@ Complete and tested (269 unit tests):
 - trace file (R7)
 - error reporting on the console and in the trace (R8)
 - command line that writes the three output files
-- extra: a plain SIC mode (`--sic`, or the SIC/XE | SIC switch in the GUI)
+- extra: a plain SIC mode (`--sic`, or the SIC/XE | 2-pass | SIC switch in the GUI)
+- extra: a two-pass SIC/XE mode for comparison (`--two-pass`)
 
 For `TESTFW.txt` the object program is identical to the reference file `input/TESTFW_expected_obj.txt`.
 
@@ -40,6 +41,7 @@ Python 3.10 or newer. The assembler and command line use only the standard libra
 | Assemble into another folder | `py main.py input\TESTFW.txt -o results` |
 | Assemble for plain SIC (extra) | `py main.py --sic PROG.txt` |
 | Open the GUI in SIC mode | `py main.py --gui --sic PROG.txt` |
+| Assemble SIC/XE in two passes (extra) | `py main.py --two-pass input\TESTFW.txt` |
 | Run all tests | `py -m unittest discover -v` |
 | Run one test file | `py -m unittest tests.test_encoder -v` |
 | Print the address of every line in a source file | `py -m tests.show_locctr input\TEST_REARRANGE.txt` |
@@ -75,7 +77,7 @@ The instruction set is the standard SIC/XE table without `SIO`, `HIO` and `TIO`,
 
 ## SIC mode (extra feature)
 
-The assignment is SIC/XE only. As an extra, the same one-pass assembler can also assemble plain SIC programs: `py main.py --sic PROG.txt`, or the **SIC/XE | SIC** switch in the GUI's top bar, which assembles the open file again in the other mode. Without `--sic` nothing changes; TESTFW still matches its reference file.
+The assignment is SIC/XE only. As an extra, the same one-pass assembler can also assemble plain SIC programs: `py main.py --sic PROG.txt`, or the **SIC** button of the **SIC/XE | 2-pass | SIC** switch in the GUI's top bar, which assembles the open file again in the other mode. Without `--sic` nothing changes; TESTFW still matches its reference file.
 
 | | SIC/XE (default) | SIC (`--sic`) |
 | --- | --- | --- |
@@ -88,6 +90,22 @@ The assignment is SIC/XE only. As an extra, the same one-pass assembler can also
 | `END` operand | a label | a label or a hex address (`END 0000`) |
 
 Forward references, corrections, literals and the trace work as in SIC/XE; a SIC correction rewrites the whole 3-byte word. The code is in `model/sic.py` (instruction table, sizing, encoding) and `model/sic_records.py` (the per-word mask); the assembler picks them when `sic=True`.
+
+## Two-pass mode (extra feature)
+
+The assignment asks for one pass. For comparison, `py main.py --two-pass FILE` (or **2-pass** in the GUI) assembles the same SIC/XE program the classic two-pass way (`model/two_pass.py`):
+
+- **Pass 1** walks the rearranged source and only counts addresses: every label goes into SYMTAB and every literal pool gets its addresses. No code is written.
+- **Pass 2** is the normal loop of `assembler.py`, but every name is already known: no dummy zeros, no pending reference lists, no correction records. A name that is still unknown is an error on the line that uses it.
+
+| | One-pass (default) | Two-pass (`--two-pass`) |
+| --- | --- | --- |
+| Reads the source | once | twice |
+| Forward reference | dummy zeros, then a correction record | written correctly the first time |
+| TESTFW object program | 11 lines (4 corrections) | 9 lines (no corrections) |
+| Memory after loading | | byte for byte the same (checked for every error-free file in `input/`) |
+
+The encoder, the record writer, the masks and the rearrangement are shared, so the only difference is when an address becomes known. One small difference with errors: one-pass has already written dummy zeros before it finds that a correction is impossible, two-pass writes nothing for that line. `--sic` and `--two-pass` cannot be combined.
 
 ## How it works
 
@@ -143,6 +161,7 @@ model/
   records.py        R6: H, T and E records and the mask
   sic.py            extra: SIC mode instruction table, sizing and encoding
   sic_records.py    extra: SIC T records with one relocation bit per word
+  two_pass.py       extra: SIC/XE in two passes (pass 1 tables, pass 2 code)
   assembler.py      the one-pass main loop (R4, R5, R8)
   trace.py          R7: trace file
   anatomy.py        GUI only: splits one line's code into labelled bit fields
@@ -198,10 +217,11 @@ For UI work without the desktop window, serve `view/web` with `py -m http.server
 
 ## Testing
 
-`py -m unittest discover -v` runs all 269 tests. Each module has its own test file in `tests/`. The most important ones:
+`py -m unittest discover -v` runs all 280 tests. Each module has its own test file in `tests/`. The most important ones:
 
 - `test_assembler` and `test_main` assemble `input/TESTFW.txt` and compare the object program with `input/TESTFW_expected_obj.txt`, line by line.
 - `test_records` replays TESTFW through the record writer and checks every cutting and mask rule, including the example record from the PDF.
+- `test_two_pass` checks that TESTFW and every error-free file in `input/` load into the same memory in one and two passes, with no corrections and no pending references in two-pass mode.
 - `test_sic` covers SIC mode: encoding, the SIC/XE-only errors, the 15-bit limit, the per-word masks on the Prog1 exercise and the snapshot.
 - `test_rearranger_big` runs the rearranger on `input/TEST_REARRANGE.txt` and checks which variables move and why, and that every format 3 instruction that was in range before the move is still in range afterwards.
 

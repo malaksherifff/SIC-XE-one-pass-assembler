@@ -63,6 +63,7 @@ class AssemblyResult:
     report: list = field(default_factory=list)     # R1 report, filled in by assemble_file
     rearranged_source: str = ""
     sic: bool = False           # True when assembled in SIC mode (see sic.py)
+    two_pass: bool = False      # True when assembled in two passes (see two_pass.py)
 
 
 def mask_for(statement: Statement, relocatable: bool, sic: bool = False) -> int:

@@ -4,6 +4,7 @@ import { registry } from "./core/registry.js";
 import { createStore } from "./core/store.js";
 import { LayoutHost, updatePanels } from "./core/layout.js";
 import { bridge } from "./core/bridge.js";
+import { MODES, modeOf } from "./core/modes.js";
 import { mountTopbar, mountRail, mountDrawer, mountPlayback } from "./shell/chrome.js";
 import { mountPalette } from "./shell/palette.js";
 import { mountStart } from "./shell/start.js";
@@ -20,7 +21,7 @@ const store = createStore({
   playing: false,
   speed: 1,
   home: false,                                           // start screen shown over a loaded file
-  mode: "sicxe",                                         // "sicxe" (the specification) or "sic"
+  mode: "sicxe",                                         // "sicxe" (the assignment), "twopass" or "sic"
 });
 
 const hosts = new Map();                                 // viewId -> LayoutHost
@@ -88,14 +89,14 @@ Object.assign(ctx.actions, {
     load(await bridge.openText(name, text));
   },
   home() { store.set({ home: true, playing: false }); },
-  /** SIC/XE <-> SIC: assembles the open file again in the other mode. */
+  /** One-pass SIC/XE, two-pass SIC/XE or SIC: assembles the open file again in that mode. */
   async setMode(mode) {
-    if ((store.get().data?.mode || store.get().mode) === mode) return;
-    if (!(await bridge.isDesktop())) return toast(`Switching to ${mode === "sic" ? "SIC" : "SIC/XE"} needs Python: start the app with  py main.py`);
-    const data = await bridge.setMode(mode === "sic");
+    if (modeOf(store.get()) === mode) return;
+    if (!(await bridge.isDesktop())) return toast(`Switching to ${MODES[mode].button} needs Python: start the app with  py main.py`);
+    const data = await bridge.setMode(mode);
     store.set({ mode });
-    if (data) { load(data); toast(mode === "sic" ? "Assembled as plain SIC" : "Assembled as SIC/XE"); }
-    else toast(mode === "sic" ? "SIC mode: the next file is assembled as plain SIC" : "SIC/XE mode");
+    if (data) { load(data); toast(MODES[mode].toast); }
+    else toast(`${MODES[mode].heading}: the next file you open is assembled this way`);
   },
   closeHome() { if (store.get().data) store.set({ home: false }); },
   async reassemble() {

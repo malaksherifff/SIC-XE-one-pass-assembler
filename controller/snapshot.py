@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 
+from controller.controller import assemble
 from controller.troubleshoot import explain
 from model.anatomy import anatomy
 from model.assembler import AssemblyResult, Step, assemble_file
@@ -155,7 +156,7 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     original = Path(source_path).read_text(encoding="utf-8-sig").splitlines()
     return {
         "file": Path(source_path).name,
-        "mode": "sic" if result.sic else "sicxe",
+        "mode": "sic" if result.sic else "twopass" if result.two_pass else "sicxe",
         "program": {"name": result.program_name, "start": f"{result.start_address:06X}",
                     "length": f"{result.program_length:06X}", "entry": f"{result.entry_address:06X}"},
         "steps": steps,
@@ -167,8 +168,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     }
 
 
-def snapshot_file(source_path: str, sic: bool = False) -> dict:
-    return build_snapshot(assemble_file(source_path, sic), source_path)
+def snapshot_file(source_path: str, sic: bool = False, two_pass: bool = False) -> dict:
+    return build_snapshot(assemble(source_path, sic, two_pass), source_path)
 
 
 if __name__ == "__main__":

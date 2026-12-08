@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from model.assembler import AssemblyResult, assemble_file
+from model.two_pass import assemble_file_two_pass
 from model.trace import save_trace
 
 
@@ -30,16 +31,20 @@ def output_paths(source_path: str, output_dir: str) -> OutputFiles:
                        folder / f"{name}_student_rearranged.txt")
 
 
-def assemble(source_path: str, sic: bool = False) -> AssemblyResult:
-    """Assemble a file without writing anything (used by the GUI)."""
+def assemble(source_path: str, sic: bool = False, two_pass: bool = False) -> AssemblyResult:
+    """Assemble a file without writing anything (used by the GUI).
+    sic=True: plain SIC (model/sic.py). two_pass=True: SIC/XE in two passes (model/two_pass.py)."""
+    if two_pass:
+        return assemble_file_two_pass(source_path)
     return assemble_file(source_path, sic)
 
 
 def assemble_to_files(source_path: str, output_dir: str,
-                      sic: bool = False) -> tuple[AssemblyResult, OutputFiles]:
+                      sic: bool = False, two_pass: bool = False) -> tuple[AssemblyResult, OutputFiles]:
     """Assemble `source_path` and write the three output files into `output_dir`.
-    sic=True assembles for plain SIC instead of SIC/XE (see model/sic.py)."""
-    result = assemble_file(source_path, sic)
+    sic=True assembles for plain SIC instead of SIC/XE (see model/sic.py);
+    two_pass=True assembles SIC/XE in two passes (see model/two_pass.py)."""
+    result = assemble(source_path, sic, two_pass)
     paths = output_paths(source_path, output_dir)
     paths.object_file.parent.mkdir(parents=True, exist_ok=True)
     paths.object_file.write_text("\n".join(result.object_lines) + "\n", encoding="utf-8")

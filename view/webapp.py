@@ -22,22 +22,25 @@ DROPPED = Path(tempfile.gettempdir()) / "sicxe-dropped"   # where a dragged-in f
 class Api:
     """Methods the page can call as window.pywebview.api.<name>()."""
 
-    def __init__(self, source: str | None = None, sic: bool = False):
+    def __init__(self, source: str | None = None, mode="sicxe"):
         self._source = str(Path(source).resolve()) if source else None
-        self._sic = sic                          # SIC mode (model/sic.py) instead of SIC/XE
+        self._mode = _mode_name(mode)            # "sicxe" (one pass), "twopass" or "sic"
         self._window = None   # set by run(); private so pywebview does not expose it to the page
 
     def initial(self):
         """Snapshot of the file the app was started with, or None."""
-        return snapshot_file(self._source, self._sic) if self._source else None
+        return self._snapshot() if self._source else None
 
-    def set_mode(self, sic):
-        """Switches between SIC/XE and SIC and assembles the open file again."""
-        self._sic = bool(sic)
-        return snapshot_file(self._source, self._sic) if self._source else None
+    def set_mode(self, mode):
+        """Switches between one-pass SIC/XE, two-pass SIC/XE and SIC; assembles the open file again."""
+        self._mode = _mode_name(mode)
+        return self._snapshot() if self._source else None
 
     def mode(self):
-        return "sic" if self._sic else "sicxe"
+        return self._mode
+
+    def _snapshot(self):
+        return snapshot_file(self._source, sic=self._mode == "sic", two_pass=self._mode == "twopass")
 
     def open_dialog(self):
         """Lets the user pick a source file; returns its snapshot, or None if cancelled."""
@@ -47,7 +50,7 @@ class Api:
         if not chosen:
             return None
         self._source = chosen[0]
-        return snapshot_file(self._source, self._sic)
+        return self._snapshot()
 
     def samples(self):
         """The sample programs in input/ (not the expected object file), for the start screen."""
@@ -60,7 +63,7 @@ class Api:
         if name not in {s["name"] for s in self.samples()}:
             return None
         self._source = str(INPUT / name)
-        return snapshot_file(self._source, self._sic)
+        return self._snapshot()
 
     def open_text(self, name, text):
         """Assembles a file dragged into the window: its text is saved to a temp folder first."""
@@ -68,23 +71,30 @@ class Api:
         path = DROPPED / (Path(name).name or "dropped.txt")
         path.write_text(text, encoding="utf-8")
         self._source = str(path)
-        return snapshot_file(self._source, self._sic)
+        return self._snapshot()
 
     def reassemble(self):
         """Reads the same file again (after it was edited) and returns the new snapshot."""
-        return snapshot_file(self._source, self._sic) if self._source else None
+        return self._snapshot() if self._source else None
 
     def export_files(self):
         """Writes the three deliverable files to output/ and returns their paths."""
         if not self._source:
             return None
-        _, paths = assemble_to_files(self._source, str(OUTPUT), self._sic)
+        _, paths = assemble_to_files(self._source, str(OUTPUT), self._mode == "sic", self._mode == "twopass")
         return [str(paths.object_file), str(paths.trace_file), str(paths.rearranged_file)]
 
 
-def run(source: str | None = None, sic: bool = False) -> None:
+def _mode_name(mode) -> str:
+    """True/False (older calls: SIC or not) or one of the mode names."""
+    if mode is True:
+        return "sic"
+    return mode if mode in ("sic", "twopass") else "sicxe"
+
+
+def run(source: str | None = None, mode="sicxe") -> None:
     import webview                              # imported here so the command line never needs it
-    api = Api(source, sic)
+    api = Api(source, mode)
     api._window = webview.create_window("SIC/XE Assembler", str(WEB / "index.html"), js_api=api,
                                        width=1440, height=860, min_size=(1366, 720),
                                        background_color="#0B0D12")

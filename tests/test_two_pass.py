@@ -28,6 +28,11 @@ def memory(object_lines):
     return loaded
 
 
+def pass2(result):
+    """The steps of pass 2 (pass 1 steps come first and write no code)."""
+    return [s for s in result.steps if s.pass_number == 2]
+
+
 def run(text):
     return TwoPassAssembler(parse_source(text)).run()
 
@@ -68,10 +73,26 @@ class TestTestfw(unittest.TestCase):
         jeq = next(s for s in self.two.steps if "JEQ" in s.source)
         self.assertNotEqual(jeq.code, "332000")        # one-pass writes this, then corrects it
 
-    def test_symtab_is_full_from_the_first_line(self):
-        first = self.two.steps[0]
+    def test_symtab_is_full_from_the_first_line_of_pass_2(self):
+        first = pass2(self.two)[0]
         self.assertTrue(all(row.defined for row in first.symbols))
-        self.assertIn("pass 1", first.notes[0])
+        self.assertIn("pass 1 done", self.two.steps[len(pass2(self.two)) - 1].notes[-1])
+
+    def test_pass_1_steps_come_first_and_fill_symtab_one_label_at_a_time(self):
+        steps = self.two.steps
+        first_pass = [s for s in steps if s.pass_number == 1]
+        self.assertEqual(len(first_pass), len(pass2(self.two)))      # every line twice
+        self.assertEqual(steps[:len(first_pass)], first_pass)        # pass 1 first
+        self.assertEqual(first_pass[0].symbols, [])                  # nothing known at START
+        counts = [sum(row.defined for row in s.symbols) for s in first_pass]
+        self.assertEqual(counts, sorted(counts))                     # SYMTAB only grows
+        self.assertEqual(counts[-1], len(pass2(self.two)[0].symbols))
+        self.assertTrue(all(s.code == "" and s.records == [] for s in first_pass))
+        # LOCCTR walks the same addresses in both passes
+        self.assertEqual([s.address for s in first_pass], [s.address for s in pass2(self.two)])
+
+    def test_one_pass_steps_have_no_pass_number(self):
+        self.assertTrue(all(s.pass_number == 0 for s in self.one.steps))
 
     def test_all_error_free_inputs_load_the_same(self):
         for path in sorted(INPUT.glob("TEST*.txt")):
@@ -95,7 +116,7 @@ class TestPasses(unittest.TestCase):
     def test_undefined_symbol_is_reported_on_its_line_with_no_code(self):
         result = run("P START 0\n LDA NOPE\n RSUB\n END")
         self.assertEqual(result.errors, ["line 2: undefined symbol NOPE"])
-        self.assertEqual(result.steps[1].code, "")
+        self.assertEqual(pass2(result)[1].code, "")
 
     def test_missing_end_still_places_the_last_pool(self):
         source = "P START 0\n LDA =C'AB'\n RSUB\n"
@@ -116,7 +137,7 @@ class TestPasses(unittest.TestCase):
         self.assertEqual(two.errors, [])
         self.assertTrue(two.sic)
         self.assertTrue(two.two_pass)
-        self.assertEqual(two.steps[1].code, "001006")
+        self.assertEqual(pass2(two)[1].code, "001006")
         self.assertEqual((two.program_length, two.entry_address), (9, 0x1006))
         self.assertEqual(memory(two.object_lines), memory(one.object_lines))
         self.assertFalse(any("correction" in note.lower()
@@ -128,15 +149,15 @@ class TestPasses(unittest.TestCase):
         result = run_sic("P START 0\n LDA =C'AB'\n LTORG\n STA =C'AB'\n END")
 
         self.assertEqual(result.errors, [])
-        self.assertEqual(result.steps[1].code, "000003")
-        self.assertEqual(result.steps[2].code, "4142")
-        self.assertEqual(result.steps[3].code, "0C0003")
+        self.assertEqual(pass2(result)[1].code, "000003")
+        self.assertEqual(pass2(result)[2].code, "4142")
+        self.assertEqual(pass2(result)[3].code, "0C0003")
 
     def test_sic_two_pass_reports_undefined_names_on_the_using_line(self):
         result = run_sic("P START 0\n LDA MISSING\n RSUB\n END")
 
         self.assertEqual(result.errors, ["line 2: undefined symbol MISSING"])
-        self.assertEqual(result.steps[1].code, "")
+        self.assertEqual(pass2(result)[1].code, "")
 
 
 class TestEntryPoints(unittest.TestCase):
@@ -178,3 +199,42 @@ class TestEntryPoints(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPassesInTheGui(unittest.TestCase):
+    def test_snapshot_marks_each_step_with_its_pass(self):
+        data = snapshot_file(TESTFW, two_pass=True)
+        start = data["pass2Start"]
+        self.assertEqual(start * 2, len(data["steps"]))
+        self.assertEqual({s["pass"] for s in data["steps"][:start]}, {1})
+        self.assertEqual({s["pass"] for s in data["steps"][start:]}, {2})
+        # lines are numbered again in pass 2
+        self.assertEqual([s["line"] for s in data["steps"][:start]],
+                         [s["line"] for s in data["steps"][start:]])
+        self.assertEqual(data["steps"][start]["line"], 1)
+        first_pass = data["steps"][:start]
+        self.assertTrue(all(s["anatomy"]["kind"] == "pass1" and s["records"] == [] for s in first_pass))
+        self.assertIn("goes into SYMTAB", first_pass[1]["anatomy"]["explanation"])
+
+    def test_errors_point_to_pass_2(self):
+        source = "P START 0\nA LDA B\nA RESW 1\nB RESW 1\n END A\n"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "dup.txt"
+            path.write_text(source, encoding="utf-8")
+            data = snapshot_file(str(path), two_pass=True)
+        self.assertTrue(data["errors"])
+        for error in data["errors"]:
+            self.assertEqual(data["steps"][error["step"]]["pass"], 2)
+
+    def test_one_pass_snapshot_has_no_passes(self):
+        data = snapshot_file(TESTFW)
+        self.assertEqual(data["pass2Start"], 0)
+        self.assertTrue(all(s["pass"] is None for s in data["steps"]))
+        self.assertEqual([s["line"] for s in data["steps"]], list(range(1, len(data["steps"]) + 1)))
+
+    def test_trace_shows_both_passes(self):
+        from model.trace import trace_text
+        text = trace_text(assemble_file_two_pass(TESTFW))
+        self.assertLess(text.index("PASS 1:"), text.index("PASS 2:"))
+        self.assertNotIn("PASS 1:", trace_text(assemble_file(TESTFW)))
+

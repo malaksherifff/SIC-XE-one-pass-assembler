@@ -83,14 +83,53 @@ def _own_error(result: AssemblyResult, line_number: int) -> str | None:
     return None
 
 
+def _pass1_anatomy(result: AssemblyResult, index: int, error: str | None) -> dict:
+    """What a pass 1 line does: no code, only LOCCTR and SYMTAB/LITTAB change."""
+    step = result.steps[index]
+    statement = parse_line(step.line_number, step.source)
+    following = result.steps[index + 1] if index + 1 < len(result.steps) else None
+    after = following.address if following is not None and following.pass_number == 1 else None
+    parts = []
+    if statement.mnemonic == "START":
+        parts.append(f"Pass 1 begins: LOCCTR is set to {step.address:04X}. "
+                     "Pass 1 only counts addresses; no object code is written until pass 2.")
+    elif error:
+        parts.append(f"Pass 1 found an error: {error}.")
+    elif statement.label:
+        parts.append(f"{statement.label} = {step.address:04X} goes into SYMTAB.")
+    if (statement.operand or "").startswith("=") and not error:
+        parts.append(f"The literal {statement.operand} goes into LITTAB; "
+                     "it gets its address at the next LTORG or END.")
+    if statement.mnemonic in ("LTORG", "END"):
+        placed = [e.text for e in step.literals if e.placed and e.address is not None
+                  and e.address >= step.address]
+        if placed:
+            parts.append(f"The literal pool gets its addresses here: {', '.join(placed)}.")
+        if statement.mnemonic == "END":
+            parts.append("Pass 1 is over: SYMTAB and LITTAB are complete, "
+                         "so pass 2 can encode every line in one go.")
+    elif statement.mnemonic != "START":
+        size = None if after is None else after - step.address
+        if size:
+            later = ("Nothing is written: the space is only reserved."
+                     if statement.mnemonic in ("RESW", "RESB") else "Its code is written in pass 2.")
+            parts.append(f"The line takes {size} byte{'s' if size > 1 else ''}, so LOCCTR moves "
+                         f"from {step.address:04X} to {after:04X}. {later}")
+        elif size == 0:
+            parts.append(f"The line takes no space: LOCCTR stays at {step.address:04X}.")
+    return {"kind": "pass1", "format": None, "fields": [], "explanation": " ".join(parts)}
+
+
 def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     address_to_step = {}
     for index, step in enumerate(result.steps):
         if step.code:
             address_to_step.setdefault(step.address, index)
 
-    steps, finished_before = [], 0
+    steps, finished_before, pass_start = [], 0, 0
     for index, step in enumerate(result.steps):
+        if index and step.pass_number != result.steps[index - 1].pass_number:
+            pass_start = index                   # two-pass: lines are numbered again in pass 2
         statement = parse_line(step.line_number, step.source)
         symbols = {s.name: s.address if s.defined else None for s in step.symbols}
         literals = {e.text: e.address if e.placed else None for e in step.literals}
@@ -117,7 +156,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
         records = _records(step.records, finished_before, address_to_step, result.sic)
         finished_before = sum(1 for r in records if r["type"] == "T" and not r["open"])
         steps.append({
-            "index": index, "line": index + 1, "sourceLine": step.line_number,
+            "index": index, "line": index - pass_start + 1, "sourceLine": step.line_number,
+            "pass": step.pass_number or None,
             "address": f"{step.address:04X}", "statement": _statement(step),
             "code": step.code, "forward": forward, "error": error, "events": events,
             "notes": step.notes,
@@ -129,7 +169,7 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
                           "placed": e.placed, "pending": [f"{a:04X}" for a in e.pending]}
                          for e in step.literals],
             "records": records,
-            "anatomy": (sic_anatomy(statement, bytes.fromhex(step.code), symbols, literals, forward)
+            "anatomy": _pass1_anatomy(result, index, error) if step.pass_number == 1 else (sic_anatomy(statement, bytes.fromhex(step.code), symbols, literals, forward)
                         if result.sic and statement.mnemonic in SIC_OPTAB and step.code and not error
                         else anatomy(statement, step.address, bytes.fromhex(step.code),
                                      symbols, literals, forward, error)),
@@ -147,7 +187,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
     for error in result.errors:
         match = ERROR_LINE.match(error)
         line = int(match.group(1)) if match else None
-        step = next((s["index"] for s in steps if s["sourceLine"] == line), None)
+        step = next((s["index"] for s in steps if s["sourceLine"] == line and s["pass"] != 1),
+                    next((s["index"] for s in steps if s["sourceLine"] == line), None))
         message = match.group(2) if match else error
         errors.append({"line": steps[step]["line"] if step is not None else line,   # as in the Source panel
                        "sourceLine": line, "message": message, "step": step, "help": explain(message)})
@@ -161,6 +202,8 @@ def build_snapshot(result: AssemblyResult, source_path: str) -> dict:
         "program": {"name": result.program_name, "start": f"{result.start_address:06X}",
                     "length": f"{result.program_length:06X}", "entry": f"{result.entry_address:06X}"},
         "steps": steps,
+        # two-pass: index of the first pass 2 step (steps before it are pass 1); 0 otherwise
+        "pass2Start": next((s["index"] for s in steps if s["pass"] == 2), 0),
         "objectProgram": result.object_lines,
         "errors": errors,
         "report": report,

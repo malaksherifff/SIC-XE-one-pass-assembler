@@ -50,7 +50,7 @@ function loadUpTo(records, count, delta) {
 function stepAt(steps, address) {
   let found = null;
   for (const s of steps) {
-    if (!s.address) continue;
+    if (!s.address || s.pass === 1) continue;       // two-pass: memory holds what pass 2 wrote
     const a = parseInt(s.address, 16);
     if (a > address) break;
     if (s.code || /^(RESW|RESB)$/.test(s.statement.mnemonic)) found = s;

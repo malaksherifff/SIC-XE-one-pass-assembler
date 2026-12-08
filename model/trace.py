@@ -34,7 +34,8 @@ def error_text(result: AssemblyResult, error: str) -> str:
     if not match:
         return error
     source_line, message = int(match.group(1)), match.group(2)
-    number = next((k for k, step in enumerate(result.steps, start=1)
+    code_steps = [step for step in result.steps if step.pass_number != 1]   # two-pass: number by pass 2
+    number = next((k for k, step in enumerate(code_steps, start=1)
                    if step.line_number == source_line), None)
     if number is None or number == source_line:
         return error
@@ -103,8 +104,16 @@ def step_lines(number: int, step: Step) -> list[str]:
     lines += littab_lines(step.literals)
     lines.append("  Records")
     lines += [f"    {record}" for record in step.records]
+    if step.pass_number == 1:
+        lines.append("    (none: pass 1 writes no records)")
     lines.append(LINE)
     return lines
+
+
+PASS_HEADINGS = {
+    1: "PASS 1: LOCCTR walks the program and SYMTAB/LITTAB fill up (no object code, no records)",
+    2: "PASS 2: LOCCTR starts again; every line is encoded with the full SYMTAB and LITTAB",
+}
 
 
 def trace_text(result: AssemblyResult) -> str:
@@ -115,7 +124,12 @@ def trace_text(result: AssemblyResult) -> str:
         lines += [f"MODE: TWO-PASS {machine} (pass 1 fills SYMTAB and LITTAB, pass 2 writes the code: "
                   "no dummy zeros, no correction records)", ""]
     lines += rearrangement_report(result.report) + ["ASSEMBLY TRACE", RULE]
-    for number, step in enumerate(result.steps, start=1):
+    number, current_pass = 0, 0
+    for step in result.steps:
+        if step.pass_number != current_pass:        # two-pass mode: a heading before each pass
+            current_pass, number = step.pass_number, 0
+            lines += [PASS_HEADINGS[current_pass], LINE]
+        number += 1
         lines += step_lines(number, step)
     lines += ["", f"ERRORS ({len(result.errors)})", RULE]
     lines += [f"  {text}" for text in error_texts(result)] or ["  none"]

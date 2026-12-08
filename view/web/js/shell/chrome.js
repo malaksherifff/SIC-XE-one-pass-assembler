@@ -279,6 +279,10 @@ export function mountPlayback(el, ctx) {
       const type = PRIORITY.find((t) => step.events.some((e) => e.type === t));
       if (type) html += `<div class="marker" style="left:${pos(i)}%" title="Line ${step.line}: ${MARKER[type].label}">${shape(type)}</div>`;
     });
+    if (data.pass2Start) {                     // two-pass: where pass 2 starts again from the top
+      html += `<div class="pass-split" style="left:${(pos(data.pass2Start - 1) + pos(data.pass2Start)) / 2}%"
+        title="Pass 2 starts here"></div>`;
+    }
     html += `<div class="thumb"></div>`;
     scrubber.innerHTML = html;
     built = data;
@@ -296,7 +300,10 @@ export function mountPlayback(el, ctx) {
       scrubber.querySelector(".thumb").style.left = `${p}%`;
       scrubber.querySelector(".fill").style.width = `${p}%`;
       const step = currentStep(state);
-      readout.innerHTML = `Line <b>${step.line}</b> of ${n} <span class="faint">·</span> <span class="mono">${step.address}</span>`;
+      const base = state.data.pass2Start || 0;
+      const lines = n - base;                   // two-pass: each pass walks the same lines
+      const pass = step.pass ? `<span class="pass-chip pass-${step.pass}">Pass ${step.pass}</span> ` : "";
+      readout.innerHTML = `${pass}Line <b>${step.line}</b> of ${lines} <span class="faint">·</span> <span class="mono">${step.address}</span>`;
     },
   };
 }

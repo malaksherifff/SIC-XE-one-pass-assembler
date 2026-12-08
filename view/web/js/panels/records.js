@@ -99,7 +99,9 @@ registry.registerPanel({
         const sic = state.data.mode === "sic" || state.data.mode === "sictwopass";
         if (sic) el.dataset.sic = "1"; else delete el.dataset.sic;
         el.innerHTML = `<div class="rec-head"><span>Type</span><span>Start</span><span>Len</span><span>Mask</span><span>Object code</span></div>`
-          + step.records.map((r) => recordHtml(r, state.data.steps, atEnd, sic)).join("");
+          + (step.pass === 1 ? `<div class="empty-note">Pass 1 writes no records: it only fills SYMTAB and LITTAB.
+              The H, T and E records are written in pass 2.</div>`
+            : step.records.map((r) => recordHtml(r, state.data.steps, atEnd, sic)).join(""));
         el.querySelector(".rec.open, .rec.new:last-of-type")?.scrollIntoView({ block: "nearest" });
       },
     };

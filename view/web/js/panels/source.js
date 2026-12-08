@@ -10,7 +10,7 @@
 //    to the line at its target address, with the calculation.
 import { registry } from "../core/registry.js";
 import { icon } from "../core/icons.js";
-import { pendingAddresses, patchesUpTo } from "../core/store.js";
+import { currentStep, pendingAddresses, patchesUpTo } from "../core/store.js";
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hex = (n, width) => n.toString(16).toUpperCase().padStart(width, "0");
@@ -72,7 +72,12 @@ registry.registerPanel({
   id: "source",
   title: "Source",
   icon: "code",
-  summary: (s) => (s.data ? `${s.data.steps.length} lines · rearranged` : ""),
+  summary: (s) => {
+    if (!s.data) return "";
+    const lines = s.data.steps.length - (s.data.pass2Start || 0);
+    const pass = currentStep(s)?.pass;
+    return `${lines} lines · rearranged${pass ? ` · pass ${pass}` : ""}`;
+  },
 
   mount(el, ctx) {
     el.classList.add("code-view");
@@ -83,6 +88,7 @@ registry.registerPanel({
     let patchLinks = [];                              // [{ from, to }] row indexes for the patch moment
     let animateNext = false;
     let shownCode = [];                               // the code each row shows (patched or not)
+    let base = 0;                                     // two-pass: rows are the pass 2 steps from here
 
     const mid = (i) => rows[i].offsetTop + rows[i].offsetHeight / 2;
 
@@ -114,34 +120,36 @@ registry.registerPanel({
     el.addEventListener("mouseover", (e) => {
       const row = e.target.closest(".code-row");
       const data = ctx.store.get().data;
-      if (!row || !data || row.classList.contains("future") || row.classList.contains("pending")) return clearArrow();
+      if (!row || !data || row.classList.contains("future") || row.classList.contains("pending")
+          || ctx.store.get().step < base) return clearArrow();     // pass 1 has no code to follow
       const i = +row.dataset.step;
       const found = targetOf(data.steps[i], shownCode[i]);
       if (!found) return clearArrow();
       // the line whose bytes cover the target: from its address up to the next line's address
       // (so RESW/RESB lines, which have no code, are found too)
-      const to = data.steps.findIndex((s, k) => {
+      const to = data.steps.findIndex((s, k) => k >= base && (() => {
         const start = parseInt(s.address, 16);
         const next = data.steps[k + 1] ? parseInt(data.steps[k + 1].address, 16) : start + s.code.length / 2;
         return found.target >= start && found.target < Math.max(next, start + s.code.length / 2);
-      });
+      })());
       if (to < 0 || to === i) return clearArrow();
       lane.setAttribute("height", el.scrollHeight);
       lane.querySelector(".addr-link").innerHTML =
-        `<path class="addr-link-path" d="${curve(i, to)}"/><circle class="addr-dot" cx="${el.clientWidth - 24}" cy="${mid(to)}" r="3"/>`;
+        `<path class="addr-link-path" d="${curve(i - base, to - base)}"/><circle class="addr-dot" cx="${el.clientWidth - 24}" cy="${mid(to - base)}" r="3"/>`;
       rows.forEach((r) => r.classList.remove("target"));
-      rows[to].classList.add("target");
+      rows[to - base].classList.add("target");
       label.textContent = `${found.text} → line ${data.steps[to].line}`;
-      label.style.top = `${rows[i].offsetTop + rows[i].offsetHeight}px`;
+      label.style.top = `${rows[i - base].offsetTop + rows[i - base].offsetHeight}px`;
       label.hidden = false;
     });
     el.addEventListener("mouseleave", clearArrow);
     new ResizeObserver(() => drawPatchLinks()).observe(el);
 
     const build = (data) => {
+      base = data.pass2Start || 0;                    // one row per source line, not one per step
       el.innerHTML = `<div class="code-head"><span></span><span>#</span><span>LOCCTR</span>
         <span>Statement</span><span>Object code</span></div>` +
-        data.steps.map((st) => `<div class="code-row" data-step="${st.index}" data-goto="${st.index}"
+        data.steps.slice(base).map((st) => `<div class="code-row" data-step="${st.index}" data-goto="${st.index}"
           data-ref="${esc(refs(st.statement))}" title="Go to line ${st.line}">
           <span class="gutter"></span><span class="ln">${st.line}</span><span class="loc mono"></span>
           <span class="stmt mono">${statementHtml(st.statement)}</span><span class="obj mono"></span></div>`).join("") +
@@ -151,6 +159,28 @@ registry.registerPanel({
       lane = el.querySelector(".lane");
       label = el.querySelector(".addr-label");
       built = data;
+    };
+
+    /** Pass 1 of two-pass mode: the rows show LOCCTR so far; the object code column waits for pass 2. */
+    const showPass1 = (state) => {
+      rows.forEach((row, k) => {
+        const st = state.data.steps[k];                 // pass 1 step k is the same line as row k
+        const future = k > state.step;
+        row.dataset.goto = k;
+        row.className = "code-row pass1" + (future ? " future" : "") + (k === state.step ? " current" : "")
+          + (st.error && !future ? " error" : "");
+        row.querySelector(".loc").textContent = future ? "" : st.address;
+        const gutter = row.querySelector(".gutter");
+        gutter.innerHTML = st.error && !future ? icon("alert", "sm") : "";
+        gutter.title = st.error && !future ? st.error : "";
+        const obj = row.querySelector(".obj");
+        obj.classList.remove("reloc");
+        obj.innerHTML = future ? "" : `<span class="faint">pass 2</span>`;
+      });
+      patchLinks = [];
+      clearArrow();
+      drawPatchLinks();
+      rows[state.step]?.scrollIntoView({ block: "nearest" });
     };
 
     return {
@@ -168,8 +198,14 @@ registry.registerPanel({
         const steppedForward = prev && prev.data === state.data && state.step === prev.step + 1;
 
         shownCode = [];
-        state.data.steps.forEach((st, i) => {
-          const row = rows[i];
+        if (state.step < base) {                      // two-pass, pass 1: LOCCTR only, no code yet
+          showPass1(state);
+          return;
+        }
+        state.data.steps.slice(base).forEach((st, k) => {
+          const i = base + k;
+          const row = rows[k];
+          row.dataset.goto = i;
           const future = i > state.step;
           const patch = patches.get(i);
           const isPending = !future && st.forward && pending.has(st.address) && !patch;
@@ -204,11 +240,11 @@ registry.registerPanel({
           }
         });
 
-        patchLinks = [...patchedNow].map((to) => ({ from: state.step, to }));
+        patchLinks = [...patchedNow].map((to) => ({ from: state.step - base, to: to - base }));
         animateNext = steppedForward;
         clearArrow();
         drawPatchLinks();
-        rows[state.step]?.scrollIntoView({ block: "nearest" });
+        rows[state.step - base]?.scrollIntoView({ block: "nearest" });
       },
     };
   },

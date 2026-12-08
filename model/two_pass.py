@@ -17,6 +17,8 @@ not defined again (pass 1 did it), and a literal pool writes the literals pass
 record writer and masks, so memory after loading matches one-pass mode.
 """
 
+from dataclasses import replace
+
 from model.assembler import Assembler, AssemblyResult
 from model.literals import PoolItem, place_pool
 from model.operands import parse_memory_operand
@@ -31,14 +33,11 @@ class TwoPassAssembler(Assembler):
         # The base assembler selects SIC sizing, encoding and records when requested.
         super().__init__(statements, sic=sic)
         self._pools: list[tuple[list[PoolItem], int]] = []   # pool items and LOCCTR after, per LTORG/END
-        self._pass1_errors: list[tuple[int, str]] = []
 
     def run(self) -> AssemblyResult:
+        self.pass_number = 1
         self._pass1()
-        self._notes.append(f"pass 1: {len(self.symtab.rows())} labels and "
-                           f"{len(self.littab.rows())} literals known before any code is written")
-        for line_number, message in self._pass1_errors:
-            self._error(line_number, message)
+        self.pass_number = 2
         result = super().run()                  # pass 2: the usual loop, with full tables
         result.two_pass = True
         return result
@@ -46,30 +45,59 @@ class TwoPassAssembler(Assembler):
     # ---- pass 1: addresses only ----
 
     def _pass1(self) -> None:
-        """Assign all label and literal addresses without generating object code."""
+        """Assign all label and literal addresses without generating object code.
+
+        One step is recorded per line, as in pass 2, so the trace and the GUI
+        show LOCCTR walking through the program while SYMTAB fills up.
+        """
         statements = self.statements
         locctr = 0
         body = statements
         if statements and statements[0].mnemonic == "START":
             locctr = _hex_or_zero(statements[0].operand)
             body = statements[1:]
+            self._notes.append("pass 1: LOCCTR starts here; no object code is written in pass 1")
+            self._record_step(statements[0], locctr, b"", records=[])
         for statement in body:
-            if statement.label and self.symtab.define(statement.label, locctr) is None:
-                self._pass1_errors.append((statement.line_number, f"duplicate label {statement.label}"))
+            address = locctr
+            if statement.label:
+                if self.symtab.define(statement.label, locctr) is None:
+                    self._error(statement.line_number, f"duplicate label {statement.label}")
+                else:
+                    self._notes.append(f"pass 1: {statement.label} = {locctr:04X} added to SYMTAB")
             if statement.mnemonic in ("LTORG", "END"):
                 items, locctr = place_pool(self.littab, locctr)
                 self._pools.append((items, locctr))
+                if items:
+                    self._notes.append(f"literal pool placed at {address:06X} (pass 1: addresses only)")
                 if statement.mnemonic == "END":
+                    self._notes.append(self._pass1_summary())
+                    self._record_step(statement, address, b"", records=[])
                     break
+                self._record_step(statement, address, b"", records=[])
                 continue
             literal = _literal_of(statement)
             if literal is not None:
                 self.littab.use(literal, locctr, statement)
             size, _ = self.size_of(statement)
             locctr += size
+            self._record_step(statement, address, b"", records=[])
         else:                                    # no END: the last pool still goes at the end, as in one-pass
             self._pools.append(place_pool(self.littab, locctr))
+            if self.steps:
+                self.steps[-1].notes.append(self._pass1_summary())
         # place_pool hands the literal references over; pass 2 needs none of them
+
+    def _record_step(self, statement, address, code, records=None) -> None:
+        super()._record_step(statement, address, code, records)
+        if self.pass_number == 1:
+            # literal uses are only counted in pass 1: no code waits for them yet
+            step = self.steps[-1]
+            step.literals = [replace(row, pending=[]) for row in step.literals]
+
+    def _pass1_summary(self) -> str:
+        return (f"pass 1 done: {len(self.symtab.rows())} labels and "
+                f"{len(self.littab.rows())} literals known before any code is written")
 
     # ---- pass 2: changes to the one-pass loop ----
 

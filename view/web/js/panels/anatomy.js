@@ -62,7 +62,7 @@ function byteCards(code) {
 
 const KIND_LABEL = {
   format1: "Format 1", format2: "Format 2", format3: "Format 3", format4: "Format 4",
-  format5: "Format 5", format6: "Format 6", sic: "SIC", word: "WORD", byte: "BYTE", directive: "Directive", error: "Error",
+  format5: "Format 5", format6: "Format 6", sic: "SIC", word: "WORD", byte: "BYTE", directive: "Directive", error: "Error", pass1: "Pass 1",
 };
 
 registry.registerPanel({
@@ -71,7 +71,7 @@ registry.registerPanel({
   icon: "binary",
   summary: (s) => {
     const st = currentStep(s);
-    return st ? `line ${st.line}` : "";
+    return st ? `${st.pass ? `pass ${st.pass} · ` : ""}line ${st.line}` : "";
   },
 
   mount(el) {
@@ -93,6 +93,8 @@ registry.registerPanel({
         let body;
         if (a.kind === "byte") body = byteCards(step.code);
         else if (a.fields.length) body = bitStrip(a, step.code, step);
+        else if (a.kind === "pass1") body = `<div class="no-code">${icon("layers", "lg")}
+                     <span>Pass 1 only counts addresses: no object code yet</span></div>`;
         else body = `<div class="no-code">${icon(a.kind === "error" ? "alert" : "layers", "lg")}
                      <span>${a.kind === "error" ? "No object code: the line has an error" : "No object code for this line"}</span></div>`;
 

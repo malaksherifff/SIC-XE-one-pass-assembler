@@ -415,3 +415,16 @@ html[data-theme="field-notebook"] .group { box-shadow: 0 2px 8px rgba(54, 43, 25
 @media (max-width: 1400px) { .meta { display: none; } }
 @media (max-width: 1000px) { .topbar .btn .lbl { display: none; } .topbar .btn { padding: 0 var(--sp-2); } }
 .start-hint { margin-left: var(--sp-3); text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+/* ---- two-pass mode: which pass the debugger is in ---- */
+.pass-chip {
+  display: inline-block; padding: 1px 7px; margin-right: 6px; border-radius: var(--radius-xs);
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+.pass-chip.pass-1 { color: var(--violet); }
+.pass-chip.pass-2 { color: var(--cyan); }
+.scrubber .pass-split {
+  position: absolute; top: 9px; width: 0; height: 24px; border-left: 2px dashed var(--text-3);
+  transform: translateX(-1px); pointer-events: none;
+}

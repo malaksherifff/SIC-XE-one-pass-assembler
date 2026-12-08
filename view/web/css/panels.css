@@ -298,3 +298,6 @@
 .sw.rel { box-shadow: inset 0 -2px 0 var(--cyan); background: var(--surface-3); }
 @keyframes mem-write { from { background: var(--amber-bg); color: var(--amber); transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .mem-bytes .mb.new { animation: none; } }
+
+/* the column header is sticky: keep the line scrolled into view below it, not under it */
+.code-row { scroll-margin-top: 32px; }

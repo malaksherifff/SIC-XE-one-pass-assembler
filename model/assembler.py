@@ -49,6 +49,7 @@ class Step:
     symbols: list[SymbolRow]
     literals: list[LiteralRow]
     records: list[str]          # H and T records so far (open one marked); the whole file at END
+    pass_number: int = 0        # two-pass mode: 1 or 2 (0: one-pass)
 
 
 @dataclass
@@ -97,6 +98,7 @@ class Assembler:
         self.errors: list[str] = []
         self.steps: list[Step] = []
         self._notes: list[str] = []             # what happened on the current line
+        self.pass_number = 0                    # two-pass mode sets 1, then 2
 
     # ---- the loop ----
 
@@ -261,7 +263,8 @@ class Assembler:
                     for e in self.littab.rows()]
         self.steps.append(Step(statement.line_number, address, statement.raw_line,
                                code.hex().upper(), self._notes, symbols, literals,
-                               self.writer.snapshot() if records is None else records))
+                               self.writer.snapshot() if records is None else records,
+                               self.pass_number))
         self._notes = []
 
 

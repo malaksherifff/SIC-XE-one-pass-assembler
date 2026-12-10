@@ -4,7 +4,7 @@
 
 A one-pass assembler for a modified SIC/XE machine, written in Python. It reads an assembly source file, moves variable definitions to the top of the program to remove as many forward references as possible, and then assembles the result in a single pass. The outputs are an object program (H, T and E records), a trace file and the rearranged source.
 
-The rules implemented here come from the course specification, `docs/Project_ONE_PASS.pdf`. Where this README and the PDF disagree, the PDF is correct.
+
 
 ## Status
 
